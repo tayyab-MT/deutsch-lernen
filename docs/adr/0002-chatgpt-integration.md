@@ -1,6 +1,6 @@
 # 0002 · Use the existing ChatGPT plan for optional online assistance
 
-Accepted in Round 6, reconstructed from Q57–61. The integrated tutor is planned.
+Accepted in Round 6, reconstructed from Q57–61. M4 integrates the tutor. Live workspace verification remains pending.
 
 The learner wants automatic help in the lesson with no spending beyond Plus. Use deterministic grading locally where reliable. Use explicit requests through the authorised ChatGPT plan for language judgement. Manual copying interrupts practice, metered API billing violates the cost constraint and the learner declined local language model fallback.
 

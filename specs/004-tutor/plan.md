@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+**M4.** Live verification belongs to the account owner. See the [current checkpoint](../../docs/PROGRESS.md).
 
 ## Starting points
 

@@ -62,7 +62,7 @@ test('requires owner confirmation and exact visible model, clears confirmation o
   }finally{await app.close()}
 })
 
-import {completion} from './simulated.ts'
+import {completion,deferred} from './simulated.ts'
 
 async function requestFixture(){
   const env=await setup()
@@ -114,5 +114,24 @@ test('quota, timeout and offline failures never auto-retry or expose provider de
       expect(await (await submit())()).toEqual({error})
     }
     expect(fake.requests.length).toBe(3)
+  }finally{await app.close()}
+})
+
+test('restoring the workspace invalidates delayed replies and consent',async()=>{
+  const {app,fake,connect,callback,submit,post,cookie,status}=await requestFixture()
+  try{
+    await callback(await connect())
+    await post('confirm',{blocked:true})
+    const snapshot=await (await callback(app.origin+'/export')).json()
+    const delayed=deferred()
+    fake.respond=()=>delayed.promise
+    const reply=(await submit())()
+    await expect.poll(()=>fake.requests.length).toBe(1)
+    const restore=await fetch(app.origin+'/restore',{method:'POST',headers:{origin:app.origin,cookie},
+      body:JSON.stringify({version:1,snapshot})})
+    delayed.resolve(completion('obsolete'))
+    expect(restore.status).toBe(204)
+    expect(await reply).not.toHaveProperty('answer')
+    expect((await status()).connected).toBe(false)
   }finally{await app.close()}
 })

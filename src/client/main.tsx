@@ -99,7 +99,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
           requestAnimationFrame(()=>document.querySelector<HTMLElement>('aside h2')?.focus())
         }
       }}>
-      <Plan study={study} section={section} select={select} change={change}/>
+      <Plan study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>
       </SelectQuestion.Provider>
       <div className={styles.notice} aria-live="polite">{learner.message}
         {learner.failed && <button onClick={learner.retry}>Retry</button>}
@@ -107,7 +107,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <div role="status">{status}</div>
     </main>
     {tutor && <><Handle side="right" value={preferences.right} change={right=>update({right})}/></>}
-      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner} target={target} clear={()=>targetQuestion(null)}/></aside>
+      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner} section={section} target={target} clear={()=>targetQuestion(null)}/></aside>
     <dialog ref={dialog} aria-label="Settings" onClose={()=>showCopies(false)}>
       {copies?<Backups version={learner.version.current} back={()=>showCopies(false)}/>:<>
       <h2>Settings</h2>

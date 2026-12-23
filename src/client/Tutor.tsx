@@ -1,6 +1,6 @@
 import type {useStudy} from './useStudy.ts'
 import {emptyTutor,questions,type Target,type Pending} from '../shared/tutor.ts'
-import {useEffect,useState,useRef} from 'react'
+import {useLayoutEffect,useEffect,useState,useRef} from 'react'
 import styles from './workspace.module.css'
 
 const messages:Record<string,string>={
@@ -12,18 +12,30 @@ const messages:Record<string,string>={
   quota:'Allowance reached. Continue independently.',model:'Sol medium unavailable. No other model will be used.'
 }
 const initial={connected:false,confirmed:false,error:'',connecting:false}
-export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:()=>void,visible:boolean,learner:ReturnType<typeof useStudy>}){
+export function Tutor({visible,learner,target,clear,section}:{section:string|null,target:Target|null,clear:()=>void,visible:boolean,learner:ReturnType<typeof useStudy>}){
   const {study,busy:saving,change,version,current}=learner
   const data=study.tutor??emptyTutor
   const {pending}=data
   const selected=pending?pending.target:target
   const exercise=questions.find(q=>q.id===selected?.question)
   const original=selected&&selected.attempt!==null?study.lesson?.history[selected.question][selected.attempt].answer:null
+  const [tokens,usage]=useState<number>()
+  const [replyTarget,remember]=useState<Target|null>(null)
   const [feedback,show]=useState('')
   const [text,write]=useState('')
   const [busy,setBusy]=useState(false)
   const running=useRef<AbortController|null>(null)
   const [notice,report]=useState('')
+  function invalidate(){
+    if(running.current){
+      running.current.abort()
+      report(messages.cancelled)
+    }
+    show('')
+    remember(null)
+    usage(undefined)
+  }
+  useLayoutEffect(invalidate,[target,section,study.lesson,study.day,study.sections])
   async function ask(item:Pending){
     if(running.current||saving||!confirmed) return
     const controller=new AbortController()
@@ -31,6 +43,8 @@ export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:(
     setBusy(true)
     report('')
     show('')
+    remember(null)
+    usage(undefined)
     const tutor={...data,pending:item,started:data.started+1}
     const next={...study,tutor}
     try{
@@ -43,6 +57,8 @@ export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:(
       if(controller.signal.aborted||current.current!==next) return
       if(result.id===item.id&&result.answer){
         show(result.answer)
+        remember(item.target)
+        usage(result.tokens)
         void change({...next,tutor:{...tutor,pending:null,completed:tutor.completed+1}})
       }else{
         report(messages[result.error]??messages.invalidResponse)
@@ -64,7 +80,10 @@ export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:(
     async function refresh(){
       try{
         const result=await (await fetch('/tutor/status')).json()
-        if(active) setStatus(result)
+        if(active){
+          if(!result.connected) invalidate()
+          setStatus(result)
+        }
       }catch{if(active) setStatus({...initial,error:'offline'})}
     }
     void refresh()
@@ -72,6 +91,7 @@ export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:(
     return ()=>{active=false;clearInterval(timer)}
   },[visible,working,connected])
   async function action(path:string){
+    if(path==='disconnect') invalidate()
     work(true)
     try{
       const response=await fetch('/tutor/'+path,{method:'POST',body:JSON.stringify({blocked:true})})
@@ -93,8 +113,8 @@ export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:(
       <button disabled={working} className={styles.primary}>Confirm and check access</button>
     </form>}
     {exercise&&<p>{exercise.prompt}{original&&<><br/>Your answer · {original}</>}</p>}
-    {feedback&&<output>{feedback}</output>}
-    {busy?<p>Asking tutor…</p>:pending?<div>
+    {feedback&&<output>{replyTarget&&replyTarget.question!==target?.question&&<strong>{questions.find(q=>q.id===replyTarget.question)?.prompt}<br/></strong>}{feedback}</output>}
+    {busy?<p>Asking tutor… <button onClick={invalidate}>Cancel request</button></p>:pending?<div>
       <p>Waiting · {pending.text||'Answer review'}</p>
       <button disabled={!confirmed||saving} onClick={()=>void ask({...pending,id:crypto.randomUUID()})}>Retry request</button>
       <button disabled={saving} onClick={()=>void change({...study,tutor:{...data,pending:null}})}>Dismiss request</button>
@@ -106,6 +126,11 @@ export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:(
       <button className={styles.primary} disabled={saving||!text.trim()}>Ask tutor</button>
     </form>}
     <p aria-live="polite">{notice}</p>
+    {data.started>0&&<>
+      <p>{data.started} started · {data.completed} completed · {data.failed} failed</p>
+      {data.started>data.completed+data.failed&&<p>{data.started-data.completed-data.failed} in progress or interrupted</p>}
+    </>}
+    {tokens!==undefined&&<p>Last reply · {tokens} tokens</p>}
     {(connected||connecting)&&<button onClick={()=>void action('disconnect')}>{connecting?'Cancel sign-in':'Disconnect ChatGPT'}</button>}
   </>
 }

@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+**M4.** Live verification belongs to the account owner. See the [current checkpoint](../../docs/PROGRESS.md).
 
 Inputs — M1–M3 · [PRD](../../docs/PRD.md) P03, P09, P10 · [Pilot stories](../000-pilot/spec.md) 12, 13
 

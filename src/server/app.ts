@@ -78,7 +78,11 @@ export async function launch(file:string,send:typeof fetch=fetch) {
           res.writeHead(303,{Location:url})
           return res.end()
         }
-        if(path==='/tutor/ask') return json(await tutor.ask(store.progress,await bodyData(256)))
+        if(path==='/tutor/ask'){
+          const controller=new AbortController()
+          res.on('close',()=>controller.abort())
+          return json(await tutor.ask(store.progress,await bodyData(256),controller.signal))
+        }
         if(path==='/tutor/confirm') return json(await tutor.confirm((await bodyData(128))?.blocked===true))
         if(path==='/tutor/disconnect') tutor.disconnect()
         else return stop(404)
@@ -96,6 +100,7 @@ export async function launch(file:string,send:typeof fetch=fetch) {
               const backup='name' in data && typeof data.name==='string'
                 ? store.loadBackup(data.name) : 'snapshot' in data && data.snapshot
               store.restore(backup,data.version)
+              tutor.disconnect()
             } else {
               if(!('study' in data)||!validStudy(data.study)) return stop(400)
               store.saveStudy(data.study,data.version)

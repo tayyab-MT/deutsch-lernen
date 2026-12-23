@@ -81,7 +81,7 @@ test('interrupted question waits across restart until explicitly dismissed',asyn
   }finally{await app.close()}
 })
 
-import {completion} from './simulated.ts'
+import {completion,deferred} from './simulated.ts'
 test('review only the original interview attempt after grouped retry, then ask a question',async({page},info)=>{
   const fake=simulated()
   fake.respond=async()=>completion('<b>Use bin.</b>')
@@ -109,6 +109,12 @@ test('review only the original interview attempt after grouped retry, then ask a
     await click('Ask tutor')
     await expect.poll(()=>fake.requests.length).toBe(2)
     expect(fake.requests[1]).toContain('Was bedeutet das?')
+    await expect(page.getByText('<b>Use bin.</b>')).toBeVisible()
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    const snapshot=await page.evaluate(async()=> (await fetch('/export')).json())
+    expect(JSON.stringify(snapshot)).not.toMatch(/synthetic-owner|synthetic-token|Use bin/)
+    expect(snapshot.study.lesson.history[set.questions[0].id]).toMatchObject([
+      {answer:'UniqueWrong',correct:false,assisted:false},{correct:true,assisted:true}])
   }finally{await app.close()}
 })
 
@@ -136,5 +142,34 @@ test('quota leaves independent grading available and retry is manual after reloa
     await click('Retry request')
     await expect(page.getByText('Use bin.')).toBeVisible()
     expect(fake.requests.length).toBe(2)
+    await expect(page.getByText('2 started · 1 completed · 1 failed')).toBeVisible()
+    await expect(page.getByText('Last reply · 42 tokens')).toBeVisible()
+  }finally{await app.close()}
+})
+
+test('late replies cannot follow edits, navigation or disconnect',async({page},info)=>{
+  test.setTimeout(60000)
+  const fake=simulated()
+  const app=await launch(info.outputPath('stale.sqlite'),fake.send)
+  const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
+  try{
+    await page.goto(app.link)
+    await click('Grammar')
+    await click('Tutor')
+    await signIn(page,fake)
+    await page.getByLabel('Ask about German').fill('Was bedeutet ich?')
+    for(const action of ['edit','Today','Disconnect ChatGPT']){
+      const delayed=deferred()
+      fake.respond=()=>delayed.promise
+      const count=fake.requests.length
+      await click(count?'Retry request':'Ask tutor')
+      await expect.poll(()=>fake.requests.length).toBe(count+1)
+      if(action==='edit') await page.locator('input[lang="de"]').first().fill('ich')
+      else await click(action)
+      delayed.resolve(completion('obsolete'))
+      await expect(page.getByText('Retry request')).toBeVisible({timeout:2000})
+      await expect(page.getByText('obsolete')).toHaveCount(0)
+    }
+    await expect(page.getByText('Retry request')).toBeDisabled()
   }finally{await app.close()}
 })
