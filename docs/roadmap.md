@@ -2,7 +2,9 @@
 
 [Day 1 specification](day-1-spec.md) · [Product decisions](product-decisions.md) · [Working agreement](../AGENTS.md)
 
-Current checkpoint — M3 verified. Await learner feedback before M4. Check off milestones only after verification. Record the demonstration and any remaining limitations here.
+**Development paused for documentation review.** M3 passed automated checks. Learner review is pending. Wait for the learner to resume development before starting M4.
+
+Checked milestones indicate implementation and verification. Record demonstrations and remaining limitations below.
 
 | Done | Milestone | Work and acceptance check |
 | --- | --- | --- |
