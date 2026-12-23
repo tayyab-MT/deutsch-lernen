@@ -4,7 +4,7 @@ const encode=(value:unknown)=>Buffer.from(JSON.stringify(value)).toString('base6
 export function simulated(){
   const fake={
     nonce:'',sub:'synthetic-owner',scope:'chatgpt.tokens.use.direct',exp:Date.now()/1000+300,
-    models:[{visibility:'list',slug:'gpt-6.2-sol'}],requests:[] as string[],
+    models:[{visibility:'list',slug:'gpt-6-luna'}],requests:[] as string[],
     respond:async()=>new Response('',{status:429}),
     callback(url:string){
       const params=new URL(url).searchParams
@@ -29,7 +29,7 @@ export function simulated(){
   return fake
 }
 
-export function completion(text='Use bin.',model='gpt-6.2-sol',status='completed'){
+export function completion(text='Use bin.',model='gpt-6-luna',status='completed'){
   const response={model,status,usage:{total_tokens:42},output:[{type:'message',content:[{type:'output_text',text}]}]}
   return new Response('data: '+JSON.stringify({type:'response.completed',response})+'\n\n')
 }

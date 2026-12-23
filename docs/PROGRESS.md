@@ -14,7 +14,7 @@
 
 Try [the launcher](../Start-Deutsch.cmd) → Grammar → hint → submit → retry → restart and resume. Review the [M3 criteria](../specs/003-grammar/spec.md). Other sections remain previews. Day 2 shows unfinished work.
 
-The separate [tutor experiment](../poc/README.md) passed nine offline checks. The learner reported one successful sign-in and one three-sentence correction with the approved model. The first two errors were fixed and the third sentence accepted. With the app cap at 90%, usage displayed 0%. That display cannot establish exact consumption, credit spend or capacity for a full day.
+The separate [tutor experiment](../poc/README.md) passed nine offline checks. The learner reported one successful sign-in and one three-sentence correction with the previous model. The tutor and experiment now use GPT-6 Luna with low effort. Live Luna access and feedback remain unverified. The first two errors were fixed and the third sentence accepted. With the app cap at 90%, usage displayed 0%. That display cannot establish exact consumption, credit spend or capacity for a full day.
 
 ## Next handoff
 

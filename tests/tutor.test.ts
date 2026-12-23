@@ -50,11 +50,11 @@ test('requires owner confirmation and exact visible model, clears confirmation o
     await callback(await connect())
     const confirm=async(blocked:boolean)=>(await post('confirm',{blocked})).json()
     expect((await confirm(false)).confirmed).toBe(false)
-    for(const [slug,visibility] of [['other','list'],['gpt-6.2-sol','hide'],['gpt-6.2-sol-latest','list']]){
+    for(const [slug,visibility] of [['other','list'],['gpt-6-luna','hide'],['gpt-6-luna-latest','list']]){
       fake.models=[{slug,visibility}]
       expect(await confirm(true)).toMatchObject({confirmed:false,error:'model'})
     }
-    fake.models=[{slug:'gpt-6.2-sol',visibility:'list'}]
+    fake.models=[{slug:'gpt-6-luna',visibility:'list'}]
     expect((await confirm(true)).confirmed).toBe(true)
     await post('disconnect')
     expect(await status()).toMatchObject({connected:false,confirmed:false})
@@ -79,7 +79,7 @@ async function requestFixture(){
   }
   return {...env,submit}
 }
-test('one completed Sol response per submission, no partial or substituted answers',async()=>{
+test('one completed Luna response per submission, no partial or substituted answers',async()=>{
   const {app,fake,connect,callback,submit,post}=await requestFixture()
   try{
     expect(await (await submit())()).toMatchObject({error:'expired'})
@@ -92,9 +92,9 @@ test('one completed Sol response per submission, no partial or substituted answe
     const results=await Promise.all([ask(),ask()])
     expect(results.filter(r=>r.answer)).toHaveLength(1)
     expect(fake.requests).toHaveLength(1)
-    expect(JSON.parse(fake.requests[0])).toMatchObject({model:'gpt-6.2-sol',reasoning:{effort:'medium'},store:false})
+    expect(JSON.parse(fake.requests[0])).toMatchObject({model:'gpt-6-luna',reasoning:{effort:'low'},store:false})
     const partial=new Response('data: '+JSON.stringify({type:'response.completed',response:{
-      model:'gpt-6.2-sol',status:'completed',output:[{type:'message',status:'incomplete',content:[{type:'output_text',text:'half'}]}]
+      model:'gpt-6-luna',status:'completed',output:[{type:'message',status:'incomplete',content:[{type:'output_text',text:'half'}]}]
     }})+'\n')
     for(const result of [partial,completion('bad','wrong'),completion(' '),completion('partial',undefined,'incomplete')]){
       fake.respond=async()=>result

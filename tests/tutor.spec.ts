@@ -42,7 +42,7 @@ async function signIn(page:Page,fake:ReturnType<typeof simulated>){
   await tab.close()
   await page.getByRole('checkbox',{name:/credits/}).check()
   await page.getByText('Confirm and check access').click()
-  await expect(page.getByText('Ready · Sol medium')).toBeVisible()
+  await expect(page.getByText('Ready · GPT-6 Luna · low effort')).toBeVisible()
 }
 test('consent opens separately and disconnect removes plan access',async({page},info)=>{
   const fake=simulated()
