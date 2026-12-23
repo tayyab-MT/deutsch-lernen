@@ -1,0 +1,38 @@
+import {mkdirSync,readFileSync,readdirSync,renameSync,unlinkSync,writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {randomUUID} from 'node:crypto'
+import {valid,type Preferences} from '../shared/preferences.ts'
+import {validStudy,type Study} from '../shared/study.ts'
+
+export type Snapshot={format:'deutsch-1',preferences:Preferences,study:Study}
+export class InvalidBackup extends Error {}
+export function check(data:unknown):asserts data is Snapshot {
+  const b=data as Snapshot
+  if(!b || b.format!=='deutsch-1'|| !valid(b.preferences)|| !validStudy(b.study))
+    throw new InvalidBackup()
+}
+
+export function backups(dir:string,now:()=>Date){
+  const list=()=>readdirSync(dir).filter(name=>/^(daily|manual|recovery)-[0-9T.Z-]+\.json$/.test(name)).sort().reverse()
+  mkdirSync(dir,{recursive:true})
+  function write(snapshot:Snapshot,kind:'daily'|'manual'|'recovery'){
+    const date=now()
+    const local=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString()
+    const stamp=kind==='daily'?local.slice(0,10):date.toISOString().replaceAll(':','-')
+    const name=kind+'-'+stamp+'.json'
+    const temp=join(dir,randomUUID()+'.tmp')
+    writeFileSync(temp,JSON.stringify(snapshot),{mode:0o600})
+    renameSync(temp,join(dir,name))
+    if(kind==='daily'){
+      for(const old of list().filter(n=>n.startsWith('daily-')).slice(14)) unlinkSync(join(dir,old))
+    }
+    return name
+  }
+  return {
+    list,write,
+    load(name:string):unknown{
+      if(!list().includes(name)) throw new InvalidBackup()
+      return JSON.parse(readFileSync(join(dir,name),'utf8'))
+    }
+  }
+}

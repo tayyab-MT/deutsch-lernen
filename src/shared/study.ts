@@ -1,0 +1,18 @@
+export const minutes={revision:30,grammar:60,vocabulary:45,reading:40,listening:45,writing:40,speaking:40}
+export type Section=keyof typeof minutes
+export const ids=Object.keys(minutes) as Section[]
+export type Entry={draft:string,complete:boolean}
+export type Study={day:1|2,last:Section|null,sections:Partial<Record<Section,Entry>>}
+export type Progress={study:Study,version:number}
+export const draftLimit=2000
+
+export function validStudy(data:unknown):data is Study {
+  if(!data || typeof data!=='object') return false
+  const p=data as Study
+  if(Object.keys(p).length!==3 || ![1,2].includes(p.day) ||
+    !p.sections || typeof p.sections!=='object' || Array.isArray(p.sections) ||
+    !(p.last===null || ids.includes(p.last))) return false
+  return Object.entries(p.sections).every(([key,v])=>
+    ids.includes(key as Section) && v && Object.keys(v).length===2 &&
+    typeof v.draft==='string' && v.draft.length<=draftLimit && typeof v.complete==='boolean')
+}
