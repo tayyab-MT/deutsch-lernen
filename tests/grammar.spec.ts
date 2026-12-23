@@ -13,6 +13,8 @@ test('complete the lesson with a hint, restart, retry and keep original answers'
   try {
     await page.goto(app.link)
     await click('Grammar')
+    await click('subject')
+    await expect(page.getByRole('searchbox')).toHaveValue('subject')
     await click('Hint 1')
     await answers.first().fill('du')
     await saved()
@@ -23,6 +25,7 @@ test('complete the lesson with a hint, restart, retry and keep original answers'
     await expect(answers.first()).toHaveValue('du')
     for(const [index,set] of sets.entries()){
       await expect(page.getByRole('heading',{name:set.title,exact:true})).toBeVisible()
+      if(set.id==='interview') await expect(page.getByText('Pronouns',{exact:true})).toBeVisible()
       for(const [i,q] of set.questions.entries()){
         if(index!==0 || i!==0) await answers.nth(i).fill(q.answer)
       }
@@ -32,6 +35,7 @@ test('complete the lesson with a hint, restart, retry and keep original answers'
         await answers.first().fill('ich')
         await click('Check answers')
         await expect(page.locator('form').getByText('du',{exact:true}).first()).toBeVisible()
+        await expect(page.getByText('Expected answer',{exact:false})).toBeVisible()
         await expect(page.getByText('Assisted',{exact:true}).first()).toBeVisible()
       }
       await saved()

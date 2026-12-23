@@ -24,3 +24,4 @@
 .attempt [data-correct=true] { color:var(--accent) }
 .attempt [data-correct=false] { color:#a13b21 }
 :global([data-dark=true]) .attempt [data-correct=false] { color:#ffb69e }
+.lesson button.term { display:inline; padding:0; font:inherit; text-decoration:underline dotted; text-underline-offset:3px }

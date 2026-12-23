@@ -14,7 +14,7 @@ Use sein (to be) for identity, location or a state. The dictionary form is calle
 
 Ich bin Alex. Wir sind in Berlin. — I am Alex. We are in Berlin.
 
-English uses am, is and are. German has six distinct forms in the present tense. Avoid “ich sein” and “ich bist”. Say ich bin.
+English uses am, is and are. German has five distinct forms in the present tense. Wir, sie (they) and formal Sie all use sind. Avoid “ich sein” and “ich bist”. Say ich bin.
 
 Sie ist hier. Sie sind hier. — She is here. They are here, or you are here (formal).
 

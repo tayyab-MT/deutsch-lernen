@@ -10,7 +10,7 @@ See [product decisions](product-decisions.md) for agreed behaviour and the [glos
 
 ## Current status and next step
 
-M2 is ready for learner feedback. Run [Start-Deutsch.cmd](../Start-Deutsch.cmd) for the workspace preview. Day 1 supports drafts, manual completion, navigation and backups. Lessons remain previews. The [three-sentence tutoring test](../poc/README.md) remains separate. All nine offline tests passed. The learner reported successful sign-in and one live correction using `gpt-6.2-sol` at medium effort. The tutor corrected both errors and accepted the correct sentence.
+M3 is ready for learner feedback. Run [Start-Deutsch.cmd](../Start-Deutsch.cmd) for the workspace preview. Day 1 supports drafts, manual completion, navigation and backups. Grammar includes six scored sets. The other sections remain previews. The [three-sentence tutoring test](../poc/README.md) remains separate. All nine offline tests passed. The learner reported successful sign-in and one live correction using `gpt-6.2-sol` at medium effort. The tutor corrected both errors and accepted the correct sentence.
 
 The learner set the app limit to 90% and saw 0% of that limit used after grading. The display does not establish exact consumption, credit spend or how much allowance a full study day will need.
 
@@ -18,7 +18,7 @@ The learner set the app limit to 90% and saw 0% of that limit used after grading
 
 Rounds 1–10 are settled. Follow the [roadmap](roadmap.md) and [Day 1 specification](day-1-spec.md) for the local Deutsch pilot.
 
-- **Pilot design.** Review M2 before implementing the M3 grammar lesson. Test local speech recognition and synthesis.
+- **Pilot design.** Review M3 before integrating the tutor in M4. Test local speech recognition and synthesis.
 - **Assessment.** Define the timing and passing criteria for delayed mastery checks and review scheduling when the learner manually jumps between study days.
 - **Content.** Check listening material for level, transcripts and reuse rights.
 

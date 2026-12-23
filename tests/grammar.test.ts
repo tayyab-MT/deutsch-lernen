@@ -31,11 +31,13 @@ test('retry only missed items, retain the first answer and separate hint use',()
   const checked=checkSet(start,questions)
   expect(checkSet(checked,questions)).toEqual(checked)
   expect(checked.history.work[0]).toMatchObject({answer:'bin',assisted:true,correct:true})
-  const again=retry(checked,['time'])
+  const again=retry({...checked,hints:['time']},['time'])
+  expect(again.hints).toEqual([])
   expect(again.drafts).toEqual({time:''})
   const end=checkSet({...again,drafts:{time:'hast'}},questions)
   expect(end.history.work).toHaveLength(1)
   expect(end.history.time.map(a=>a.answer)).toEqual(['hat','hast'])
+  expect(end.history.time[1].help).toBe('retry')
   expect(end.history.time[1].assisted).toBe(true)
   const study={day:1,last:'grammar',sections:{},lesson:end}
   expect(validStudy(study)).toBe(true)
@@ -77,4 +79,12 @@ test('mixed practice retries preserve successful work and survive export',()=>{
   expect(Object.keys(next.drafts)).toEqual(qs.slice(0,2).map(q=>q.id))
   expect(next.history).toEqual(first.history)
   expect(validStudy(JSON.parse(JSON.stringify({day:1,last:'grammar',lesson:next,sections:{}})))).toBe(true)
+})
+
+test('word order ignores capitalisation inside the supplied chunks but still checks position',()=>{
+  const question=sets.find(s=>s.id==='order')!.questions[1]
+  expect(grade(question,'Heute bin Ich müde.')).toEqual({correct:true,feedback:'form'})
+  expect(grade(question,'Heute ich bin müde.').correct).toBe(false)
+  const pronoun=sets[0].questions.find(q=>q.id==='recruiter')!
+  expect(grade(pronoun,'sie').correct).toBe(false)
 })

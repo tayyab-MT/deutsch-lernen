@@ -2,14 +2,14 @@
 
 [Day 1 specification](day-1-spec.md) · [Product decisions](product-decisions.md) · [Working agreement](../AGENTS.md)
 
-Current checkpoint — M2 verified. Await learner feedback before M3. Check off milestones only after verification. Record the demonstration and any remaining limitations here.
+Current checkpoint — M3 verified. Await learner feedback before M4. Check off milestones only after verification. Record the demonstration and any remaining limitations here.
 
 | Done | Milestone | Work and acceptance check |
 | --- | --- | --- |
 | [x] | M0 · Planning | Review the pilot scope, task sequence and proposed tests with the learner. |
 | [x] | M1 · Foundation | Launch locally on Windows, initialise private SQLite storage and open a keyboard-accessible layout. Toggle themes, resize panels and reopen to verify preferences. |
 | [x] | M2 · Study days | Open Day 1, save a sample draft, restart and resume. Verify manual advancement, backup, export and restore without losing unfinished work. |
-| [ ] | M3 · Grammar | Complete a lesson on introductions, submit a mixed set and retry mistakes. Confirm the original answers remain visible. |
+| [x] | M3 · Grammar | Complete a lesson on introductions, submit a mixed set and retry mistakes. Confirm the original answers remain visible. |
 | [ ] | M4 · Tutor | Connect the plan integration, ask about a lesson and request a correction. Simulate exhaustion and continue independently. |
 | [ ] | M5 · Vocabulary | Look up a word, practise recall and verify review intervals by advancing study days. |
 | [ ] | M6 · Adaptation | Compare assisted and independent answers, inspect a recurring mistake and verify mastery changes only with evidence. |
@@ -29,3 +29,9 @@ Open `Start-Deutsch.cmd`, change theme and text size in Settings, open Tutor and
 Open Writing, enter a draft and wait for “Progress saved”. Restart and choose Resume learning. Advance manually with work unfinished, then use Previous day to return. Section completion is manual until graded exercises arrive. Day 2 is a boundary for the pilot, with no lessons yet.
 
 Settings → Backups offers manual copies, JSON export/import and restore. A restore replaces current progress and preferences after confirmation and preserves a recovery copy. Local files reside under `%LOCALAPPDATA%\Deutsch`. Automatic copies retain the latest 14 dates with study changes. For device loss, keep private exports separately. Copies contain plaintext learner data.
+
+## M3 demonstration
+
+Choose Grammar. Look up a term, request a hint, submit a set and retry a mistake. Reopen with Resume learning to continue an unfinished set. The six sets contain 30 questions on pronouns, sein, haben and verb position, including an interview and final check.
+
+The local grader uses prepared answer keys and known variants. Hints and retries after a revealed answer count as assisted. Completion means every set was submitted. It does not imply mastery. AI review of unexpected answers is planned for M4.

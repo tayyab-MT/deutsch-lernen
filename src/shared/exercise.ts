@@ -16,6 +16,14 @@ export function editing(lesson:Lesson,id:string){
   return !lesson.history[id]?.length || Object.hasOwn(lesson.drafts,id)
 }
 
+type QuestionSet={questions:Question[]}
+export function done(lesson:Lesson,set:QuestionSet){
+  return set.questions.every(q=>!editing(lesson,q.id))
+}
+export function completeLesson(lesson:Lesson,sets:QuestionSet[]){
+  return sets.every(set=>done(lesson,set))
+}
+
 export function checkSet(lesson:Lesson,questions:Question[]):Lesson{
   const open=questions.filter(q=>editing(lesson,q.id))
   if(!open.length || open.some(q=>!lesson.drafts[q.id]?.trim())) return lesson
@@ -25,10 +33,9 @@ export function checkSet(lesson:Lesson,questions:Question[]):Lesson{
     const previous=history[q.id]??[]
     const answer=drafts[q.id]
     // A retry follows the revealed answer, so it cannot prove independent recall.
-    const assisted=lesson.hints.includes(q.id)||previous.length>0
     const help=lesson.hints.includes(q.id)?'hint':previous.length?'retry':'none'
     history[q.id]=[...previous,{
-      answer,assisted,help,objective:q.objective,revision:lesson.revision,
+      answer,assisted:help!=='none',help,objective:q.objective,revision:lesson.revision,
       correction:q.answer,explanation:q.why??'',...grade(q,answer)
     }]
     delete drafts[q.id]
@@ -41,7 +48,7 @@ export function retry(lesson:Lesson,ids:string[]):Lesson{
   for(const id of ids){
     if(lesson.history[id]?.at(-1)?.correct===false && !editing(lesson,id)) drafts[id]=''
   }
-  return {...lesson,drafts}
+  return {...lesson,drafts,hints:lesson.hints.filter(id=>!ids.includes(id))}
 }
 
 function key(id:unknown):id is string{

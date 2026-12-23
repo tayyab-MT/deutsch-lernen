@@ -157,7 +157,7 @@
         "incidental": [
           "Ich habe eine Termin.",
           "Ich habe ein Termin.",
-          "Ich habe einen termin."
+          "Ich habe einer Termin."
         ]
       },
       {
@@ -266,7 +266,7 @@
       {
         "id": "free",
         "objective": "haben",
-        "prompt": "Heute ___ du frei. (you have the day off)",
+        "prompt": "Heute ___ du frei. (use haben for “you have the day off”)",
         "answer": "hast",
         "hint": "Use haben with du.",
         "why": "Heute comes first, so hast comes before du."

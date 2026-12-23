@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react'
 import notes from '../../content/grammar/introductions.md?raw'
 import sets from '../../content/exercises/introductions.json'
-import {answerLimit,checkSet,editing,emptyLesson,retry,type Lesson} from '../shared/exercise.ts'
+import {answerLimit,done,completeLesson,checkSet,editing,emptyLesson,retry,type Lesson} from '../shared/exercise.ts'
 import type {Study} from '../shared/study.ts'
 import styles from './grammar.module.css'
 
@@ -23,10 +23,26 @@ const forms=[
   ['er / sie / es','he / she / it','ist','hat'],['wir','we','sind','haben'],
   ['ihr','you · familiar plural','seid','habt'],['sie / Sie','they / formal you','sind','haben']
 ]
-function Reference(){
+const termPattern=new RegExp('\\b('+terms.map(([name])=>name).join('|')+')\\b','gi')
+function TeachingNotes({id}:{id:string}){
+  const reference=useRef<HTMLDetailsElement>(null)
+  function lookup(term:string){
+    filter(term)
+    if(reference.current){
+      reference.current.open=true
+      reference.current.querySelector('input')?.focus()
+    }
+  }
   const [query,filter]=useState('')
   const entries=terms.filter(row=>row.join(' ').toLowerCase().includes(query.trim().toLowerCase()))
-  return <details>
+  return <>
+    <details open><summary>Lesson</summary>
+      {explanations[id].map((line:string)=><p key={line}>
+        {line.split(termPattern).map((part,i)=>i%2===0 ? part :
+          <button key={i} className={styles.term} onClick={()=>lookup(part)}>{part}</button>)}
+      </p>)}
+    </details>
+    <details ref={reference}>
     <summary>Verb table and grammar terms</summary>
     <table><thead><tr>{['Pronoun','Meaning','sein','haben'].map(h=><th key={h}>{h}</th>)}</tr></thead>
       <tbody>{forms.map(row=><tr key={row[0]}>{row.map(word=><td key={word}>{word}</td>)}</tr>)}</tbody>
@@ -34,10 +50,12 @@ function Reference(){
     <input type="search" aria-label="Find a grammar term" placeholder="Find a grammar term" value={query} onChange={e=>filter(e.target.value)}/>
     <dl>{entries.map(([term,text])=><div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
     {!entries.length && <p>No matching terms.</p>}
-  </details>
+    </details>
+  </>
 }
 
 type Question=typeof sets[number]['questions'][number]
+const objectives:Record<string,string>={order:'Word order',pronouns:'Pronouns',sein:'Form of sein',haben:'Form of haben'}
 type ItemProps={question:Question,n:number,lesson:Lesson,save:(next:Lesson)=>void}
 function Item({question:q,n,lesson,save}:ItemProps){
   const id=q.id
@@ -46,19 +64,21 @@ function Item({question:q,n,lesson,save}:ItemProps){
   const open=editing(lesson,id)
   const hinted=lesson.hints.includes(id)
   return <div className={styles.item}>
+    <small>{objectives[q.objective]}</small>
     <div id={id+'-prompt'}><strong>{n}.</strong> {q.prompt}</div>
-    {attempts.map((a,i)=><div key={i} className={styles.attempt}>
-      <span lang="de">{a.answer}</span>
-      <small data-correct={a.correct}>{a.correct?'Correct':'Review'}</small>
-      <small>{a.assisted?'Assisted':'Independent'}</small>
-    </div>)}
-    {last && !open && <>
-      {last.feedback!=='exact' && <p>
-        {last.feedback==='incidental'?'Word order correct. Article correction':last.feedback==='form'?'Standard spelling':'Expected answer'} · <strong lang="de">{last.correction}</strong>
+    {attempts.map((a,i)=><div key={i}>
+      <div className={styles.attempt}>
+        <span lang="de">{a.answer}</span>
+        <small data-correct={a.correct}>{a.correct?'Correct':'Review'}</small>
+        <small>{a.assisted?'Assisted':'Independent'}</small>
+      </div>
+      {a.feedback!=='exact' && <p>
+        {a.feedback==='incidental'?'Word order correct. Article correction':a.feedback==='form'?'Standard spelling':'Expected answer'} · <strong lang="de">{a.correction}</strong>
       </p>}
-      <details><summary>Why?</summary>{last.explanation}</details>
-      {!last.correct && <button type="button" aria-label={'Retry '+n} onClick={()=>save(retry(lesson,[id]))}>Retry</button>}
-    </>}
+      <details><summary>Why?</summary>{a.explanation}</details>
+    </div>)}
+    {last && !open && !last.correct &&
+      <button type="button" aria-label={'Retry '+n} onClick={()=>save(retry(lesson,[id]))}>Retry</button>}
     {open && <>
       <div className={styles.line}>
         <input lang="de" aria-labelledby={id+'-prompt'} required maxLength={answerLimit}
@@ -73,21 +93,18 @@ function Item({question:q,n,lesson,save}:ItemProps){
   </div>
 }
 
-function done(lesson:Lesson,set:typeof sets[number]){
-  return set.questions.every(q=>!editing(lesson,q.id))
-}
 export function Grammar({study,change,back}:{study:Study,change:(study:Study)=>void,back:()=>void}){
   const lesson=study.lesson??emptyLesson
   const index=Math.max(0,sets.findIndex(s=>s.id===lesson.current))
   const set=sets[index]
   const heading=useRef<HTMLHeadingElement>(null)
-  const complete=sets.every(s=>done(lesson,s))
+  const complete=completeLesson(lesson,sets)
   const submitted=done(lesson,set)
   const missed=set.questions.filter(q=>lesson.history[q.id]?.at(-1)?.correct===false)
   const oldDraft=study.sections.grammar?.draft??''
   function save(next:Lesson){
     change({...study,lesson:next,sections:{...study.sections,grammar:{
-      draft:oldDraft,complete:sets.every(s=>done(next,s))
+      draft:oldDraft,complete:completeLesson(next,sets)
     }}})
   }
   function go(id:string){
@@ -106,10 +123,7 @@ export function Grammar({study,change,back}:{study:Study,change:(study:Study)=>v
     <p>Set {index+1} of {sets.length} · {set.questions.length} questions</p>
     {oldDraft && <details><summary>Your earlier grammar draft</summary><p>{oldDraft}</p></details>}
     <div key={set.id}>
-      <details open><summary>Lesson</summary>
-        {explanations[set.id].map((line:string)=><p key={line}>{line}</p>)}
-      </details>
-      <Reference/>
+      <TeachingNotes id={set.id}/>
       <form onSubmit={e=>{e.preventDefault();save(checkSet(lesson,set.questions))}}>
         <h2>{set.id==='check'?'Final practice check':'Practice'}</h2>
         <p>{set.instructions}</p>

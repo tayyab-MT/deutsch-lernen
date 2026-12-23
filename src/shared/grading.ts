@@ -1,4 +1,4 @@
-type Key={answer:string,alternatives?:string[],incidental?:string[],strictCase?:boolean}
+type Key={objective?:string,answer:string,alternatives?:string[],incidental?:string[],strictCase?:boolean}
 
 function normal(text:string,strictCase=false){
   const words=text.normalize('NFC').trim().replace(/[.!?,]+$/u,'').trim()
@@ -9,7 +9,9 @@ function normal(text:string,strictCase=false){
 
 export function grade(question:Key,input:string){
   const accepted=[question.answer,...question.alternatives??[]]
-  const matches=(value:string)=>normal(value,question.strictCase)===normal(input,question.strictCase)
+  const comparable=(value:string)=>normal(question.objective==='order'?value.toLowerCase():value,question.strictCase)
+  const submitted=comparable(input)
+  const matches=(value:string)=>comparable(value)===submitted
   if(accepted.includes(input)) return {correct:true,feedback:'exact'} as const
   if(accepted.some(matches)) return {correct:true,feedback:'form'} as const
   if(question.incidental?.some(matches)) return {correct:true,feedback:'incidental'} as const
