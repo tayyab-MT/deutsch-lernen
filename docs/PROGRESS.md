@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**Paused by learner. M3 implemented, learner review pending. M4 has not started.** Documentation work covers M0–M12. Do not start implementation until the learner resumes it. A request to review the docs is not a request to code.
+**M4 implemented and verified offline. Stop for feedback before M5.** [M4-T08](../specs/004-tutor/tasks.md) remains open for the account owner.
 
 ## Last verified application
 
@@ -9,7 +9,8 @@
 | M0 | Pilot scope and test boundaries recorded in `089a9a3` | Proceeded to M1 |
 | M1 | Windows launch and settings verified through `76ef2cf` | Accepted for now |
 | M2 | Save, restart, advancement, backup and recovery through `069ef41` | Proceeded to M3 |
-| M3 | Build, 12 Vitest checks and 6 Playwright checks passed at delivery, through `bc48d55` | Awaiting review |
+| M3 | Build, 12 Vitest checks and 6 Playwright checks passed at delivery, through `bc48d55` | Learner authorised M4 without recording M3 review |
+| M4 | Through `d6faded`, build, 18 Vitest, 12 Chrome journeys and 9 isolated experiment checks passed. Standards and spec review fixes retested. | Live verification pending |
 
 Try [the launcher](../Start-Deutsch.cmd) → Grammar → hint → submit → retry → restart and resume. Review the [M3 criteria](../specs/003-grammar/spec.md). Other sections remain previews. Day 2 shows unfinished work.
 
@@ -17,8 +18,8 @@ The separate [tutor experiment](../poc/README.md) passed nine offline checks. Th
 
 ## Next handoff
 
-1. Record M3 feedback. If changes are requested, resolve those within M3. If the learner explicitly starts M4, use [M4 spec](../specs/004-tutor/spec.md), [plan](../specs/004-tutor/plan.md) and [M4-T01](../specs/004-tutor/tasks.md). Never start a live request from an automated test.
-2. For the next session replace this checkpoint with the active task ID, last verified revision, test evidence, unresolved risk and next safe action. Keep this page short. All milestones are indexed in the [roadmap](ROADMAP.md).
+1. Follow the [M4 owner check](../specs/004-tutor/plan.md#owner-check-for-m4-t08) for one optional live review. The workspace has a separate registration. Recheck the 90% cap and credit block. Stop if uncertain.
+2. Record sanitised feedback and usage evidence. Simulations covered consent, model selection, targeted review after retry, quota, cancellation, stale replies, backup transfer and manual recovery. Never infer live access or advance to [M5](ROADMAP.md) without learner feedback.
 
 ## Decisions and evidence still needed
 

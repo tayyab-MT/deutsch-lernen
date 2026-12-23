@@ -44,3 +44,10 @@ Inject a fake provider into a disposable launched app. Verify headers, sign-in r
 ## Demonstration
 
 Use a synthetic missed answer. Ask why, review the correction, simulate a quota limit and finish another set independently. Reopen to show a pending answer and no new provider call. Demonstrate disconnect. Record simulated and live evidence separately.
+
+## Owner check for M4-T08
+
+1. Run [Start-Deutsch.cmd](../../Start-Deutsch.cmd). In Grammar, try a deliberately wrong first answer and finish the set. Select **Review with tutor** beside the missed attempt.
+2. Select **Continue with ChatGPT**. Authorise plan access in the new tab and return to Deutsch. This installation is separate from the experiment. Check the correct app in [Usage](https://chatgpt.com/settings/usage). Disable app credit use and automatic purchases. Set the app limit to 90%. Stop if you cannot verify the credit block.
+3. Confirm in Deutsch. This checks the catalog. Only when ready, select **Send review** once. Check whether the explanation addresses that answer and the local mark stays unchanged. Check Usage again. A rounded 0% cannot establish exact consumption. Do not retry an uncertain submission automatically.
+4. **Disconnect ChatGPT** ends this app session and clears feedback. It leaves local learning data, the installation record and your browser login intact. Report only the outcome, explanation quality and any usage change. Omit private links and account details.
