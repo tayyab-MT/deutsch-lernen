@@ -4,7 +4,9 @@ import {readFileSync} from 'node:fs'
 import {extname} from 'node:path'
 import {once} from 'node:events'
 import {valid} from '../shared/preferences.ts'
-import {openPreferences} from './storage.ts'
+import {InvalidBackup} from './backups.ts'
+import {validStudy} from '../shared/study.ts'
+import {Conflict,openPreferences} from './storage.ts'
 
 const mime:Record<string,string>={
   '.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2'
@@ -29,20 +31,47 @@ export async function launch(file:string) {
     }
     if (!req.headers.cookie?.split('; ').includes(cookie)) return stop(403)
     try {
-      if (path==='/preferences') {
+      const json=(data:unknown)=>{
+        res.setHeader('Content-Type','application/json')
+        res.end(JSON.stringify(data))
+      }
+      if(req.method==='GET'){
+        if(path==='/study') return json(store.progress())
+        if(path==='/backups') return json(store.backups())
+        if(path==='/export') {
+          res.setHeader('Content-Disposition','attachment; filename="Deutsch.json"')
+          return json(store.snapshot())
+        }
+      }
+      if (path==='/preferences'||path==='/study'||path==='/backups'||path==='/restore') {
         if (req.method==='POST') {
           if (req.headers.origin!==origin) return stop(403)
+          req.setEncoding('utf8')
           let body=''
           for await (const chunk of req) {
             body+=chunk
-            if (body.length>1024) return stop(413)
+            if (body.length>120000) return stop(413)
           }
           const data:unknown=JSON.parse(body)
+          if(path==='/backups') return json(store.backup())
+          if(path==='/restore'||path==='/study'){
+            if(!data || typeof data!=='object' || !('version' in data) ||
+              typeof data.version!=='number'|| !Number.isSafeInteger(data.version)) return stop(400)
+            if(path==='/restore'){
+              const backup='name' in data && typeof data.name==='string'
+                ? store.loadBackup(data.name) : 'snapshot' in data && data.snapshot
+              store.restore(backup,data.version)
+            } else {
+              if(!('study' in data)||!validStudy(data.study)) return stop(400)
+              store.saveStudy(data.study,data.version)
+            }
+            return stop(204)
+          }
           if (!valid(data)) return stop(400)
           store.save(data)
           return stop(204)
         }
-        if (req.method!=='GET') return stop(405)
+        if (req.method!=='GET'||path!=='/preferences') return stop(405)
         res.setHeader('Content-Type','application/json')
         return res.end(JSON.stringify(store.read()))
       }
@@ -52,7 +81,7 @@ export async function launch(file:string) {
       res.setHeader('Content-Type',mime[extname(resource)])
       res.end(readFileSync('dist'+resource))
     } catch (error) {
-      stop(error instanceof SyntaxError?400:500)
+      stop(error instanceof Conflict?409:error instanceof SyntaxError||error instanceof InvalidBackup?400:500)
     }
   })
   server.listen(0,'127.0.0.1')

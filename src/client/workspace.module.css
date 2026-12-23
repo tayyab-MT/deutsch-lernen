@@ -41,9 +41,9 @@ blockquote { background:var(--panel); margin:28px 0 36px; border-left:3px solid 
 summary { cursor:pointer; margin-top:10px; list-style:none }
 summary::-webkit-details-marker { display:none }
 details[open] summary { margin-bottom:8px; text-decoration:underline }
-.row { display:grid; grid-template-columns:26% auto; width:100%; text-align:left; padding:14px 0; border-top:1px solid var(--line); border-radius:0 }
+.row { display:grid; grid-template-columns:1fr 24% 30%; width:100%; text-align:left; padding:14px 0; border-top:1px solid var(--line); border-radius:0 }
 strong { font-weight:550 }
-.row:last-child { border-bottom:1px solid var(--line) }
+.row:last-of-type { border-bottom:1px solid var(--line) }
 .handle { flex:0 0 8px; margin:0 -4px; border-inline:3px solid transparent; background:var(--line); background-clip:content-box; z-index:1; cursor:col-resize; touch-action:none }
 .handle:hover { background:var(--accent) }
 aside { padding:22px 24px }
@@ -56,3 +56,25 @@ select { border:1px solid var(--line) }
 dialog .primary { margin-top:16px; float:right }
 [role=status] { padding:0 5% 12px; text-align:right }
 @container (max-width:560px) { .row {grid-template-columns:1fr} }
+.row span:last-child { text-align:right }
+.row span[data-complete=true] { color:var(--accent); font-weight:550 }
+.summary,.actions,.advance { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
+.summary { justify-content:space-between; margin:34px 0 12px }
+.summary span,.actions span,.notice { color:var(--sub); font-size:.875em }
+.actions { margin:22px 0 }
+.advance { justify-content:flex-end; margin-top:12px; color:var(--accent) }
+.advance button { border:1px solid var(--line) }
+.notice { text-align:center; position:sticky; bottom:0; background:var(--bg); padding:6px }
+textarea { width:100%; resize:vertical; font:inherit; border:1px solid var(--line); background:var(--bg); color:inherit; border-radius:4px; padding:12px }
+.subhead { margin-top:28px }
+article > .primary { margin-top:20px }
+@container (max-width:560px) { .row span:last-child {text-align:left} }
+dialog:has(.copies) { width:min(500px,92vw) }
+.copies p,.copies a,.copies input,.list { font-size:.875em }
+.copies input { width:60%; height:auto }
+.copies a { color:var(--accent) }
+.copies .primary { float:none; margin:0 }
+.copies h2 { margin:12px 0 }
+.list { max-height:190px; overflow:auto; margin-bottom:18px }
+.list button { display:block; text-align:left; width:100%; border-bottom:1px solid var(--line) }
+button:disabled { opacity:.6; cursor:wait }

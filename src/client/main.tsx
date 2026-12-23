@@ -3,34 +3,10 @@ import {createRoot} from 'react-dom/client'
 import {bounds,scales,valid,type Preferences} from '../shared/preferences.ts'
 import styles from './workspace.module.css'
 
-const sections=[
-  ['Grammar','Introduce yourself with sein and haben.','Ich bin Alex. Ich habe Informatik studiert.','I’m Alex. I studied computer science.'],
-  ['Vocabulary','Describe your education and interests.','das Studium · der Abschluss · die Erfahrung','university studies · qualification · experience'],
-  ['Reading','Read a short professional profile.','Lea kommt aus Köln. Sie arbeitet in Berlin als Entwicklerin.','Lea is from Cologne. She works in Berlin as a developer.'],
-  ['Listening','Recognise a greeting and a name.','Guten Morgen, mein Name ist Weber.','Good morning, my name is Weber.'],
-  ['Writing','Open an email to a recruiter.','Vielen Dank für die Einladung zum Gespräch.','Thank you for inviting me to the interview.'],
-  ['Speaking','Tell an interviewer about your interests.','Ich interessiere mich für Softwareentwicklung.','I’m interested in software development.']
-].map(([title,goal,german,english])=>({title,goal,german,english}))
-
-function Preview({section,select}:{section:number,select:(i:number)=>void}) {
-  const item=sections[section]
-  return <article>
-    <div className={styles.label}>Day 1 &nbsp; / &nbsp; {item?.title ?? 'Overview'}</div>
-    <h1 lang="de">Sich vorstellen</h1>
-    <p>{item?.goal ?? 'Introduce yourself, talk about your studies and describe your interests.'}</p>
-    <blockquote key={section}>
-      <div lang="de">{item?.german ?? 'Hallo, ich bin Alex. Ich habe Informatik studiert und suche eine Stelle in der Softwareentwicklung.'}</div>
-      <details><summary>English translation</summary>
-        {item?.english ?? 'Hello, I’m Alex. I studied computer science and I’m looking for a job in software development.'}
-      </details>
-    </blockquote>
-    {item ? <button className={styles.primary} onClick={()=>select(-1)}>Back to overview</button> :
-      <><h2>Study sections</h2>
-      {sections.map(({title,goal},i)=><button className={styles.row} key={title} onClick={()=>select(i)}>
-        <strong>{title}</strong><span>{goal}</span>
-      </button>)}</>}
-  </article>
-}
+import {Backups} from './Backups.tsx'
+import {Plan,title} from './Plan.tsx'
+import {useStudy} from './useStudy.ts'
+import {ids,type Progress,type Section} from '../shared/study.ts'
 
 type Side='left'|'right'
 function Handle({side,value,change}:{side:Side,value:number,change:(n:number)=>void}) {
@@ -52,9 +28,16 @@ function Handle({side,value,change}:{side:Side,value:number,change:(n:number)=>v
     }}/>
 }
 
-function Workspace({initial}:{initial:Preferences}) {
+function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   const [preferences,setPreferences]=useState(initial)
-  const [section,select]=useState(-1)
+  const [section,setSection]=useState<Section|null>(null)
+  const learner=useStudy(progress)
+  const {study,change}=learner
+  function select(id:Section|null){
+    setSection(id)
+    if(id && study.last!==id) change({...study,last:id})
+  }
+  const [copies,showCopies]=useState(false)
   const [focus,setFocus]=useState(false)
   const [status,report]=useState('')
   const dialog=useRef<HTMLDialogElement>(null)
@@ -85,9 +68,9 @@ function Workspace({initial}:{initial:Preferences}) {
   return <div className={styles.shell} data-dark={preferences.dark} style={{fontSize:preferences.scale+'%'}}>
     {nav && <><nav style={{width:preferences.left}}>
       <div className={styles.brand}>Deutsch</div>
-      <button aria-current={section===-1?'page':undefined} onClick={()=>select(-1)}>Today</button>
-      <div className={styles.label}>Day 1</div>
-      {sections.map(({title},i)=><button key={title} aria-current={section===i?'page':undefined} onClick={()=>select(i)}>{title}</button>)}
+      <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
+      <div className={styles.label}>Day {study.day}</div>
+      {study.day===1 && ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
       <footer>Course preview</footer>
     </nav>
     <Handle side="left" value={preferences.left} change={left=>update({left})}/></>}
@@ -99,24 +82,30 @@ function Workspace({initial}:{initial:Preferences}) {
         {!focus && <button aria-expanded={tutor} onClick={()=>update({tutor:!tutor})}>Tutor</button>}
         <button onClick={()=>dialog.current?.showModal()}>Settings</button>
       </header>
-      <Preview section={section} select={select}/>
+      <Plan study={study} section={section} select={select} change={change}/>
+      <div className={styles.notice} aria-live="polite">{learner.message}
+        {learner.failed && <button onClick={learner.retry}>Retry</button>}
+      </div>
       <div role="status">{status}</div>
     </main>
     {tutor && <><Handle side="right" value={preferences.right} change={right=>update({right})}/>
       <aside style={{width:preferences.right}}><h2>Tutor</h2><p>Tutoring will be available in milestone 4.</p></aside></>}
-    <dialog ref={dialog} aria-label="Settings">
+    <dialog ref={dialog} aria-label="Settings" onClose={()=>showCopies(false)}>
+      {copies?<Backups version={learner.version.current} back={()=>showCopies(false)}/>:<>
       <h2>Settings</h2>
       <label>Dark mode<input type="checkbox" checked={preferences.dark} onChange={e=>update({dark:e.target.checked})}/></label>
       <label>Text size<select value={preferences.scale} onChange={e=>update({scale:Number(e.target.value)})}>
         {scales.map(n=><option key={n} value={n}>{n}%</option>)}
       </select></label>
+      <button disabled={learner.busy||status==='Saving…'} onClick={()=>showCopies(true)}>Backups</button>
       <button className={styles.primary} onClick={()=>dialog.current?.close()}>Done</button>
+      </>}
     </dialog>
   </div>
 }
 
 const root=createRoot(document.getElementById('root')!)
-fetch('/preferences').then(r=>r.json()).then(data=>{
+Promise.all(['/preferences','/study'].map(path=>fetch(path).then(r=>r.json()))).then(([data,progress])=>{
   if(!valid(data)) throw new Error()
-  root.render(<Workspace initial={data}/>)
-}).catch(()=>root.render(<p>Could not load preferences. Restart Deutsch.</p>))
+  root.render(<Workspace initial={data} progress={progress}/>)
+}).catch(()=>root.render(<p>Could not load workspace. Restart Deutsch.</p>))

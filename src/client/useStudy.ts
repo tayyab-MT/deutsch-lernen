@@ -1,0 +1,47 @@
+import {useEffect,useRef,useState} from 'react'
+import type {Progress,Study} from '../shared/study.ts'
+
+export function useStudy(initial:Progress){
+  const [study,setStudy]=useState(initial.study)
+  const [message,setMessage]=useState('')
+  const version=useRef(initial.version)
+  const waiting=useRef<Study|null>(null)
+  const active=useRef(false)
+  const [failed,setFailed]=useState(false)
+  async function flush(){
+    if(active.current) return
+    active.current=true
+    setFailed(false)
+    setMessage('Saving progress…')
+    try{
+      while(waiting.current){
+        const latest=waiting.current
+        const res=await fetch('/study',{method:'POST',keepalive:true,
+          body:JSON.stringify({study:latest,version:version.current})})
+        if(res.status===409) throw new Error('conflict')
+        if(!res.ok) throw new Error()
+        version.current++
+        if(waiting.current===latest) waiting.current=null
+      }
+      setMessage('Progress saved')
+    } catch(error) {
+      setFailed(true)
+      setMessage(error instanceof Error && error.message==='conflict'
+        ?'Another session changed this plan. Copy your draft before reloading.'
+        :'Progress not saved. Check the launcher and retry.')
+    } finally {active.current=false}
+  }
+  useEffect(()=>{
+    function warn(e:BeforeUnloadEvent){
+      if(waiting.current) e.preventDefault()
+    }
+    window.addEventListener('beforeunload',warn)
+    return ()=>window.removeEventListener('beforeunload',warn)
+  },[])
+  function change(next:Study){
+    setStudy(next)
+    waiting.current=next
+    void flush()
+  }
+  return {study,change,version,message,failed,retry:flush,busy:message==='Saving progress…'||failed}
+}
