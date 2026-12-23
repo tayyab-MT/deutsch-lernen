@@ -1,5 +1,5 @@
 /.poc-history/
-/checkliste-ve-ueber-90-tage-data.pdf
+*.pdf
 /.local/
 .env*
 node_modules/

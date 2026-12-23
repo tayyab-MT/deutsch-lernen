@@ -20,4 +20,4 @@ Only one user and workspace per installation. The local server binds to 127.0.0.
 
 From the project directory run `node --test poc/test.mjs poc/auth.test.mjs poc/local.test.mjs`. These tests use a real loopback server and simulated OpenAI services. No plan usage required.
 
-Use `.\history.cmd status` and `.\history.cmd log --oneline` in PowerShell. The Git directory is .poc-history because this workspace restricts writes to .git. The existing study documents, skills and unrelated PDF are outside the proof-of-concept commits. No remote is configured.
+Use `git status` and `git log --oneline` from the project root. The repository includes the proof of concept, study documents and project skills. Local registration data, environment files and PDFs are ignored.
