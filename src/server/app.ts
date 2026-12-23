@@ -6,6 +6,7 @@ import {once} from 'node:events'
 import {valid} from '../shared/preferences.ts'
 import {InvalidBackup} from './backups.ts'
 import {validStudy} from '../shared/study.ts'
+import {config} from '../shared/config.ts'
 import {session} from './session.ts'
 import {Conflict,openWorkspace} from './storage.ts'
 
@@ -47,11 +48,11 @@ export async function launch(file:string,send:typeof fetch=fetch) {
           res.writeHead(303,{Location:'/signed-in'})
           return res.end()
         }
-        if(path==='/signed-in') return res.end('Return to Deutsch to check your connection. You can close this tab.')
+        if(path==='/signed-in') return res.end('Return to '+config.app.name+' to check your connection. You can close this tab.')
         if(path==='/study') return json(store.load())
         if(path==='/backups') return json(store.backups())
         if(path==='/export') {
-          res.setHeader('Content-Disposition','attachment; filename="Deutsch.json"')
+          res.setHeader('Content-Disposition','attachment; filename="'+config.app.name+'.json"')
           return json(store.snapshot())
         }
       }

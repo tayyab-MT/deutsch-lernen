@@ -5,7 +5,7 @@ Applies to every [milestone](../ROADMAP.md). Design for extended keyboard use at
 ## Visual rules
 
 - Use Inter throughout. Use white and off-white surfaces, near-black text, muted blue accents, thin neutral borders and 4 px corners. Reserve additional colour for meaning, including gender and corrections. Avoid gradients, decorative icons, illustrations, shadows, excessive cards, whitespace and motivational banners.
-- Use Deutsch as the working name without a logo. Support light and dark themes, global text scaling, accessible contrast, keyboard shortcuts and focus mode. Remember interface preferences. Omit sound effects and celebratory animations. Validate the design in the first working interface.
+- Use the [configured app name](../../src/shared/config.ts) without a logo. Support light and dark themes, global text scaling, accessible contrast, keyboard shortcuts and focus mode. Remember interface preferences. Omit sound effects and celebratory animations. Validate the design in the first working interface.
 - Use 14 px for supporting text, 16 px for content and 22 px for headings before global scaling. Use weight, spacing and alignment for hierarchy. Keep essential icons labelled. Use plain text where it works.
 - Reuse the theme variables in [workspace styles](../../src/client/workspace.module.css) and local CSS Modules. Keep consistent gender colours with written articles. Pair correction colours with text.
 

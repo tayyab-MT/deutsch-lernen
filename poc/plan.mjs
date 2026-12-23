@@ -4,7 +4,8 @@ import {Readable} from 'node:stream'
 
 const issuer = 'https://auth.openai.com'
 const resource = 'https://api.openai.com/v1'
-const model = 'gpt-6-luna'
+import {config,modelName,practiceName} from '../src/shared/config.ts'
+const {model,reasoningEffort}=config.tutor
 const scope = 'chatgpt.tokens.use.direct'
 const random = () => randomBytes(32).toString('base64url')
 export const sample = 'Heute ich bin müde.\nIch habe eine Termin.\nMorgen arbeite ich im Büro.'
@@ -19,7 +20,7 @@ export function begin(profile, redirect) {
     state:attempt.state,nonce:attempt.nonce,code_challenge_method:'S256',
     code_challenge:createHash('sha256').update(attempt.verifier).digest('base64url')
   })
-  if (!client) params.set('agent_name_hint','Deutsch Practice')
+  if (!client) params.set('agent_name_hint',practiceName)
   return {attempt,url:issuer+'/api/accounts/authorize?'+params}
 }
 
@@ -70,7 +71,7 @@ export async function catalog(token,send=fetch) {
   const headers={Authorization:'Bearer '+token}
   const {models}=await (await request(send,resource+'/models',{headers})).json()
   if (!models?.some(m=>m.visibility==='list' && m.slug===model))
-    throw new Notice('GPT-6 Luna is unavailable in your plan catalog. No grading request sent.')
+    throw new Notice(modelName+' is unavailable in your plan catalog. No grading request sent.')
 }
 
 export async function runCheck(token,send=fetch) {
@@ -83,7 +84,7 @@ export async function infer(token,content,send){
   const headers={Authorization:'Bearer '+token}
   const response=await request(send,resource+'/responses',{
     method:'POST',headers:{...headers,'Content-Type':'application/json'},
-    body:JSON.stringify({model,reasoning:{effort:'low'},store:false,stream:true,
+    body:JSON.stringify({model,reasoning:{effort:reasoningEffort},store:false,stream:true,
       input:[{role:'user',content}]})
   })
   const stream=Readable.fromWeb(response.body)
@@ -96,8 +97,8 @@ export async function infer(token,content,send){
       const {type,response:r}=JSON.parse(data)
       if (['error','response.failed','response.incomplete'].includes(type)) break
       if (type!=='response.completed' || r?.status!=='completed') continue
-      if (typeof r.model!=='string'||!/^gpt-6-luna(?:-\d{4}-\d{2}-\d{2})?$/.test(r.model))
-        throw new Notice('Returned model did not match GPT-6 Luna. Test stopped.')
+      if (typeof r.model!=='string'||(r.model!==model && r.model.replace(/-\d{4}-\d{2}-\d{2}$/,'')!==model))
+        throw new Notice('Returned model did not match '+modelName+'. Test stopped.')
       if(!Array.isArray(r.output)) break
       if(r.output.some(o=>!['message','reasoning'].includes(o?.type))) break
       const messages=r.output.filter(o=>o.type==='message')

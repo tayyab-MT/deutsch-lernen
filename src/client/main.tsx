@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
+import {config} from '../shared/config.ts'
 import {createRoot} from 'react-dom/client'
 import {bounds,scales,valid,type Preferences} from '../shared/preferences.ts'
 import styles from './workspace.module.css'
@@ -76,7 +77,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   const tutor=preferences.tutor&&!focus
   return <div className={styles.shell} data-dark={preferences.dark} style={{fontSize:preferences.scale+'%'}}>
     {nav && <><nav style={{width:preferences.left}}>
-      <div className={styles.brand}>Deutsch</div>
+      <div className={styles.brand}>{config.app.name}</div>
       <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
       <div className={styles.label}>Day {study.day}</div>
       {study.day===1 && ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
@@ -122,6 +123,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   </div>
 }
 
+document.title=config.app.name+' · Day 1'
 const root=createRoot(document.getElementById('root')!)
 Promise.all(['/preferences','/study'].map(path=>fetch(path).then(r=>r.json()))).then(([data,progress])=>{
   if(progress.damaged){
@@ -134,4 +136,4 @@ Promise.all(['/preferences','/study'].map(path=>fetch(path).then(r=>r.json()))).
   }
   if(!valid(data)||!progress.study) throw new Error()
   root.render(<Workspace initial={data} progress={progress}/>)
-}).catch(()=>root.render(<p>Could not load workspace. Restart Deutsch.</p>))
+}).catch(()=>root.render(<p>Could not load workspace. Restart {config.app.name}.</p>))

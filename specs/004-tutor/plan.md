@@ -16,7 +16,7 @@ The experiment runs its own server, sends a fixed sample and permits one check p
 | --- | --- | --- |
 | GET /tutor/status | Connection, eligibility, guard state and safe counters | No tokens, identifiers or outbound requests |
 | POST /tutor/connect and GET /auth/callback | Browser redirect and one-use return to clean workspace | Same-origin initiation, state, PKCE, nonce, issuer, key, audience, expiry, consent and installation checks. Preserve form Origin and private redirect policy. |
-| POST /tutor/confirm | Owner assertion for this session | Display Usage link, 90% recommendation and inability to verify billing. Reset on disconnect or expiry. |
+| POST /tutor/confirm | Owner assertion for this session | Display Usage link, configured limit recommendation and inability to verify billing. Reset on disconnect or expiry. |
 | POST /tutor/ask | Request ID, intent, exercise and attempt reference, learner question | One busy operation per session. Return request ID, target reference and plain-text answer or a typed failure. |
 | POST /tutor/disconnect | No provider secret from browser | Invalidate outstanding requests, clear memory and return disconnected. |
 
@@ -26,7 +26,7 @@ Use [the existing server](../../src/server/app.ts) for session and origin contro
 
 1. Add a Tutor component at the [workspace panel](../../src/client/main.tsx) and an explicit action on [submitted grammar answers](../../src/client/Grammar.tsx). Send a submitted answer reference or a typed question. Build an allowlist from the selected objective, exercise text, answer and short relevant context. Treat learner text as data. Exclude notes, unrelated drafts, credentials and full history.
 2. Persist pending work before sending. Store only task intent, learner-authored text or attempt reference, stable submission ID and state. Follow [state compatibility rules](../../docs/ARCHITECTURE.md). On restart an interrupted request becomes awaiting learner action. No queue drains on reconnect. Allow dismissing a pending request without deleting the exercise answer.
-3. Check exact catalog entry `gpt-6-luna` with low effort. Keep provider storage disabled as in the experiment. No caller-supplied model or endpoint. Require completed status, nonempty output and validated model identity under the experiment’s rules. Render plain text. Reject unknown, incomplete or malformed results.
+3. Check the exact catalog entry and request the effort defined in [shared configuration](../../src/shared/config.ts). Keep provider storage disabled as in the experiment. No caller-supplied model or endpoint. Require completed status, nonempty output and validated model identity under the experiment’s rules. Render plain text. Reject unknown, incomplete or malformed results.
 4. Related requests may share a signed-in session only when permitted. Assign a fresh ID to an intentional new request, reject duplicate IDs and do not replay uncertain submissions. Abort or discard on disconnect, edit, restore or changed identity. Keep explanations in memory. M6 consumes local evidence only unless a future decision defines adjudication.
 5. Map denial, sign-in required, unconfirmed spending, missing model, busy, quota, network and invalid response to distinct safe messages. No raw provider errors. On quota show the learner’s pending item and independent path. A transient failure never becomes an incorrect answer.
 
@@ -48,6 +48,6 @@ Use a synthetic missed answer. Ask why, review the correction, simulate a quota 
 ## Owner check for M4-T08
 
 1. Run [Start-Deutsch.cmd](../../Start-Deutsch.cmd). In Grammar, try a deliberately wrong first answer and finish the set. Select **Review with tutor** beside the missed attempt.
-2. Select **Continue with ChatGPT**. Authorise plan access in the new tab and return to Deutsch. This installation is separate from the experiment. Check the correct app in [Usage](https://chatgpt.com/settings/usage). Disable app credit use and automatic purchases. Set the app limit to 90%. Stop if you cannot verify the credit block.
+2. Select **Continue with ChatGPT**. Authorise plan access in the new tab and return to Deutsch. This installation is separate from the experiment. Check the correct app in [Usage](https://chatgpt.com/settings/usage). Disable app credit use and automatic purchases. Set the app limit to the percentage shown in Tutor. Stop if you cannot verify the credit block.
 3. Confirm in Deutsch. This checks the catalog. Only when ready, select **Send review** once. Check whether the explanation addresses that answer and the local mark stays unchanged. Check Usage again. A rounded 0% cannot establish exact consumption. Do not retry an uncertain submission automatically.
 4. **Disconnect ChatGPT** ends this app session and clears feedback. It leaves local learning data, the installation record and your browser login intact. Report only the outcome, explanation quality and any usage change. Omit private links and account details.

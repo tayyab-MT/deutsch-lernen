@@ -8,6 +8,6 @@ node src/server/start.ts --open
 if errorlevel 1 goto failed
 exit /b
 :failed
-echo Deutsch could not start. Check the message above.
+echo The app could not start. Check the message above.
 pause
 exit /b 1

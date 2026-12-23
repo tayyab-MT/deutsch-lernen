@@ -14,11 +14,11 @@
 
 Try [the launcher](../Start-Deutsch.cmd) → Grammar → hint → submit → retry → restart and resume. Review the [M3 criteria](../specs/003-grammar/spec.md). Other sections remain previews. Day 2 shows unfinished work.
 
-The separate [tutor experiment](../poc/README.md) passed nine offline checks. The learner reported one successful sign-in and one three-sentence correction with the previous model. The tutor and experiment now use GPT-6 Luna with low effort. Live Luna access and feedback remain unverified. The first two errors were fixed and the third sentence accepted. With the app cap at 90%, usage displayed 0%. That display cannot establish exact consumption, credit spend or capacity for a full day.
+The separate [tutor experiment](../poc/README.md) passed nine offline checks. The learner reported one successful sign-in and one three-sentence correction with the previous model. The tutor and experiment now use the [shared configuration](../src/shared/config.ts). Live model access and feedback remain unverified. The first two errors were fixed and the third sentence accepted. With the app cap at 90%, usage displayed 0%. That display cannot establish exact consumption, credit spend or capacity for a full day.
 
 ## Next handoff
 
-1. Follow the [M4 owner check](../specs/004-tutor/plan.md#owner-check-for-m4-t08) for one optional live review. The workspace has a separate registration. Recheck the 90% cap and credit block. Stop if uncertain.
+1. Follow the [M4 owner check](../specs/004-tutor/plan.md#owner-check-for-m4-t08) for one optional live review. The workspace has a separate registration. Recheck the recommended cap and credit block. Stop if uncertain.
 2. Record sanitised feedback and usage evidence. Simulations covered consent, model selection, targeted review after retry, quota, cancellation, stale replies, backup transfer and manual recovery. Never infer live access or advance to [M5](ROADMAP.md) without learner feedback.
 
 ## Decisions and evidence still needed

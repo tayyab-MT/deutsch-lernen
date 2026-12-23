@@ -87,10 +87,10 @@ The learner will spend $0 beyond their existing ChatGPT Plus subscription. No pa
 
 - Provide automatic AI assistance inside the app. A manual copy-and-paste workflow was rejected. If an AI feature cannot run within the existing allowance at zero extra cost, explain the limitation before changing scope.
 - Use ChatGPT as the only AI tutor. When its allowance runs out, keep independent practice available without switching to a local language model.
-- Use only GPT-6 Luna (`gpt-6-luna`) with low reasoning effort for the pilot. If unavailable, keep independent practice available without switching models.
+- Use only the model and reasoning effort in [shared configuration](../src/shared/config.ts) for the pilot. If unavailable, keep independent practice available without switching models.
 - Use scrollable lessons with collapsible sections and embedded exercises. A collapsible tutor panel should answer questions in context without leaving the lesson. Relevant context includes the lesson, answers, mistakes and learning history. Decide separately how much to send with each request.
 - Send only relevant context such as the objective, lesson excerpt, question, answer, recent attempts and summarised weaknesses. Keep the full learning history local.
-- Keep the owner-set app limit at 90% initially. Group feedback by question set where appropriate, offer expandable explanations and avoid unnecessary background requests. Track requests and available usage information during the pilot. Preserve answers awaiting feedback at quota limits.
+- Keep the owner-set app limit at the configured recommendation initially. Group feedback by question set where appropriate, offer expandable explanations and avoid unnecessary background requests. Track requests and available usage information during the pilot. Preserve answers awaiting feedback at quota limits.
 - The feasibility test covers one correction of three sentences. Model availability must be verified. The app cannot inspect the owner’s spending settings. See [ADR 0002](adr/0002-chatgpt-integration.md).
 
 ## P10 · Storage and recovery

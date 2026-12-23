@@ -1,3 +1,4 @@
+import {config,practiceName,tutorLabel,modelName} from '../src/shared/config.ts'
 import {createServer} from 'node:http'
 import {randomUUID} from 'node:crypto'
 import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs'
@@ -21,13 +22,13 @@ function page(){
     used ? '' : '<form method="post" action="/check"><label><input required type="checkbox" name="guard" value="on"> I checked Usage. App credit use and auto-purchases are off, or this app’s limit is below 100%.</label><button>Check three sentences</button></form>',
     '<form method="post" action="/disconnect"><button class="quiet">Disconnect locally</button></form>'
   ].join(''):'<form method="post" action="/login"><button>Continue with ChatGPT</button></form>'
-  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deutsch Practice</title><link rel="stylesheet" href="/style.css"><main>'+
-    '<header>Deutsch Practice <span>GPT-6 Luna · Low effort</span></header>'+
+  return '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(practiceName)+'</title><link rel="stylesheet" href="/style.css"><main>'+
+    '<header>'+escape(practiceName)+' <span>'+escape(tutorLabel)+'</span></header>'+
     '<h1>Check my German</h1><p>One practice set tests word order and articles. Only these three sentences and a short grading instruction go to OpenAI.</p>'+
     '<ol>'+sample.split('\n').map(s=>'<li lang="de">'+s+'</li>').join('')+'</ol>'+
-    (result?'<section><h2>Feedback from Luna</h2><div>'+escape(result)+'</div></section>':'')+
+    (result?'<section><h2>Feedback from '+escape(modelName)+'</h2><div>'+escape(result)+'</div></section>':'')+
     (message?'<p role="alert">'+escape(message)+'</p>':'')+
-    '<p>Uses your included allowance. <a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">Manage usage</a> before grading. This app cannot verify your credit settings.</p>'+
+    '<p>Uses your included allowance. <a href="'+escape(config.usage.url)+'" target="_blank" rel="noreferrer">Manage usage</a> before grading. Recommended limit '+config.usage.recommendedLimit+'%. This app cannot verify your credit settings.</p>'+
     controls+'<footer>Local test · One submission per sign-in · No API key or automatic retries</footer></main></html>'
 }
 const server=createServer(async(req,res)=>{

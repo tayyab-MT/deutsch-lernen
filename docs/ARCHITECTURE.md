@@ -23,6 +23,10 @@ Start-Practice.cmd → separate proof of concept → ChatGPT sign-in and test
 | Provider experiment | [test guide](../poc/README.md), [plan adapter](../poc/plan.mjs) | Separate fixed exercise. Both clients use the same provider protocol. |
 | Contextual tutor | [panel](../src/client/Tutor.tsx), [session](../src/server/session.ts), [state](../src/shared/tutor.ts) | The workspace uses its own registration beside the database. Session tokens and replies stay in memory. Confirm credit controls before catalog access. Only explicit sends use saved learner context. |
 
+### Shared settings
+
+Both launchers use [shared configuration](../src/shared/config.ts). See [ADR 0003](adr/0003-shared-config.md) for validation, privacy and stable storage identifiers.
+
 ### Current local protocol
 
 - Read or write preferences and study with GET or POST to `/preferences` and `/study`. Study updates carry the last observed version. A successful write increments it. On 409 preserve the unsaved work and show recovery instructions. Never blindly replay a stale snapshot.

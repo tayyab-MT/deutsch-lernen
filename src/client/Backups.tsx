@@ -1,4 +1,5 @@
 import {useEffect,useState} from 'react'
+import {config} from '../shared/config.ts'
 import styles from './workspace.module.css'
 
 type Selection={name:string}|{snapshot:unknown}
@@ -50,7 +51,7 @@ export function Backups({version,back}:{version:number,back?:()=>void}){
       if(file.size>12000000) throw new Error()
       choose({snapshot:JSON.parse(await file.text())})
       report('')
-    } catch {report('Choose a valid Deutsch JSON export.')}
+    } catch {report('Choose a valid '+config.app.name+' JSON export.')}
     finally {lock(false)}
   }
   return <div className={styles.copies}>

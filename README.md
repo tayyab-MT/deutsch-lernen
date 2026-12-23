@@ -25,6 +25,8 @@ Open **Settings → Backups** to save, restore or transfer your data. Automatic 
 
 ## Development
 
+Edit [shared settings](src/shared/config.ts) for the app name, model, effort and recommended usage limit. Restart the launcher after editing. See [the configuration decision](docs/adr/0003-shared-config.md).
+
 The React and TypeScript interface talks to a local Node.js server. Drizzle connects the server to SQLite. Vite builds the interface. Run these commands in PowerShell from the repository root.
 
 ```powershell

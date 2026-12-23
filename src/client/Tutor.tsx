@@ -1,3 +1,4 @@
+import {config,tutorLabel} from '../shared/config.ts'
 import type {useStudy} from './useStudy.ts'
 import {emptyTutor,resolveTarget,type Target,type Pending} from '../shared/tutor.ts'
 import {useLayoutEffect,useEffect,useState,useRef} from 'react'
@@ -9,7 +10,7 @@ const messages:Record<string,string>={
   timeout:'Request timed out. Check Usage before retrying.',
   denied:'Sign-in declined.',invalid:'Could not verify account or plan permission.',
   expired:'Access expired. Reconnect ChatGPT.',offline:'Cannot reach the service. Check your connection.',
-  quota:'Allowance reached. Continue independently.',model:'GPT-6 Luna · low effort unavailable. No other model will be used.'
+  quota:'Allowance reached. Continue independently.',model:tutorLabel+' unavailable. No other model will be used.'
 }
 const initial={connected:false,confirmed:false,error:'',connecting:false}
 export function Tutor({visible,learner,target,clear,section}:{section:string|null,target:Target|null,clear:()=>void,visible:boolean,learner:ReturnType<typeof useStudy>}){
@@ -99,13 +100,13 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
   }
   return <>
     <h2 tabIndex={-1}>Tutor</h2>
-    <p>{confirmed?'Ready · GPT-6 Luna · low effort':connected?'Connected · Check usage':connecting?'Awaiting sign-in':'Disconnected'}</p>
+    <p>{confirmed?'Ready · '+tutorLabel:connected?'Connected · Check usage':connecting?'Awaiting sign-in':'Disconnected'}</p>
     {error && <p role="alert">{messages[error]}</p>}
     {!connected && !connecting && <form method="post" target="_blank" rel="noopener" action="/tutor/connect">
       <button className={styles.primary} disabled={saving||working}>Continue with ChatGPT</button>
     </form>}
     <p>Grammar checks run locally.</p>
-    {connected && <p><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noreferrer">Check Usage</a> · Set this app to 90%. Deutsch cannot verify billing.</p>}
+    {connected && <p><a href={config.usage.url} target="_blank" rel="noreferrer">Check Usage</a> · Set this app to {config.usage.recommendedLimit}%. {config.app.name} cannot verify billing.</p>}
     {connected&&!confirmed&&<form onSubmit={e=>{e.preventDefault();void action('confirm')}}>
       <label><input type="checkbox" required/>I verified app credits and automatic purchases are off.</label>
       <button disabled={working} className={styles.primary}>Confirm and check access</button>

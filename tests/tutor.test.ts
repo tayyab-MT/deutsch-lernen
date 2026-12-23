@@ -1,3 +1,4 @@
+import {config} from '../src/shared/config.ts'
 import {expect,test} from 'vitest'
 import {mkdtempSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -50,11 +51,11 @@ test('requires owner confirmation and exact visible model, clears confirmation o
     await callback(await connect())
     const confirm=async(blocked:boolean)=>(await post('confirm',{blocked})).json()
     expect((await confirm(false)).confirmed).toBe(false)
-    for(const [slug,visibility] of [['other','list'],['gpt-6-luna','hide'],['gpt-6-luna-latest','list']]){
+    for(const [slug,visibility] of [['other','list'],[config.tutor.model,'hide'],[config.tutor.model+'-latest','list']]){
       fake.models=[{slug,visibility}]
       expect(await confirm(true)).toMatchObject({confirmed:false,error:'model'})
     }
-    fake.models=[{slug:'gpt-6-luna',visibility:'list'}]
+    fake.models=[{slug:config.tutor.model,visibility:'list'}]
     expect((await confirm(true)).confirmed).toBe(true)
     await post('disconnect')
     expect(await status()).toMatchObject({connected:false,confirmed:false})
@@ -94,7 +95,7 @@ test('one completed Luna response per submission, no partial or substituted answ
     expect(fake.requests).toHaveLength(1)
     expect(JSON.parse(fake.requests[0])).toMatchObject({model:'gpt-6-luna',reasoning:{effort:'low'},store:false})
     const partial=new Response('data: '+JSON.stringify({type:'response.completed',response:{
-      model:'gpt-6-luna',status:'completed',output:[{type:'message',status:'incomplete',content:[{type:'output_text',text:'half'}]}]
+      model:config.tutor.model,status:'completed',output:[{type:'message',status:'incomplete',content:[{type:'output_text',text:'half'}]}]
     }})+'\n')
     for(const result of [partial,completion('bad','wrong'),completion(' '),completion('partial',undefined,'incomplete')]){
       fake.respond=async()=>result

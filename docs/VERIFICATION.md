@@ -31,7 +31,7 @@ git diff --check
 git status --short
 ```
 
-Build before Playwright because the server serves the built directory. Allow local loopback connections. Run provider-related checks with simulated services. For changes touching the experiment, copy only the tracked proof-of-concept files to a disposable directory with the same layout. From that directory’s parent run `node --test poc/test.mjs poc/auth.test.mjs poc/local.test.mjs`. Its server writes registration metadata. Keep it away from personal data.
+Build before Playwright because the server serves the built directory. Allow local loopback connections. Run provider-related checks with simulated services. For changes touching the experiment, copy the tracked proof-of-concept files and `src/shared/config.ts` to a disposable directory with the same layout. From that directory’s parent run `node --test poc/test.mjs poc/auth.test.mjs poc/local.test.mjs`. Its server writes registration metadata. Keep it away from personal data.
 
 Review standards and spec coverage independently against the recorded base. Verify the milestone demo, keyboard path, both themes, failure paths and no accidental secrets or generated files. Fix and retest issues. Report what passed, what remains untested and what changed. Commit reviewed files locally in small steps and retain individual commits when merging. Never publish without explicit permission.
 
