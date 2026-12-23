@@ -36,6 +36,8 @@ The first command runs offline tests. The second starts a loopback server and pr
 
 ## Development partnership
 
+- Be extremely concise in all outputs. Sacrifice grammar for concision when useful. Keep key reasoning, trade-offs and limitations clear.
+
 - Read [the roadmap](docs/roadmap.md) for the active milestone. Work autonomously within one agreed milestone, including routine implementation, tests, review, documentation and local commits. Demonstrate the result and wait for learner feedback before the next milestone.
 - Prioritise understanding over permission prompts. Explain what is changing, how the pieces work together, why important choices were made, alternatives considered and trade-offs in plain language. Give short updates as work progresses. Flag consequential decisions before committing to them. Respect all required approvals.
 - At each milestone show what the learner can try, what passed, what remains uncertain and what comes next. Keep the roadmap current. Use the local Markdown workflow, small commits and short-lived branches. Review and test before merging into main. Preserve individual commits for eventual GitHub history. Never push without an explicit request.
