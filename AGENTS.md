@@ -4,8 +4,8 @@ Build a self-paced desktop web app for one German learner moving from A1 toward 
 
 ## Start here
 
-- Read [the handoff](docs/handoff.md) first in a new session. Check what has changed on disk before assuming a pending task is still open.
-- Use [product decisions](docs/product-decisions.md) for accepted behaviour and the [glossary](GLOSSARY.md) for terminology. Treat proposals in the handoff as open until the learner decides.
+- Read [the project overview](docs/project-overview.md) first in a new session. Check what has changed on disk before assuming a pending task is still open.
+- Use [product decisions](docs/product-decisions.md) for accepted behaviour and the [glossary](GLOSSARY.md) for terminology. Treat proposals in the project overview as open until the learner decides.
 - For authentication, model access or live testing, read [the proof-of-concept guide](poc/README.md). Never infer live access from passing offline tests.
 
 ## Commands
@@ -32,4 +32,10 @@ The first command runs offline tests. The second starts a loopback server and pr
 - Keep answers concise. Group independent design questions into numbered rounds with a recommendation for each. Accept exceptions when invited. Avoid reopening settled choices.
 - When a user names a project skill (plain, `/name` or `$name`), read `skills/<name>/SKILL.md`. Resolve its references locally and read any skills it calls. Project permissions still apply. Use `grill-with-docs` for the ongoing design interview when requested.
 - For code changes, work in small testable steps. Follow nearby ES module conventions in `poc/`. Test observable behaviour, simulate external services, and run the relevant suite. For fixes, reproduce the failure first.
-- Record accepted changes in the product decisions, new terms in the glossary, and verified progress or unresolved risks in the handoff. Keep these records separate. Report what passed, what remains untested and any assumptions.
+- Record accepted changes in the product decisions, new terms in the glossary, and verified progress or unresolved risks in the project overview. Keep these records separate. Report what passed, what remains untested and any assumptions.
+
+## Development partnership
+
+- Read [the roadmap](docs/roadmap.md) for the active milestone. Work autonomously within one agreed milestone, including routine implementation, tests, review, documentation and local commits. Demonstrate the result and wait for learner feedback before the next milestone.
+- Prioritise understanding over permission prompts. Explain what is changing, how the pieces work together, why important choices were made, alternatives considered and trade-offs in plain language. Give short updates as work progresses. Flag consequential decisions before committing to them. Respect all required approvals.
+- At each milestone show what the learner can try, what passed, what remains uncertain and what comes next. Keep the roadmap current. Use the local Markdown workflow, small commits and short-lived branches. Review and test before merging into main. Preserve individual commits for eventual GitHub history. Never push without an explicit request.

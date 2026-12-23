@@ -9,7 +9,7 @@ A numbered unit of the course, shown as “Day 1”, “Day 2” and so on. It c
 _Avoid_: Calendar day, deadline
 
 **Daily plan**:
-The recommended activities for one **study day**. The learner can also explore topics independently.
+Five hours of recommended activities for one **study day**. The learner can spread the plan across as many sessions as needed.
 _Avoid_: Fixed timetable
 
 **Study section**:
@@ -37,7 +37,7 @@ A practice activity that can span several **question sets**.
 _Avoid_: Question set
 
 **Question set**:
-Up to three questions from one **exercise** presented together.
+Questions from one **exercise** presented and reviewed together. The number varies with the task.
 _Avoid_: Entire exercise, batch
 
 **Priority correction**:
@@ -59,6 +59,10 @@ _Avoid_: Correct answer
 **Assisted attempt**:
 An answer produced with help such as a hint. An assisted answer can still be correct.
 _Avoid_: Wrong answer
+
+**Proficiency**:
+Consistent success on a **learning objective** across several sets of **independent attempts**, pending a later **review**.
+_Avoid_: Mastery, course level
 
 **Mastery**:
 Evidence that the learner can use a skill reliably and retain it on a later check.
