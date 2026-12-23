@@ -38,17 +38,11 @@ export async function launch(file:string,send:typeof fetch=fetch) {
         res.end(JSON.stringify(data))
       }
       if(req.method==='GET'){
-        if(path==='/tutor/status') return json(tutor.status())
-        async function bodyData(limit:number){
-        req.setEncoding('utf8')
-        let body=''
-        for await(const chunk of req){
-          body+=chunk
-          if(body.length>limit) throw new RangeError()
+        if(path==='/tutor/status'){
+          const {started,completed,failed}=store.progress().study.tutor!
+          return json({...tutor.status(),counters:{started,completed,failed}})
         }
-        return JSON.parse(body)
-      }
-      if(path?.startsWith('/auth/callback?')){
+        if(path?.startsWith('/auth/callback?')){
           if(!await tutor.callback(new URL(path,origin).searchParams)) return stop(403)
           res.writeHead(303,{Location:'/signed-in'})
           return res.end()

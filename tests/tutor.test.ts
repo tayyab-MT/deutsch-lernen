@@ -93,7 +93,10 @@ test('one completed Sol response per submission, no partial or substituted answe
     expect(results.filter(r=>r.answer)).toHaveLength(1)
     expect(fake.requests).toHaveLength(1)
     expect(JSON.parse(fake.requests[0])).toMatchObject({model:'gpt-6.2-sol',reasoning:{effort:'medium'},store:false})
-    for(const result of [completion('bad','wrong'),completion(' '),completion('partial',undefined,'incomplete')]){
+    const partial=new Response('data: '+JSON.stringify({type:'response.completed',response:{
+      model:'gpt-6.2-sol',status:'completed',output:[{type:'message',status:'incomplete',content:[{type:'output_text',text:'half'}]}]
+    }})+'\n')
+    for(const result of [partial,completion('bad','wrong'),completion(' '),completion('partial',undefined,'incomplete')]){
       fake.respond=async()=>result
       expect(await (await submit())()).toMatchObject({error:'invalidResponse'})
     }
@@ -114,6 +117,9 @@ test('quota, timeout and offline failures never auto-retry or expose provider de
       expect(await (await submit())()).toEqual({error})
     }
     expect(fake.requests.length).toBe(3)
+    const state=await (await callback(app.origin+'/tutor/status')).json()
+    expect(state.counters).toEqual({started:3,completed:0,failed:0})
+    expect(JSON.stringify(state)).not.toMatch(/Warum|synthetic/)
   }finally{await app.close()}
 })
 

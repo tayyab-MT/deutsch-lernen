@@ -1,5 +1,5 @@
 import type {useStudy} from './useStudy.ts'
-import {emptyTutor,questions,type Target,type Pending} from '../shared/tutor.ts'
+import {emptyTutor,resolveTarget,type Target,type Pending} from '../shared/tutor.ts'
 import {useLayoutEffect,useEffect,useState,useRef} from 'react'
 import styles from './workspace.module.css'
 
@@ -16,13 +16,12 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
   const {study,busy:saving,change,version,current}=learner
   const data=study.tutor??emptyTutor
   const {pending}=data
-  const selected=pending?pending.target:target
-  const exercise=questions.find(q=>q.id===selected?.question)
-  const original=selected&&selected.attempt!==null?study.lesson?.history[selected.question][selected.attempt].answer:null
   const [tokens,usage]=useState<number>()
   const [replyTarget,remember]=useState<Target|null>(null)
   const [feedback,show]=useState('')
-  const [text,write]=useState('')
+  const selected=pending?pending.target:feedback?replyTarget:target
+  const {exercise,answer:original}=resolveTarget(study.lesson,selected)
+  const text=data.draft
   const [busy,setBusy]=useState(false)
   const running=useRef<AbortController|null>(null)
   const [notice,report]=useState('')
@@ -35,7 +34,7 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
     remember(null)
     usage(undefined)
   }
-  useLayoutEffect(invalidate,[target,section,study.lesson,study.day,study.sections])
+  useLayoutEffect(invalidate,[target?.question,target?.attempt,section,study.lesson,study.day,study.sections])
   async function ask(item:Pending){
     if(running.current||saving||!confirmed) return
     const controller=new AbortController()
@@ -45,11 +44,10 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
     show('')
     remember(null)
     usage(undefined)
-    const tutor={...data,pending:item,started:data.started+1}
+    const tutor={...data,draft:item.intent==='question'?'':text,pending:item,started:data.started+1}
     const next={...study,tutor}
     try{
       if(!await change(next)||current.current!==next||controller.signal.aborted) return
-      write('')
       const response=await fetch('/tutor/ask',{method:'POST',signal:controller.signal,
         body:JSON.stringify({id:item.id,version:version.current})})
       if(!response.ok) throw Error()
@@ -112,17 +110,17 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
       <label><input type="checkbox" required/>I verified app credits and automatic purchases are off.</label>
       <button disabled={working} className={styles.primary}>Confirm and check access</button>
     </form>}
-    {exercise&&<p>{exercise.prompt}{original&&<><br/>Your answer · {original}</>}</p>}
-    {feedback&&<output>{replyTarget&&replyTarget.question!==target?.question&&<strong>{questions.find(q=>q.id===replyTarget.question)?.prompt}<br/></strong>}{feedback}</output>}
+    {exercise&&<p>{exercise.prompt}{original&&<><br/>Attempt {(selected?.attempt??0)+1} · {original}</>}</p>}
+    {feedback&&<output>{feedback}</output>}
     {busy?<p>Asking tutor… <button onClick={invalidate}>Cancel request</button></p>:pending?<div>
       <p>Waiting · {pending.text||'Answer review'}</p>
       <button disabled={!confirmed||saving} onClick={()=>void ask({...pending,id:crypto.randomUUID()})}>Retry request</button>
       <button disabled={saving} onClick={()=>void change({...study,tutor:{...data,pending:null}})}>Dismiss request</button>
     </div>:confirmed&&original&&!feedback?<><button disabled={saving} className={styles.primary}
       onClick={()=>void ask({intent:'review',target,text:'',id:crypto.randomUUID()})}>Send review</button>
-      <button onClick={clear}>Clear selection</button></>:confirmed&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target,id:crypto.randomUUID()})}}>
+      <button onClick={clear}>Clear selection</button></>:confirmed&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target:selected,id:crypto.randomUUID()})}}>
       <label htmlFor="question">Ask about German</label>
-      <textarea id="question" maxLength={2000} value={text} onChange={e=>write(e.target.value)}/>
+      <textarea id="question" maxLength={2000} value={text} onChange={e=>void change({...study,tutor:{...data,draft:e.target.value}})}/>
       <button className={styles.primary} disabled={saving||!text.trim()}>Ask tutor</button>
     </form>}
     <p aria-live="polite">{notice}</p>

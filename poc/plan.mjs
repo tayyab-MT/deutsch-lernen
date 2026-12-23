@@ -99,9 +99,12 @@ export async function infer(token,content,send){
       if (typeof r.model!=='string'||!/^gpt-6\.2-sol(?:-\d{4}-\d{2}-\d{2})?$/.test(r.model))
         throw new Notice('Returned model did not match GPT-6.2 Sol. Test stopped.')
       if(!Array.isArray(r.output)) break
-      const parts=r.output.filter(o=>o?.type==='message').flatMap(o=>Array.isArray(o.content)?o.content:[])
-        .filter(c=>c?.type==='output_text')
-      if(parts.some(c=>typeof c.text!=='string')) break
+      if(r.output.some(o=>!['message','reasoning'].includes(o?.type))) break
+      const messages=r.output.filter(o=>o.type==='message')
+      if(messages.some(m=>(m.status!==undefined&&m.status!=='completed')||
+        !Array.isArray(m.content)||!m.content.length)) break
+      const parts=messages.flatMap(m=>m.content)
+      if(parts.some(c=>c?.type!=='output_text'||typeof c.text!=='string'||!c.text.trim())) break
       const text=parts.map(c=>c.text).join('\n').trim()
       const tokens=r.usage?.total_tokens
       if (text) return {text,tokens:Number.isSafeInteger(tokens)&&tokens>=0?tokens:undefined}

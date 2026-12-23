@@ -104,7 +104,7 @@ test('upgrade twice and recover interrupted tutor work without replay or provide
   const copy=openWorkspace(join(root,'copy.db'))
   copy.restore(reopened.snapshot(),0)
   expect(copy.progress().study).toEqual(next)
-  for(const bad of [{...pending,token:'secret'},{...pending,text:'x'.repeat(2001)}]){
+  for(const bad of [{...pending,id:'-'.repeat(36)},{...pending,token:'secret'},{...pending,text:'x'.repeat(2001)}]){
     expect(()=>copy.saveStudy({...next,tutor:{...next.tutor,pending:bad}},1)).toThrow()
   }
   expect(copy.progress().version).toBe(1)

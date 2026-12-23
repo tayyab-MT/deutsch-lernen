@@ -16,7 +16,7 @@ export function validStudy(data:unknown):data is Study {
   if(!data || typeof data!=='object') return false
   const p=data as Study
   if(Object.keys(p).length!==(p.lesson?4:3)+('tutor' in p?1:0) ||
-    ('tutor' in p && !validTutor(p.tutor!,p.lesson)) || ("lesson" in p && !validLesson(p.lesson)) || ![1,2].includes(p.day) ||
+    ("lesson" in p && !validLesson(p.lesson)) || ('tutor' in p && !validTutor(p.tutor!,p.lesson)) || ![1,2].includes(p.day) ||
     !p.sections || typeof p.sections!=='object' || Array.isArray(p.sections) ||
     !(p.last===null || ids.includes(p.last))) return false
   return Object.entries(p.sections).every(([key,v])=>
