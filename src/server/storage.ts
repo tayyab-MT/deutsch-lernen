@@ -38,7 +38,8 @@ export function openWorkspace(file:string,now=()=>new Date()) {
     db.run(sql`INSERT OR REPLACE INTO preferences VALUES (1, ${JSON.stringify(prefs)})`)
   }
   function snapshot():Snapshot{
-    return {format:'deutsch-2',preferences:read(),study:progress().study}
+    const study=progress().study
+    return {format:study.vocabulary?'deutsch-3':'deutsch-2',preferences:read(),study}
   }
   return {
     progress, read, save, snapshot,

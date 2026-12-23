@@ -5,6 +5,7 @@ import {bounds,scales,valid,type Preferences} from '../shared/preferences.ts'
 import styles from './workspace.module.css'
 
 import {Backups} from './Backups.tsx'
+import {Skills} from './Skills.tsx'
 import {SelectQuestion} from './Grammar.tsx'
 import type {Target} from '../shared/tutor.ts'
 import {Tutor} from './Tutor.tsx'
@@ -45,6 +46,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
     if(id && study.last!==id) change({...study,last:id})
   }
   const [copies,showCopies]=useState(false)
+  const [skills,showSkills]=useState(false)
   const [focus,setFocus]=useState(false)
   const [saving,setSaving]=useState(false)
   const [status,report]=useState('')
@@ -79,6 +81,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
     {nav && <><nav style={{width:preferences.left}}>
       <div className={styles.brand}>{config.app.name}</div>
       <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
+      <button onClick={()=>showSkills(!skills)}>Mistakes and skill progress</button>
       <div className={styles.label}>Day {study.day}</div>
       {study.day===1 && ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
       <footer>Course preview</footer>
@@ -100,7 +103,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
           requestAnimationFrame(()=>document.querySelector<HTMLElement>('aside h2')?.focus())
         }
       }}>
-      <Plan study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>
+      {skills?<><button onClick={()=>showSkills(false)}>Back to learning</button><Skills study={study}/></>:<Plan study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>}
       </SelectQuestion.Provider>
       <div className={styles.notice} aria-live="polite">{learner.message}
         {learner.failed && <button onClick={learner.retry}>Retry</button>}

@@ -1,4 +1,6 @@
 import {Grammar} from './Grammar.tsx'
+import {Vocabulary} from './Vocabulary.tsx'
+import {WordLookup} from './WordLookup.tsx'
 import {ids,minutes,draftLimit,type Study,type Section} from '../shared/study.ts'
 import styles from './workspace.module.css'
 
@@ -24,17 +26,19 @@ type Props={
   change:(study:Study)=>void
 }
 export function Plan({study,section,select,change}:Props) {
+  if(section==='vocabulary'||section==='revision')return <Vocabulary study={study} change={change} review={section==='revision'}/>
   const unfinished=ids.filter(id=>!study.sections[id]?.complete)
   if(study.day===2) return <article>
     <div className={styles.label}>Day 2</div>
     <h1>End of the Day 1 pilot</h1>
+    <button onClick={()=>select('revision')}>Review Day 1 vocabulary</button>
     <p>Day 2 lessons are not available yet. Your Day 1 work is saved.</p>
     <h2 className={styles.subhead}>Unfinished from Day 1</h2>
     {!unfinished.length && <p>All sections complete.</p>}
     {unfinished.map(id=><p key={id}>{title(id)} · {state(study,id)}</p>)}
     <button className={styles.primary} onClick={()=>change({...study,day:1})}>Previous day</button>
   </article>
-  if(section==='grammar') return <Grammar study={study} change={change} back={()=>select(null)}/>
+  if(section==='grammar') return <><WordLookup/><Grammar study={study} change={change} back={()=>select(null)}/></>
   if(section){
     const item=sections[section]
     const entry=study.sections[section]??{draft:'',complete:false}

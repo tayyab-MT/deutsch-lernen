@@ -1,6 +1,10 @@
 # Development checkpoint
 
-**M4 implemented and verified offline. Stop for feedback before M5.** [M4-T08](../specs/004-tutor/tasks.md) remains open for the account owner.
+**M5 and M6 in progress on `feature/m5-vocabulary`, based on `a152b1a`.** Learner authorised both milestones and approved the 85% / 12-attempt proficiency rule plus a later fresh 3/3 mastery check. Implementation remains incomplete. Do not treat this branch as milestone acceptance.
+
+Current work includes the 30-entry authored bank, validation, vocabulary and revision screens, transfer of vocabulary state, grammar dictionary lookup and initial mistake projections. Build and 22 Vitest checks pass. The new browser journey verifies vocabulary recovery and lookup, with Escape-focus verification still pending at this checkpoint.
+
+Continue with M5-T02 onward. Finish authored word links, robust active-set recovery, review transitions and independent versus assisted evidence. M6 still needs fresh delayed-check content and delivery, targeted variants, persistent dismissal, broader boundary tests and reviewed integration. Both milestone checklists remain open. No live provider calls were made.
 
 ## Last verified application
 

@@ -1,0 +1,643 @@
+[
+  {
+    "id": "sein",
+    "revision": 1,
+    "word": "sein",
+    "pos": "verb",
+    "sense": "to be",
+    "meaning": "to be",
+    "example": "Ich bin heute hier.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "bin",
+        "bist",
+        "ist",
+        "sind",
+        "seid",
+        "sind"
+      ],
+      "preterite": "war",
+      "participle": "gewesen",
+      "auxiliary": "sein",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "haben",
+    "revision": 1,
+    "word": "haben",
+    "pos": "verb",
+    "sense": "to have",
+    "meaning": "to have",
+    "example": "Ich habe einen Termin.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "habe",
+        "hast",
+        "hat",
+        "haben",
+        "habt",
+        "haben"
+      ],
+      "preterite": "hatte",
+      "participle": "gehabt",
+      "auxiliary": "haben",
+      "governedCases": [
+        "accusative"
+      ]
+    }
+  },
+  {
+    "id": "kommen",
+    "revision": 1,
+    "word": "kommen",
+    "pos": "verb",
+    "sense": "to come",
+    "meaning": "to come",
+    "example": "Ich komme aus Berlin.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "komme",
+        "kommst",
+        "kommt",
+        "kommen",
+        "kommt",
+        "kommen"
+      ],
+      "preterite": "kam",
+      "participle": "gekommen",
+      "auxiliary": "sein",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "wohnen",
+    "revision": 1,
+    "word": "wohnen",
+    "pos": "verb",
+    "sense": "to live",
+    "meaning": "to live",
+    "example": "Ich wohne in Köln.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "wohne",
+        "wohnst",
+        "wohnt",
+        "wohnen",
+        "wohnt",
+        "wohnen"
+      ],
+      "preterite": "wohnte",
+      "participle": "gewohnt",
+      "auxiliary": "haben",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "lernen",
+    "revision": 1,
+    "word": "lernen",
+    "pos": "verb",
+    "sense": "to learn",
+    "meaning": "to learn",
+    "example": "Wir lernen Deutsch.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "lerne",
+        "lernst",
+        "lernt",
+        "lernen",
+        "lernt",
+        "lernen"
+      ],
+      "preterite": "lernte",
+      "participle": "gelernt",
+      "auxiliary": "haben",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "sprechen",
+    "revision": 1,
+    "word": "sprechen",
+    "pos": "verb",
+    "sense": "to speak",
+    "meaning": "to speak",
+    "example": "Ich spreche Englisch.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "spreche",
+        "sprichst",
+        "spricht",
+        "sprechen",
+        "sprecht",
+        "sprechen"
+      ],
+      "preterite": "sprach",
+      "participle": "gesprochen",
+      "auxiliary": "haben",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "arbeiten",
+    "revision": 1,
+    "word": "arbeiten",
+    "pos": "verb",
+    "sense": "to work",
+    "meaning": "to work",
+    "example": "Sie arbeitet im Büro.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general",
+    "forms": {
+      "present": [
+        "arbeite",
+        "arbeitest",
+        "arbeitet",
+        "arbeiten",
+        "arbeitet",
+        "arbeiten"
+      ],
+      "preterite": "arbeitete",
+      "participle": "gearbeitet",
+      "auxiliary": "haben",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "heissen",
+    "revision": 1,
+    "word": "heißen",
+    "pos": "verb",
+    "sense": "to be called",
+    "meaning": "to be called",
+    "example": "Ich heiße Sam.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "present": [
+        "heiße",
+        "heißt",
+        "heißt",
+        "heißen",
+        "heißt",
+        "heißen"
+      ],
+      "preterite": "hieß",
+      "participle": "geheißen",
+      "auxiliary": "haben",
+      "governedCases": []
+    }
+  },
+  {
+    "id": "heute",
+    "revision": 1,
+    "word": "heute",
+    "pos": "adverb",
+    "sense": "today",
+    "meaning": "today",
+    "example": "Heute bin ich hier.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general"
+  },
+  {
+    "id": "morgen",
+    "revision": 1,
+    "word": "morgen",
+    "pos": "adverb",
+    "sense": "tomorrow",
+    "meaning": "tomorrow",
+    "example": "Morgen habe ich Zeit.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general"
+  },
+  {
+    "id": "hier",
+    "revision": 1,
+    "word": "hier",
+    "pos": "adverb",
+    "sense": "here",
+    "meaning": "here",
+    "example": "Wir arbeiten hier.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "general"
+  },
+  {
+    "id": "name",
+    "revision": 1,
+    "word": "der Name",
+    "pos": "noun",
+    "sense": "name",
+    "meaning": "name",
+    "example": "Mein Name ist Sam.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "der",
+      "plural": "Namen",
+      "aliases": [
+        "Name",
+        "Namen"
+      ]
+    }
+  },
+  {
+    "id": "stadt",
+    "revision": 1,
+    "word": "die Stadt",
+    "pos": "noun",
+    "sense": "city",
+    "meaning": "city",
+    "example": "Die Stadt ist groß.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "die",
+      "plural": "Städte",
+      "aliases": [
+        "Stadt",
+        "Städte"
+      ]
+    }
+  },
+  {
+    "id": "land",
+    "revision": 1,
+    "word": "das Land",
+    "pos": "noun",
+    "sense": "country",
+    "meaning": "country",
+    "example": "Das Land ist schön.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "das",
+      "plural": "Länder",
+      "aliases": [
+        "Land",
+        "Länder"
+      ]
+    }
+  },
+  {
+    "id": "sprache",
+    "revision": 1,
+    "word": "die Sprache",
+    "pos": "noun",
+    "sense": "language",
+    "meaning": "language",
+    "example": "Deutsch ist eine Sprache.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "die",
+      "plural": "Sprachen",
+      "aliases": [
+        "Sprache",
+        "Sprachen"
+      ]
+    }
+  },
+  {
+    "id": "studium",
+    "revision": 1,
+    "word": "das Studium",
+    "pos": "noun",
+    "sense": "university studies",
+    "meaning": "university studies",
+    "example": "Mein Studium ist interessant.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "das",
+      "plural": "Studien",
+      "aliases": [
+        "Studium",
+        "Studien"
+      ]
+    }
+  },
+  {
+    "id": "universitat",
+    "revision": 1,
+    "word": "die Universität",
+    "pos": "noun",
+    "sense": "university",
+    "meaning": "university",
+    "example": "Ich lerne an der Universität.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "die",
+      "plural": "Universitäten",
+      "aliases": [
+        "Universität",
+        "Universitäten"
+      ]
+    }
+  },
+  {
+    "id": "beruf",
+    "revision": 1,
+    "word": "der Beruf",
+    "pos": "noun",
+    "sense": "occupation",
+    "meaning": "occupation",
+    "example": "Was sind Sie von Beruf?",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "article": "der",
+      "plural": "Berufe",
+      "aliases": [
+        "Beruf",
+        "Berufe"
+      ]
+    }
+  },
+  {
+    "id": "frage",
+    "revision": 1,
+    "word": "die Frage",
+    "pos": "noun",
+    "sense": "question",
+    "meaning": "question",
+    "example": "Ich habe eine Frage.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "exam",
+    "forms": {
+      "article": "die",
+      "plural": "Fragen",
+      "aliases": [
+        "Frage",
+        "Fragen"
+      ]
+    }
+  },
+  {
+    "id": "antwort",
+    "revision": 1,
+    "word": "die Antwort",
+    "pos": "noun",
+    "sense": "answer",
+    "meaning": "answer",
+    "example": "Die Antwort ist richtig.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "exam",
+    "forms": {
+      "article": "die",
+      "plural": "Antworten",
+      "aliases": [
+        "Antwort",
+        "Antworten"
+      ]
+    }
+  },
+  {
+    "id": "termin",
+    "revision": 1,
+    "word": "der Termin",
+    "pos": "noun",
+    "sense": "appointment",
+    "meaning": "appointment",
+    "example": "Ich habe einen Termin.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "exam",
+    "forms": {
+      "article": "der",
+      "plural": "Termine",
+      "aliases": [
+        "Termin",
+        "Termine"
+      ]
+    }
+  },
+  {
+    "id": "uhrzeit",
+    "revision": 1,
+    "word": "die Uhrzeit",
+    "pos": "noun",
+    "sense": "time of day",
+    "meaning": "time of day",
+    "example": "Welche Uhrzeit passt Ihnen?",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "exam",
+    "forms": {
+      "article": "die",
+      "plural": "Uhrzeiten",
+      "aliases": [
+        "Uhrzeit",
+        "Uhrzeiten"
+      ]
+    }
+  },
+  {
+    "id": "adresse",
+    "revision": 1,
+    "word": "die Adresse",
+    "pos": "noun",
+    "sense": "address",
+    "meaning": "address",
+    "example": "Wie lautet Ihre Adresse?",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "exam",
+    "forms": {
+      "article": "die",
+      "plural": "Adressen",
+      "aliases": [
+        "Adresse",
+        "Adressen"
+      ]
+    }
+  },
+  {
+    "id": "stelle",
+    "revision": 1,
+    "word": "die Stelle",
+    "pos": "noun",
+    "sense": "job position",
+    "meaning": "job position",
+    "example": "Ich suche eine Stelle.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "work",
+    "forms": {
+      "article": "die",
+      "plural": "Stellen",
+      "aliases": [
+        "Stelle",
+        "Stellen"
+      ]
+    }
+  },
+  {
+    "id": "bewerbung",
+    "revision": 1,
+    "word": "die Bewerbung",
+    "pos": "noun",
+    "sense": "application",
+    "meaning": "application",
+    "example": "Ich schreibe eine Bewerbung.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "work",
+    "forms": {
+      "article": "die",
+      "plural": "Bewerbungen",
+      "aliases": [
+        "Bewerbung",
+        "Bewerbungen"
+      ]
+    }
+  },
+  {
+    "id": "vorstellungsgesprach",
+    "revision": 1,
+    "word": "das Vorstellungsgespräch",
+    "pos": "noun",
+    "sense": "job interview",
+    "meaning": "job interview",
+    "example": "Das Vorstellungsgespräch beginnt morgen.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "work",
+    "forms": {
+      "article": "das",
+      "plural": "Vorstellungsgespräche",
+      "aliases": [
+        "Vorstellungsgespräch",
+        "Vorstellungsgespräche"
+      ]
+    }
+  },
+  {
+    "id": "erfahrung",
+    "revision": 1,
+    "word": "die Erfahrung",
+    "pos": "noun",
+    "sense": "experience",
+    "meaning": "experience",
+    "example": "Ich habe Erfahrung mit Java.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "work",
+    "forms": {
+      "article": "die",
+      "plural": "Erfahrungen",
+      "aliases": [
+        "Erfahrung",
+        "Erfahrungen"
+      ]
+    }
+  },
+  {
+    "id": "softwareentwicklung",
+    "revision": 1,
+    "word": "die Softwareentwicklung",
+    "pos": "noun",
+    "sense": "software development",
+    "meaning": "software development",
+    "example": "Ich interessiere mich für Softwareentwicklung.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "work",
+    "forms": {
+      "article": "die",
+      "plural": null,
+      "aliases": [
+        "Softwareentwicklung"
+      ]
+    }
+  },
+  {
+    "id": "sich-vorstellen",
+    "revision": 1,
+    "word": "sich vorstellen",
+    "pos": "phrase",
+    "sense": "to introduce oneself",
+    "meaning": "to introduce oneself",
+    "example": "Ich stelle mich kurz vor.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "present": [
+        "stelle mich vor",
+        "stellst dich vor",
+        "stellt sich vor",
+        "stellen uns vor",
+        "stellt euch vor",
+        "stellen sich vor"
+      ],
+      "preterite": "stellte sich vor",
+      "participle": "sich vorgestellt",
+      "auxiliary": "haben",
+      "governedCases": [
+        "reflexive accusative"
+      ]
+    }
+  },
+  {
+    "id": "sich-interessieren-fur",
+    "revision": 1,
+    "word": "sich interessieren für",
+    "pos": "phrase",
+    "sense": "to be interested in",
+    "meaning": "to be interested in",
+    "example": "Ich interessiere mich für Informatik.",
+    "theme": "introductions",
+    "level": "A1",
+    "category": "introductions",
+    "forms": {
+      "present": [
+        "interessiere mich",
+        "interessierst dich",
+        "interessiert sich",
+        "interessieren uns",
+        "interessiert euch",
+        "interessieren sich"
+      ],
+      "preterite": "interessierte sich",
+      "participle": "sich interessiert",
+      "auxiliary": "haben",
+      "governedCases": [
+        "für + accusative"
+      ]
+    }
+  }
+]
