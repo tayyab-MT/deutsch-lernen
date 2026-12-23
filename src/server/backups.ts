@@ -4,11 +4,12 @@ import {randomUUID} from 'node:crypto'
 import {valid,type Preferences} from '../shared/preferences.ts'
 import {validStudy,type Study} from '../shared/study.ts'
 
-export type Snapshot={format:'deutsch-1',preferences:Preferences,study:Study}
+export type Snapshot={format:'deutsch-1'|'deutsch-2',preferences:Preferences,study:Study}
 export class InvalidBackup extends Error {}
 export function check(data:unknown):asserts data is Snapshot {
   const b=data as Snapshot
-  if(!b || b.format!=='deutsch-1'|| !valid(b.preferences)|| !validStudy(b.study))
+  if(!b || Object.keys(b).length!==3 || !valid(b.preferences)|| !validStudy(b.study)
+    || b.format!==(b.study.tutor?'deutsch-2':'deutsch-1'))
     throw new InvalidBackup()
 }
 

@@ -84,3 +84,30 @@ test('recover from unreadable saved progress without requiring a working snapsho
   expect(store.progress().study.day).toBe(1)
   store.close()
 })
+
+test('upgrade twice and recover interrupted tutor work without replay or provider data',()=>{
+  const root=mkdtempSync(join(tmpdir(),'upgrade-'))
+  const file=join(root,'study.db')
+  const store=openWorkspace(file)
+  const lesson={revision:1,current:'people',drafts:{first:'Grüße'},hints:[],history:{}}
+  const legacy={format:'deutsch-1',preferences:store.read(),study:{day:1,last:'grammar',sections:{},lesson}}
+  store.restore(legacy,0)
+  store.restore(legacy,1)
+  const snapshot=store.snapshot()
+  expect(snapshot).toMatchObject({format:'deutsch-2',study:{lesson,tutor:{pending:null,started:0}}})
+  const pending={id:crypto.randomUUID(),intent:'question' as const,text:'Warum ü?',target:null}
+  const next={...snapshot.study,tutor:{...snapshot.study.tutor!,started:1,pending}}
+  store.saveStudy(next,2)
+  expect(()=>store.saveStudy(next,2)).toThrow()
+  store.close()
+  const reopened=openWorkspace(file)
+  const copy=openWorkspace(join(root,'copy.db'))
+  copy.restore(reopened.snapshot(),0)
+  expect(copy.progress().study).toEqual(next)
+  for(const bad of [{...pending,token:'secret'},{...pending,text:'x'.repeat(2001)}]){
+    expect(()=>copy.saveStudy({...next,tutor:{...next.tutor,pending:bad}},1)).toThrow()
+  }
+  expect(copy.progress().version).toBe(1)
+  reopened.close()
+  copy.close()
+})

@@ -1,4 +1,6 @@
-import {useEffect,useState} from 'react'
+import type {useStudy} from './useStudy.ts'
+import {emptyTutor,type Pending} from '../shared/tutor.ts'
+import {useEffect,useState,useRef} from 'react'
 import styles from './workspace.module.css'
 
 const messages:Record<string,string>={
@@ -7,7 +9,35 @@ const messages:Record<string,string>={
   quota:'Allowance reached. Continue independently.',model:'Sol medium unavailable. No other model will be used.'
 }
 const initial={connected:false,confirmed:false,error:'',connecting:false}
-export function Tutor({visible,saving}:{visible:boolean,saving:boolean}){
+export function Tutor({visible,learner}:{visible:boolean,learner:ReturnType<typeof useStudy>}){
+  const {study,busy:saving,change,version,current}=learner
+  const data=study.tutor??emptyTutor
+  const {pending}=data
+  const [text,write]=useState('')
+  const [busy,setBusy]=useState(false)
+  const running=useRef<AbortController|null>(null)
+  const [notice,report]=useState('')
+  async function ask(item:Pending){
+    if(running.current||saving||!confirmed) return
+    const controller=new AbortController()
+    running.current=controller
+    setBusy(true)
+    report('')
+    const tutor={...data,pending:item,started:data.started+1}
+    const next={...study,tutor}
+    try{
+      if(!await change(next)||current.current!==next||controller.signal.aborted) return
+      write('')
+      const response=await fetch('/tutor/ask',{method:'POST',signal:controller.signal,
+        body:JSON.stringify({id:item.id,version:version.current})})
+      if(!response.ok) throw Error()
+    }catch{
+      if(!controller.signal.aborted) report(messages.offline)
+    }finally{
+      running.current=null
+      setBusy(false)
+    }
+  }
   const [status,setStatus]=useState(initial)
   const [working,work]=useState(false)
   const {connected,confirmed,connecting,error}=status
@@ -45,6 +75,16 @@ export function Tutor({visible,saving}:{visible:boolean,saving:boolean}){
       <label><input type="checkbox" required/>I verified app credits and automatic purchases are off.</label>
       <button disabled={working} className={styles.primary}>Confirm and check access</button>
     </form>}
+    {busy?<p>Asking tutor…</p>:pending?<div>
+      <p>Waiting · {pending.text||'Answer review'}</p>
+      <button disabled={!confirmed||saving} onClick={()=>void ask({...pending,id:crypto.randomUUID()})}>Retry request</button>
+      <button disabled={saving} onClick={()=>void change({...study,tutor:{...data,pending:null}})}>Dismiss request</button>
+    </div>:confirmed&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target:null,id:crypto.randomUUID()})}}>
+      <label htmlFor="question">Ask about German</label>
+      <textarea id="question" maxLength={2000} value={text} onChange={e=>write(e.target.value)}/>
+      <button className={styles.primary} disabled={saving||!text.trim()}>Ask tutor</button>
+    </form>}
+    <p aria-live="polite">{notice}</p>
     {(connected||connecting)&&<button onClick={()=>void action('disconnect')}>{connecting?'Cancel sign-in':'Disconnect ChatGPT'}</button>}
   </>
 }

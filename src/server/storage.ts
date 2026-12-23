@@ -1,7 +1,7 @@
 import {sql} from 'drizzle-orm'
 import {drizzle} from 'drizzle-orm/node-sqlite'
 import {defaults,valid,type Preferences} from '../shared/preferences.ts'
-import {validStudy,type Study,type Progress} from '../shared/study.ts'
+import {upgrade,validStudy,type Study,type Progress} from '../shared/study.ts'
 import {backups,check,type Snapshot} from './backups.ts'
 
 export class Conflict extends Error {}
@@ -19,11 +19,13 @@ export function openWorkspace(file:string,now=()=>new Date()) {
     const row=raw()
     const study:unknown=JSON.parse(row.data)
     if(!validStudy(study)) throw new SyntaxError('Invalid stored progress')
-    return {version:row.version,study}
+    return {version:row.version,study:upgrade(study)}
   }
   function update(study:Study,version:number){
     if(!validStudy(study)) throw new Error('Invalid study')
-    const result=db.run(sql`UPDATE progress SET version=version+1,data=${JSON.stringify(study)} WHERE id=1 AND version=${version}`)
+    const content=JSON.stringify(upgrade(study))
+    if(content.length>3999000) throw new RangeError()
+    const result=db.run(sql`UPDATE progress SET version=version+1,data=${content} WHERE id=1 AND version=${version}`)
     if(!result.changes) throw new Conflict('Stale progress')
   }
   function read():Preferences {
@@ -36,7 +38,7 @@ export function openWorkspace(file:string,now=()=>new Date()) {
     db.run(sql`INSERT OR REPLACE INTO preferences VALUES (1, ${JSON.stringify(prefs)})`)
   }
   function snapshot():Snapshot{
-    return {format:'deutsch-1',preferences:read(),study:progress().study}
+    return {format:'deutsch-2',preferences:read(),study:progress().study}
   }
   return {
     progress, read, save, snapshot,

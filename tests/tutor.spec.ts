@@ -56,3 +56,27 @@ test('consent opens separately and disconnect removes plan access',async({page},
     expect(fake.requests).toHaveLength(0)
   }finally{await app.close()}
 })
+
+test('interrupted question waits across restart until explicitly dismissed',async({page},info)=>{
+  const fake=simulated()
+  const file=info.outputPath('pending.sqlite')
+  let app=await launch(file,fake.send)
+  try{
+    await page.goto(app.link)
+    await page.getByRole('button',{name:'Tutor',exact:true}).click()
+    await signIn(page,fake)
+    await page.route('**/tutor/ask',route=>route.abort())
+    await page.getByLabel('Ask about German').fill('Warum Grüße?')
+    const sent=page.waitForRequest('**/tutor/ask')
+    await page.getByText('Ask tutor',{exact:true}).click()
+    await sent
+    await app.close()
+    app=await launch(file,fake.send)
+    await page.goto(app.link)
+    await expect(page.getByText(/Waiting.*Warum Grüße/)).toBeVisible()
+    await expect(page.getByText('Retry request')).toBeDisabled()
+    await page.getByText('Dismiss request').click()
+    await expect(page.getByText('Retry request')).toHaveCount(0)
+    expect(fake.requests).toHaveLength(0)
+  }finally{await app.close()}
+})

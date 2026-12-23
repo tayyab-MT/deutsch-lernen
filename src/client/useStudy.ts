@@ -4,6 +4,7 @@ import type {Progress,Study} from '../shared/study.ts'
 export function useStudy(initial:Progress){
   const [study,setStudy]=useState(initial.study)
   const [message,setMessage]=useState('')
+  const current=useRef(initial.study)
   const version=useRef(initial.version)
   const waiting=useRef<Study|null>(null)
   const active=useRef(false)
@@ -26,6 +27,7 @@ export function useStudy(initial:Progress){
         if(waiting.current===latest) waiting.current=null
       }
       setMessage('Progress saved')
+      return true
     } catch(error) {
       setFailed(true)
       setMessage(error instanceof Error && error.message==='conflict'
@@ -41,9 +43,10 @@ export function useStudy(initial:Progress){
     return ()=>window.removeEventListener('beforeunload',warn)
   },[])
   function change(next:Study){
+    current.current=next
     setStudy(next)
     waiting.current=next
-    void flush()
+    return flush()
   }
-  return {study,change,version,message,failed,retry:flush,busy:saving||failed}
+  return {current,study,change,version,message,failed,retry:flush,busy:saving||failed}
 }

@@ -94,7 +94,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <div role="status">{status}</div>
     </main>
     {tutor && <><Handle side="right" value={preferences.right} change={right=>update({right})}/></>}
-      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} saving={learner.busy}/></aside>
+      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner}/></aside>
     <dialog ref={dialog} aria-label="Settings" onClose={()=>showCopies(false)}>
       {copies?<Backups version={learner.version.current} back={()=>showCopies(false)}/>:<>
       <h2>Settings</h2>
