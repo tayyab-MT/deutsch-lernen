@@ -50,7 +50,7 @@ export async function launch(file:string) {
           let body=''
           for await (const chunk of req) {
             body+=chunk
-            if (body.length>120000) return stop(413)
+            if (body.length>4000000) return stop(413)
           }
           const data:unknown=JSON.parse(body)
           if(path==='/backups') return json(store.backup())

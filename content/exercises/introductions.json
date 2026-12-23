@@ -1,0 +1,292 @@
+[
+  {
+    "id": "people",
+    "title": "Choose the right pronoun",
+    "instructions": "Write the German subject pronoun for each description. Capitalisation matters for formal Sie.",
+    "questions": [
+      {
+        "id": "self",
+        "objective": "pronouns",
+        "prompt": "I — talking about yourself",
+        "answer": "ich",
+        "hint": "Think of “Ich bin …”",
+        "why": "Ich refers to the speaker."
+      },
+      {
+        "id": "friend",
+        "objective": "pronouns",
+        "prompt": "you — speaking to one friend",
+        "answer": "du",
+        "hint": "Use the familiar singular.",
+        "why": "Du addresses one person you know well."
+      },
+      {
+        "id": "team",
+        "objective": "pronouns",
+        "prompt": "we — you and your team",
+        "answer": "wir",
+        "hint": "Include yourself.",
+        "why": "Wir includes the speaker and at least one other person."
+      },
+      {
+        "id": "recruiter",
+        "objective": "pronouns",
+        "prompt": "you — addressing a recruiter formally",
+        "answer": "Sie",
+        "hint": "Use a capital S.",
+        "why": "Formal Sie works for one person or several.",
+        "strictCase": true
+      },
+      {
+        "id": "others",
+        "objective": "pronouns",
+        "prompt": "they — referring to two colleagues, mid-sentence",
+        "answer": "sie",
+        "hint": "Use a lowercase s.",
+        "why": "Lowercase sie can mean “they”. The verb and context distinguish “they” from “she”.",
+        "strictCase": true
+      }
+    ]
+  },
+  {
+    "id": "being",
+    "title": "Introduce yourself with sein",
+    "instructions": "Fill each gap with the correct form of sein (to be).",
+    "questions": [
+      {
+        "id": "name",
+        "objective": "sein",
+        "prompt": "Ich ___ Alex.",
+        "answer": "bin",
+        "hint": "Use the ich row.",
+        "why": "Ich bin means “I am”."
+      },
+      {
+        "id": "ready",
+        "objective": "sein",
+        "prompt": "Du ___ bereit.",
+        "answer": "bist",
+        "hint": "Think of “you are” for one friend.",
+        "why": "Use bist with du. Bereit means ready."
+      },
+      {
+        "id": "present",
+        "objective": "sein",
+        "prompt": "Mira ___ heute hier.",
+        "answer": "ist",
+        "hint": "Replace Mira with sie (she).",
+        "why": "One person in the third person takes ist."
+      },
+      {
+        "id": "together",
+        "objective": "sein",
+        "prompt": "Wir ___ ein Team.",
+        "answer": "sind",
+        "hint": "Find the we form.",
+        "why": "Wir takes sind, even though ein Team is singular."
+      },
+      {
+        "id": "group",
+        "objective": "sein",
+        "prompt": "Ihr ___ neu hier.",
+        "answer": "seid",
+        "hint": "Several friends are being addressed.",
+        "why": "Ihr seid means “you are” for a familiar group."
+      }
+    ]
+  },
+  {
+    "id": "having",
+    "title": "Talk about experience with haben",
+    "instructions": "Fill each gap with a form of haben (to have).",
+    "questions": [
+      {
+        "id": "experience",
+        "objective": "haben",
+        "prompt": "Ich ___ Erfahrung mit Python.",
+        "answer": "habe",
+        "hint": "Use the ich form.",
+        "why": "Ich habe Erfahrung means “I have experience”."
+      },
+      {
+        "id": "time",
+        "objective": "haben",
+        "prompt": "Du ___ heute Zeit.",
+        "answer": "hast",
+        "hint": "The b disappears with du.",
+        "why": "Use hast with du. Zeit means time."
+      },
+      {
+        "id": "appointment",
+        "objective": "haben",
+        "prompt": "Er ___ einen Termin.",
+        "answer": "hat",
+        "hint": "The b disappears with er too.",
+        "why": "Er hat means “he has”."
+      },
+      {
+        "id": "tools",
+        "objective": "haben",
+        "prompt": "Wir ___ zwei Computer.",
+        "answer": "haben",
+        "hint": "The wir form matches the dictionary form.",
+        "why": "Wir haben means “we have”."
+      },
+      {
+        "id": "questions",
+        "objective": "haben",
+        "prompt": "Frau Roth, Sie ___ noch Fragen.",
+        "answer": "haben",
+        "hint": "Formal address takes the same verb as wir.",
+        "why": "Formal Sie takes haben, even for one person."
+      }
+    ]
+  },
+  {
+    "id": "order",
+    "title": "Put the verb second",
+    "instructions": "Write the whole statement. Start with the first chunk. Only word order is scored.",
+    "questions": [
+      {
+        "id": "date",
+        "objective": "order",
+        "prompt": "Ich / einen Termin / habe",
+        "answer": "Ich habe einen Termin.",
+        "hint": "Put habe directly after Ich.",
+        "why": "Ich is first and habe is second. For Termin, write einen Termin after habe.",
+        "incidental": [
+          "Ich habe eine Termin.",
+          "Ich habe ein Termin.",
+          "Ich habe einen termin."
+        ]
+      },
+      {
+        "id": "today",
+        "objective": "order",
+        "prompt": "Heute / müde / ich / bin",
+        "answer": "Heute bin ich müde.",
+        "hint": "Heute fills position one.",
+        "why": "Bin comes before ich because Heute is already first."
+      },
+      {
+        "id": "monday",
+        "objective": "order",
+        "prompt": "Am Montag / wir / Zeit / haben",
+        "answer": "Am Montag haben wir Zeit.",
+        "hint": "Am Montag is a single time phrase.",
+        "why": "Am Montag occupies one position even though it has two words."
+      },
+      {
+        "id": "here",
+        "objective": "order",
+        "prompt": "Hier / neu / ich / bin",
+        "answer": "Hier bin ich neu.",
+        "hint": "Use bin before ich.",
+        "why": "The place word Hier takes the first position."
+      }
+    ]
+  },
+  {
+    "id": "interview",
+    "title": "At a job interview",
+    "instructions": "Complete the interview using one pronoun or verb per gap. Switch between speaking as yourself and addressing the interviewer.",
+    "questions": [
+      {
+        "id": "formal",
+        "objective": "pronouns",
+        "prompt": "___ sind Frau Becker, richtig? (formal you)",
+        "answer": "Sie",
+        "hint": "Address the interviewer formally.",
+        "why": "Capitalised Sie addresses the interviewer politely.",
+        "strictCase": true
+      },
+      {
+        "id": "welcome",
+        "objective": "sein",
+        "prompt": "Guten Tag, ich ___ Sam.",
+        "answer": "bin",
+        "hint": "You are saying who you are.",
+        "why": "Use sein for your identity."
+      },
+      {
+        "id": "coding",
+        "objective": "haben",
+        "prompt": "Ich ___ Erfahrung mit Java.",
+        "answer": "habe",
+        "hint": "You are saying what you have.",
+        "why": "German uses haben with Erfahrung."
+      },
+      {
+        "id": "start",
+        "objective": "sein",
+        "prompt": "Ab Montag ___ ich verfügbar.",
+        "answer": "bin",
+        "hint": "The subject is still ich.",
+        "why": "Ab Montag means “from Monday”. Bin is second and agrees with ich."
+      },
+      {
+        "id": "ask",
+        "objective": "haben",
+        "prompt": "Zum Schluss ___ ich eine Frage.",
+        "answer": "habe",
+        "hint": "Think “I have a question”.",
+        "why": "Zum Schluss fills one position. Put habe before ich."
+      }
+    ]
+  },
+  {
+    "id": "check",
+    "title": "Independent check",
+    "instructions": "Use one word for gaps. For the last two statements, write the full sentence starting with the first chunk.",
+    "questions": [
+      {
+        "id": "plural",
+        "objective": "pronouns",
+        "prompt": "___ seid ein gutes Team. (you, informal plural)",
+        "answer": "Ihr",
+        "hint": "Which pronoun matches seid?",
+        "why": "Ihr addresses several people informally."
+      },
+      {
+        "id": "office",
+        "objective": "sein",
+        "prompt": "Frau Klein ___ im Büro.",
+        "answer": "ist",
+        "hint": "Frau Klein is one person you are talking about.",
+        "why": "Use ist when describing one person in the third person."
+      },
+      {
+        "id": "idea",
+        "objective": "haben",
+        "prompt": "Ihr ___ eine Idee.",
+        "answer": "habt",
+        "hint": "Keep the b with ihr.",
+        "why": "Ihr takes habt. Du takes hast."
+      },
+      {
+        "id": "free",
+        "objective": "haben",
+        "prompt": "Heute ___ du frei. (you have the day off)",
+        "answer": "hast",
+        "hint": "Use haben with du.",
+        "why": "Heute comes first, so hast comes before du."
+      },
+      {
+        "id": "order-time",
+        "objective": "order",
+        "prompt": "Morgen / Zeit / ich / habe",
+        "answer": "Morgen habe ich Zeit.",
+        "hint": "Put habe before ich.",
+        "why": "Morgen fills the first position, so habe comes next."
+      },
+      {
+        "id": "order-place",
+        "objective": "order",
+        "prompt": "Im Büro / wir / sind / heute",
+        "answer": "Im Büro sind wir heute.",
+        "hint": "Im Büro is one phrase.",
+        "why": "The whole phrase Im Büro occupies one position. Sind agrees with wir."
+      }
+    ]
+  }
+]

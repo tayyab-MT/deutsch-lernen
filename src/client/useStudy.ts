@@ -18,8 +18,8 @@ export function useStudy(initial:Progress){
     try{
       while(waiting.current){
         const latest=waiting.current
-        const res=await fetch('/study',{method:'POST',keepalive:true,
-          body:JSON.stringify({study:latest,version:version.current})})
+        const body=JSON.stringify({study:latest,version:version.current})
+        const res=await fetch('/study',{method:'POST',body,keepalive:new Blob([body]).size<60000})
         if(res.status===409) throw new Error('conflict')
         if(!res.ok) throw new Error()
         version.current++

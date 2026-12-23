@@ -47,7 +47,7 @@ export function Backups({version,back}:{version:number,back?:()=>void}){
   async function read(file:File){
     lock(true)
     try{
-      if(file.size>250000) throw new Error()
+      if(file.size>12000000) throw new Error()
       choose({snapshot:JSON.parse(await file.text())})
       report('')
     } catch {report('Choose a valid Deutsch JSON export.')}

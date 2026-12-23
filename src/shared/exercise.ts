@@ -1,0 +1,68 @@
+import {grade} from './grading.ts'
+
+type Question=Parameters<typeof grade>[0] & {id:string,objective:string,why?:string}
+type Attempt=ReturnType<typeof grade> & {answer:string,assisted:boolean,objective:string,revision:number,correction:string,explanation:string,help:string}
+export type Lesson={
+  revision:1
+  current:string
+  drafts:Record<string,string>
+  hints:string[]
+  history:Record<string,Attempt[]>
+}
+export const emptyLesson:Lesson={revision:1,current:'people',drafts:{},hints:[],history:{}}
+export const answerLimit=150
+
+export function editing(lesson:Lesson,id:string){
+  return !lesson.history[id]?.length || Object.hasOwn(lesson.drafts,id)
+}
+
+export function checkSet(lesson:Lesson,questions:Question[]):Lesson{
+  const open=questions.filter(q=>editing(lesson,q.id))
+  if(!open.length || open.some(q=>!lesson.drafts[q.id]?.trim())) return lesson
+  const history={...lesson.history}
+  const drafts={...lesson.drafts}
+  for(const q of open){
+    const previous=history[q.id]??[]
+    const answer=drafts[q.id]
+    // A retry follows the revealed answer, so it cannot prove independent recall.
+    const assisted=lesson.hints.includes(q.id)||previous.length>0
+    const help=lesson.hints.includes(q.id)?'hint':previous.length?'retry':'none'
+    history[q.id]=[...previous,{
+      answer,assisted,help,objective:q.objective,revision:lesson.revision,
+      correction:q.answer,explanation:q.why??'',...grade(q,answer)
+    }]
+    delete drafts[q.id]
+  }
+  return {...lesson,drafts,history}
+}
+
+export function retry(lesson:Lesson,ids:string[]):Lesson{
+  const drafts={...lesson.drafts}
+  for(const id of ids){
+    if(lesson.history[id]?.at(-1)?.correct===false && !editing(lesson,id)) drafts[id]=''
+  }
+  return {...lesson,drafts}
+}
+
+function key(id:unknown):id is string{
+  return typeof id==='string' && /^[a-z][a-z0-9-]{0,48}$/.test(id) && !(id in Object.prototype)
+}
+function record(data:unknown){
+  return data!==null && typeof data==='object' && !Array.isArray(data)
+}
+function answer(value:unknown){
+  return typeof value==='string' && value.length<=answerLimit
+}
+export function validLesson(data:unknown):data is Lesson{
+  const l=data as Lesson
+  return record(l) && Object.keys(l).length===5 && l.revision===1 && key(l.current)
+    && Array.isArray(l.hints) && l.hints.every(key)
+    && record(l.drafts) && Object.entries(l.drafts).every(([id,a])=>key(id)&&answer(a))
+    && record(l.history) && Object.entries(l.history).every(([id,list])=>key(id)
+      && Array.isArray(list) && list.length>0 && list.every(a=>record(a)
+        && Object.keys(a).length===9 && a.revision===1 && answer(a.correction)
+        && typeof a.explanation==='string' && a.explanation.length<=500
+        && ['hint','retry','none'].includes(a.help) && answer(a.answer) && key(a.objective)
+        && typeof a.assisted==='boolean' && typeof a.correct==='boolean'
+        && ['exact','form','incidental','miss'].includes(a.feedback)))
+}
