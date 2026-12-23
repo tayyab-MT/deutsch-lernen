@@ -4,6 +4,7 @@ import {bounds,scales,valid,type Preferences} from '../shared/preferences.ts'
 import styles from './workspace.module.css'
 
 import {Backups} from './Backups.tsx'
+import {Tutor} from './Tutor.tsx'
 import {Plan,title} from './Plan.tsx'
 import {useStudy} from './useStudy.ts'
 import {ids,type Progress,type Section} from '../shared/study.ts'
@@ -31,6 +32,7 @@ function Handle({side,value,change}:{side:Side,value:number,change:(n:number)=>v
 function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   const [preferences,setPreferences]=useState(initial)
   const [section,setSection]=useState<Section|null>(null)
+  const answer=useRef<HTMLInputElement|null>(null)
   const learner=useStudy(progress)
   const {study,change}=learner
   function select(id:Section|null){
@@ -77,12 +79,12 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <footer>Course preview</footer>
     </nav>
     <Handle side="left" value={preferences.left} change={left=>update({left})}/></>}
-    <main>
+    <main onFocus={e=>{if(e.target instanceof HTMLInputElement && e.target.lang==='de') answer.current=e.target}}>
       <header>
         {!focus && <button aria-expanded={nav} onClick={()=>update({navigation:!nav})}>{nav?'Hide menu':'Show menu'}</button>}
         <span className={styles.spacer}/>
         <button onClick={()=>setFocus(!focus)}>{focus?'Exit focus':'Focus'}</button>
-        {!focus && <button aria-expanded={tutor} onClick={()=>update({tutor:!tutor})}>Tutor</button>}
+        {!focus && <button aria-expanded={tutor} onClick={()=>{update({tutor:!tutor});if(tutor) answer.current?.focus()}}>Tutor</button>}
         <button onClick={()=>dialog.current?.showModal()}>Settings</button>
       </header>
       <Plan study={study} section={section} select={select} change={change}/>
@@ -92,7 +94,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <div role="status">{status}</div>
     </main>
     {tutor && <><Handle side="right" value={preferences.right} change={right=>update({right})}/>
-      <aside style={{width:preferences.right}}><h2>Tutor</h2><p>Tutoring will be available in milestone 4.</p></aside></>}
+      <aside style={{width:preferences.right}}><Tutor/></aside></>}
     <dialog ref={dialog} aria-label="Settings" onClose={()=>showCopies(false)}>
       {copies?<Backups version={learner.version.current} back={()=>showCopies(false)}/>:<>
       <h2>Settings</h2>

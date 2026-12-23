@@ -12,7 +12,7 @@ const mime:Record<string,string>={
   '.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2'
 }
 
-export async function launch(file:string) {
+export async function launch(file:string,send:typeof fetch=fetch) {
   const store=openWorkspace(file)
   const secret=randomUUID()
   const cookie='deutsch_'+randomUUID()+'='+secret
