@@ -6,14 +6,14 @@ import {once} from 'node:events'
 import {valid} from '../shared/preferences.ts'
 import {InvalidBackup} from './backups.ts'
 import {validStudy} from '../shared/study.ts'
-import {Conflict,openPreferences} from './storage.ts'
+import {Conflict,openWorkspace} from './storage.ts'
 
 const mime:Record<string,string>={
   '.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2'
 }
 
 export async function launch(file:string) {
-  const store=openPreferences(file)
+  const store=openWorkspace(file)
   const secret=randomUUID()
   const cookie='deutsch_'+randomUUID()+'='+secret
   let origin:string
@@ -36,7 +36,7 @@ export async function launch(file:string) {
         res.end(JSON.stringify(data))
       }
       if(req.method==='GET'){
-        if(path==='/study') return json(store.progress())
+        if(path==='/study') return json(store.load())
         if(path==='/backups') return json(store.backups())
         if(path==='/export') {
           res.setHeader('Content-Disposition','attachment; filename="Deutsch.json"')

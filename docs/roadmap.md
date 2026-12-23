@@ -2,13 +2,13 @@
 
 [Day 1 specification](day-1-spec.md) · [Product decisions](product-decisions.md) · [Working agreement](../AGENTS.md)
 
-Current checkpoint — M1 verified. Await learner feedback before M2. Check off milestones only after verification. Record the demonstration and any remaining limitations here.
+Current checkpoint — M2 verified. Await learner feedback before M3. Check off milestones only after verification. Record the demonstration and any remaining limitations here.
 
 | Done | Milestone | Work and acceptance check |
 | --- | --- | --- |
 | [x] | M0 · Planning | Review the pilot scope, task sequence and proposed tests with the learner. |
 | [x] | M1 · Foundation | Launch locally on Windows, initialise private SQLite storage and open a keyboard-accessible layout. Toggle themes, resize panels and reopen to verify preferences. |
-| [ ] | M2 · Study days | Open Day 1, save a sample draft, restart and resume. Verify manual advancement, backup, export and restore without losing unfinished work. |
+| [x] | M2 · Study days | Open Day 1, save a sample draft, restart and resume. Verify manual advancement, backup, export and restore without losing unfinished work. |
 | [ ] | M3 · Grammar | Complete a lesson on introductions, submit a mixed set and retry mistakes. Confirm the original answers remain visible. |
 | [ ] | M4 · Tutor | Connect the plan integration, ask about a lesson and request a correction. Simulate exhaustion and continue independently. |
 | [ ] | M5 · Vocabulary | Look up a word, practise recall and verify review intervals by advancing study days. |
@@ -23,3 +23,9 @@ Current checkpoint — M1 verified. Await learner feedback before M2. Check off 
 ## M1 demonstration
 
 Open `Start-Deutsch.cmd`, change theme and text size in Settings, open Tutor and drag a divider or focus it with Tab and use arrow keys. Press Escape to leave Focus. Restart to confirm persistence. Verified Windows launch, SQLite, Chrome restart, immediate refresh and private access checks. The six section previews illustrate the layout only. Progress arrives in M2 and live tutoring in M4.
+
+## M2 demonstration
+
+Open Writing, enter a draft and wait for “Progress saved”. Restart and choose Resume learning. Advance manually with work unfinished, then use Previous day to return. Section completion is manual until graded exercises arrive. Day 2 is a boundary for the pilot, with no lessons yet.
+
+Settings → Backups offers manual copies, JSON export/import and restore. A restore replaces current progress and preferences after confirmation and preserves a recovery copy. Local files reside under `%LOCALAPPDATA%\Deutsch`. Automatic copies retain the latest 14 dates with study changes. For device loss, keep private exports separately. Copies contain plaintext learner data.

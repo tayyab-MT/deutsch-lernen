@@ -39,11 +39,13 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   }
   const [copies,showCopies]=useState(false)
   const [focus,setFocus]=useState(false)
+  const [saving,setSaving]=useState(false)
   const [status,report]=useState('')
   const dialog=useRef<HTMLDialogElement>(null)
   const pending=useRef(Promise.resolve())
   const revision=useRef(0)
   function update(patch:Partial<Preferences>) {
+    setSaving(true)
     report('Saving…')
     setPreferences(prev=>({...prev,...patch}))
   }
@@ -55,6 +57,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       if(!result.ok) throw new Error()
       if(id===revision.current) report('Saved')
     }).catch(()=>{if(id===revision.current) report('Settings not saved')})
+    .finally(()=>{if(id===revision.current) setSaving(false)})
   },[preferences,initial])
   useEffect(()=>{
     function escape(e:KeyboardEvent){
@@ -97,7 +100,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <label>Text size<select value={preferences.scale} onChange={e=>update({scale:Number(e.target.value)})}>
         {scales.map(n=><option key={n} value={n}>{n}%</option>)}
       </select></label>
-      <button disabled={learner.busy||status==='Saving…'} onClick={()=>showCopies(true)}>Backups</button>
+      <button disabled={learner.busy||saving} onClick={()=>showCopies(true)}>Backups</button>
       <button className={styles.primary} onClick={()=>dialog.current?.close()}>Done</button>
       </>}
     </dialog>
@@ -106,6 +109,14 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
 
 const root=createRoot(document.getElementById('root')!)
 Promise.all(['/preferences','/study'].map(path=>fetch(path).then(r=>r.json()))).then(([data,progress])=>{
-  if(!valid(data)) throw new Error()
+  if(progress.damaged){
+    root.render(<div className={styles.shell}><article>
+      <h1>Progress could not be read</h1>
+      <p>Restore a saved copy. Unreadable records will be kept separately.</p>
+      <Backups version={progress.version}/>
+    </article></div>)
+    return
+  }
+  if(!valid(data)||!progress.study) throw new Error()
   root.render(<Workspace initial={data} progress={progress}/>)
 }).catch(()=>root.render(<p>Could not load workspace. Restart Deutsch.</p>))

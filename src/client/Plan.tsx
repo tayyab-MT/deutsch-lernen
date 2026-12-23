@@ -1,18 +1,16 @@
 import {ids,minutes,draftLimit,type Study,type Section} from '../shared/study.ts'
 import styles from './workspace.module.css'
 
-const sections=[
-  ['Revision','Recall a greeting and introduce yourself.','Guten Tag, ich heiße Alex.','Good afternoon, my name is Alex.'],
-  ['Grammar','Introduce yourself with sein and haben.','Ich bin Alex. Ich habe Informatik studiert.','I’m Alex. I studied computer science.'],
-  ['Vocabulary','Describe your education and interests.','das Studium · der Abschluss · die Erfahrung','university studies · qualification · experience'],
-  ['Reading','Read a short professional profile.','Lea kommt aus Köln. Sie arbeitet in Berlin als Entwicklerin.','Lea is from Cologne. She works in Berlin as a developer.'],
-  ['Listening','Recognise a greeting and a name.','Guten Morgen, mein Name ist Weber.','Good morning, my name is Weber.'],
-  ['Writing','Open an email to a recruiter.','Vielen Dank für die Einladung zum Gespräch.','Thank you for inviting me to the interview.'],
-  ['Speaking','Tell an interviewer about your interests.','Ich interessiere mich für Softwareentwicklung.','I’m interested in software development.']
-].map(([title,goal,german,english])=>({title,goal,german,english}))
-
-
-export const title=(key:Section)=>sections[ids.indexOf(key)].title
+const sections:Record<Section,{title:string,goal:string,german:string,english:string}>={
+  revision:{title:'Revision',goal:'Recall a greeting and introduce yourself.',german:'Guten Tag, ich heiße Alex.',english:'Good afternoon, my name is Alex.'},
+  grammar:{title:'Grammar',goal:'Introduce yourself with sein and haben.',german:'Ich bin Alex. Ich habe Informatik studiert.',english:'I’m Alex. I studied computer science.'},
+  vocabulary:{title:'Vocabulary',goal:'Describe your education and interests.',german:'das Studium · der Abschluss · die Erfahrung',english:'university studies · qualification · experience'},
+  reading:{title:'Reading',goal:'Read a short professional profile.',german:'Lea kommt aus Köln. Sie arbeitet in Berlin als Entwicklerin.',english:'Lea is from Cologne. She works in Berlin as a developer.'},
+  listening:{title:'Listening',goal:'Recognise a greeting and a name.',german:'Guten Morgen, mein Name ist Weber.',english:'Good morning, my name is Weber.'},
+  writing:{title:'Writing',goal:'Open an email to a recruiter.',german:'Vielen Dank für die Einladung zum Gespräch.',english:'Thank you for inviting me to the interview.'},
+  speaking:{title:'Speaking',goal:'Tell an interviewer about your interests.',german:'Ich interessiere mich für Softwareentwicklung.',english:'I’m interested in software development.'}
+}
+export const title=(key:Section)=>sections[key].title
 function state(study:Study,id:Section) {
   const entry=study.sections[id]
   return entry?.complete?'Complete':entry?.draft?'In progress':'Not started'
@@ -36,7 +34,7 @@ export function Plan({study,section,select,change}:Props) {
     <button className={styles.primary} onClick={()=>change({...study,day:1})}>Previous day</button>
   </article>
   if(section){
-    const item=sections[ids.indexOf(section)]
+    const item=sections[section]
     const entry=study.sections[section]??{draft:'',complete:false}
     function edit(draft:string,complete:boolean){
       change({...study,sections:{...study.sections,[section!]:{draft,complete}}})

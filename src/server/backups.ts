@@ -13,13 +13,13 @@ export function check(data:unknown):asserts data is Snapshot {
 }
 
 export function backups(dir:string,now:()=>Date){
-  const list=()=>readdirSync(dir).filter(name=>/^(daily|manual|recovery)-[0-9T.Z-]+\.json$/.test(name)).sort().reverse()
+  const list=()=>readdirSync(dir).filter(name=>/^(daily|manual|recovery)-[0-9T.Z-]+(?:_[a-f0-9-]+)?\.json$/.test(name)).sort().reverse()
   mkdirSync(dir,{recursive:true})
   function write(snapshot:Snapshot,kind:'daily'|'manual'|'recovery'){
     const date=now()
     const local=new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString()
     const stamp=kind==='daily'?local.slice(0,10):date.toISOString().replaceAll(':','-')
-    const name=kind+'-'+stamp+'.json'
+    const name=kind+'-'+stamp+(kind==='daily'?'':'_'+randomUUID())+'.json'
     const temp=join(dir,randomUUID()+'.tmp')
     writeFileSync(temp,JSON.stringify(snapshot),{mode:0o600})
     renameSync(temp,join(dir,name))
@@ -30,6 +30,9 @@ export function backups(dir:string,now:()=>Date){
   }
   return {
     list,write,
+    quarantine(data:unknown){
+      writeFileSync(join(dir,'damaged-'+randomUUID()+'.txt'),JSON.stringify(data),{mode:0o600})
+    },
     load(name:string):unknown{
       if(!list().includes(name)) throw new InvalidBackup()
       return JSON.parse(readFileSync(join(dir,name),'utf8'))

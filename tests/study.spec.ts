@@ -51,7 +51,16 @@ test('transfer and restore without losing the previous draft',async({page},info)
     await click('Settings')
     await click('Backups')
     await page.getByLabel('Import data').setInputFiles(file)
+    let release!:()=>void
+    const gate=new Promise<void>(resolve=>{release=resolve})
+    await page.route('**/restore',async route=>{
+      await gate
+      await route.continue()
+    })
     await click('Confirm restore')
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toBeVisible()
+    release()
     await click('Resume learning')
     await expect(draft).toHaveValue('Änne')
     await click('Settings')

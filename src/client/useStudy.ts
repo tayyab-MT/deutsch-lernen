@@ -7,10 +7,12 @@ export function useStudy(initial:Progress){
   const version=useRef(initial.version)
   const waiting=useRef<Study|null>(null)
   const active=useRef(false)
+  const [saving,setSaving]=useState(false)
   const [failed,setFailed]=useState(false)
   async function flush(){
     if(active.current) return
     active.current=true
+    setSaving(true)
     setFailed(false)
     setMessage('Saving progress…')
     try{
@@ -29,7 +31,7 @@ export function useStudy(initial:Progress){
       setMessage(error instanceof Error && error.message==='conflict'
         ?'Another session changed this plan. Copy your draft before reloading.'
         :'Progress not saved. Check the launcher and retry.')
-    } finally {active.current=false}
+    } finally {active.current=false;setSaving(false)}
   }
   useEffect(()=>{
     function warn(e:BeforeUnloadEvent){
@@ -43,5 +45,5 @@ export function useStudy(initial:Progress){
     waiting.current=next
     void flush()
   }
-  return {study,change,version,message,failed,retry:flush,busy:message==='Saving progress…'||failed}
+  return {study,change,version,message,failed,retry:flush,busy:saving||failed}
 }

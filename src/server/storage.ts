@@ -6,16 +6,19 @@ import {backups,check,type Snapshot} from './backups.ts'
 
 export class Conflict extends Error {}
 
-export function openPreferences(file:string,now=()=>new Date()) {
+export function openWorkspace(file:string,now=()=>new Date()) {
   const copies=backups(file+'.backups',now)
   const db=drizzle(file)
   db.run('CREATE TABLE IF NOT EXISTS preferences (id INTEGER PRIMARY KEY, data TEXT NOT NULL)')
   db.run('CREATE TABLE IF NOT EXISTS progress (id INTEGER PRIMARY KEY, version INTEGER, data TEXT NOT NULL)')
   db.run(sql`INSERT OR IGNORE INTO progress VALUES(1,0,${JSON.stringify({day:1,last:null,sections:{}})})`)
+  function raw(){
+    return db.get<{version:number,data:string}>('SELECT version,data FROM progress WHERE id=1')!
+  }
   function progress():Progress {
-    const row=db.get<{version:number,data:string}>('SELECT version,data FROM progress WHERE id=1')!
+    const row=raw()
     const study:unknown=JSON.parse(row.data)
-    if(!validStudy(study)) throw new Error('Invalid stored progress')
+    if(!validStudy(study)) throw new SyntaxError('Invalid stored progress')
     return {version:row.version,study}
   }
   function update(study:Study,version:number){
@@ -37,6 +40,13 @@ export function openPreferences(file:string,now=()=>new Date()) {
   }
   return {
     progress, read, save, snapshot,
+    load(){
+      try { return progress() }
+      catch(error){
+        if(!(error instanceof SyntaxError)) throw error
+        return {damaged:true,version:raw().version}
+      }
+    },
     backups:copies.list, loadBackup:copies.load,
     backup:()=>copies.write(snapshot(),'manual'),
     saveStudy(study:Study,version:number){
@@ -48,10 +58,15 @@ export function openPreferences(file:string,now=()=>new Date()) {
     restore(data:unknown,version:number){
       check(data)
       db.transaction(()=>{
-        const before=snapshot()
+        try {
+          copies.write(snapshot(),'recovery')
+        } catch(error) {
+          if(!(error instanceof SyntaxError)) throw error
+          copies.quarantine({progress:raw(),preferences:db.get('SELECT data FROM preferences WHERE id=1')})
+        }
         update(data.study,version)
         save(data.preferences)
-        copies.write(before,'recovery')
+
       })
     },
     close:()=>db.$client.close()
