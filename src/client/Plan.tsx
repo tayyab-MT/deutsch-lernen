@@ -1,3 +1,4 @@
+import {Grammar} from './Grammar.tsx'
 import {ids,minutes,draftLimit,type Study,type Section} from '../shared/study.ts'
 import styles from './workspace.module.css'
 
@@ -13,7 +14,7 @@ const sections:Record<Section,{title:string,goal:string,german:string,english:st
 export const title=(key:Section)=>sections[key].title
 function state(study:Study,id:Section) {
   const entry=study.sections[id]
-  return entry?.complete?'Complete':entry?.draft?'In progress':'Not started'
+  return entry?.complete?'Complete':entry?.draft||(id==='grammar'&&study.lesson)?'In progress':'Not started'
 }
 
 type Props={
@@ -33,6 +34,7 @@ export function Plan({study,section,select,change}:Props) {
     {unfinished.map(id=><p key={id}>{title(id)} · {state(study,id)}</p>)}
     <button className={styles.primary} onClick={()=>change({...study,day:1})}>Previous day</button>
   </article>
+  if(section==='grammar') return <Grammar study={study} change={change} back={()=>select(null)}/>
   if(section){
     const item=sections[section]
     const entry=study.sections[section]??{draft:'',complete:false}

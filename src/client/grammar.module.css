@@ -1,0 +1,26 @@
+.lesson details { margin:12px 0 }
+.lesson summary { display:inline-block; padding:2px 0; margin:0 }
+.lesson summary:hover { text-decoration:underline }
+.lesson details p { margin:10px 0; color:var(--ink); overflow-wrap:anywhere }
+.lesson h1 { margin-top:22px; scroll-margin-top:24px }
+.lesson h2 { margin:28px 0 4px }
+.lesson table { width:100%; border-collapse:collapse; margin-bottom:16px }
+.lesson td,.lesson th { text-align:left; font-size:.875em; padding:6px; border-bottom:1px solid var(--line) }
+.lesson dt { font-weight:550; color:var(--ink) }
+.lesson dd { margin:0 0 10px }
+.lesson input { background:var(--bg); color:var(--ink); font:inherit; border:1px solid var(--sub); border-radius:4px; padding:8px 10px; min-width:0; flex:1; max-width:100% }
+.lesson select { max-width:100%; border:1px solid var(--line); background:var(--bg) }
+.lesson form { margin:20px 0 }
+.lesson form>p { margin-bottom:18px }
+.line,.attempt { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 }
+.line:first-child,.lesson small,.item p { font-size:.875em }
+.line:first-child { justify-content:space-between; color:var(--sub) }
+.item { padding:16px 0; border-top:1px solid var(--line) }
+.lesson button { color:var(--accent); font-weight:550 }
+.lesson button.primary { color:var(--bg); background:var(--accent) }
+.lesson button:disabled { cursor:default }
+.attempt span { overflow-wrap:anywhere; font-weight:550; white-space:pre-wrap }
+.lesson small { color:var(--sub) }
+.attempt [data-correct=true] { color:var(--accent) }
+.attempt [data-correct=false] { color:#a13b21 }
+:global([data-dark=true]) .attempt [data-correct=false] { color:#ffb69e }
