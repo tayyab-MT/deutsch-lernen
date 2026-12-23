@@ -1,6 +1,6 @@
 # German learning app
 
-Build a self-paced desktop web app for one German learner moving from A1 toward Goethe B1. The current executable is a feasibility test for automatic tutoring. The course itself is still in design.
+Build a self-paced desktop web app for one German learner moving from A1 toward Goethe B1. The Deutsch workspace is separate from the automatic tutoring proof of concept.
 
 ## Start here
 
@@ -10,7 +10,7 @@ Build a self-paced desktop web app for one German learner moving from A1 toward 
 
 ## Commands
 
-Run in PowerShell from the project root with Node.js 22+. The proof of concept has no dependency installation or build step.
+Run in PowerShell from the project root. For Deutsch use Node.js 26 (tested on 26.13.1), npm and Chrome for browser tests. Launch with `Start-Deutsch.cmd`. For development run `npm ci`, `npm run build`, `npm test` and `npm run e2e` in order. Keep the learner database in the user profile. The following commands apply only to the Node.js 22+ proof of concept. The proof of concept has no dependency installation or build step.
 
 ```powershell
 node --test poc/test.mjs poc/auth.test.mjs poc/local.test.mjs
