@@ -1,0 +1,18 @@
+# M4 · Contextual tutor · Tasks
+
+[Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
+
+**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+
+Use [verification](../../docs/VERIFICATION.md) for each task. Start with a failing behaviour check when implementing. Follow the numbered order and respect any owner-only checks. A labels refer to the local spec.
+
+- [ ] **M4-T01** A1 · Add the disconnected panel and a browser test that types a draft, toggles Tutor and submits locally with zero provider calls.
+- [ ] **M4-T02** A2 · Isolate sign-in using fake authorization and key responses. Cover denial, state replay, account mismatch, expired identity and missing plan scope. Keep the original experiment tests green.
+- [ ] **M4-T03** A2 · Add owner confirmation, catalog check and disconnect. Assert a wrong or hidden model, floating alias or absent credit block results in zero inference calls.
+- [ ] **M4-T04** A4 · Extend validated state for pending work and counters. Round-trip a pre-M4 backup. Interrupt a submission, reopen and assert it waits for an explicit retry.
+- [ ] **M4-T05** A3 · Wire questions and answer review to the prepared context and model adapter. Check two distinct learner actions and a double click. Exercise the mixed interview set with a unique wrong answer, a grouped retry and a tutor review scoped to the original attempt. Reject wrong model, missing completion or empty output.
+- [ ] **M4-T06** A4 · Simulate quota, timeout and offline failures. Check another local set successfully before retrying. Verify no retry on reload.
+- [ ] **M4-T07** A5 · Invalidate results on navigation to a different target, restore and disconnect. Inspect synthetic export for forbidden data. Confirm original scores survive.
+- [ ] **M4-T08** A6 · Check counters using fake responses. Offer the owner one supervised live review using the guide only after confirmation. Record a sanitised outcome or mark live verification pending.
+
+**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.

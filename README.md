@@ -7,7 +7,7 @@ A self-paced desktop web app for German learners working toward Goethe B1. The f
 ## Try it on Windows
 
 1. Install Node.js 26 with npm. The project was tested with Node.js 26.13.1.
-2. Download or clone this repository. Open [Start-Deutsch.cmd](Start-Deutsch.cmd) from the project folder. The first run downloads dependencies, builds the app and opens your browser.
+2. Download or clone this repository. Open [Start-Deutsch.cmd](Start-Deutsch.cmd) from the project folder. The first run downloads dependencies. Each launch builds the app and opens your browser.
 3. Keep the terminal open. Choose **Grammar** and try the first question set. Use **Check answers** to see corrections, then retry a missed question. Your original answer stays visible.
 4. Wait for **Progress saved** before closing. Press **Ctrl+C** in the terminal to stop the server. Run the launcher again and choose **Resume learning** to continue.
 
@@ -47,11 +47,13 @@ The build checks TypeScript and creates the browser bundle. Vitest checks gradin
 
 ## Project documentation
 
+Start with [current progress](docs/PROGRESS.md) or browse [all 13 milestones](docs/ROADMAP.md). Each milestone links to its specification, technical plan and task checklist.
+
 | Question | Where to look |
 | --- | --- |
-| What does the learner need? | [Product decisions](docs/product-decisions.md) |
-| What should the first release deliver? | [Day 1 specification](docs/day-1-spec.md) |
-| What works now and what comes next? | [Milestones and demonstrations](docs/roadmap.md) |
-| What remains undecided? | [Project overview](docs/project-overview.md) |
-| What do study day, mastery and review mean? | [Glossary](GLOSSARY.md) |
-| How should coding agents work here? | [Agent instructions](AGENTS.md) |
+| Who is this for and what should it do? | [Product requirements](docs/PRD.md) · [Day 1 pilot](specs/000-pilot/spec.md) · [Material brief](docs/content/day-1.md) |
+| What do learning terms mean? | [Glossary](GLOSSARY.md) |
+| How does the app work? | [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/design/design-system.md) |
+| Why local storage and ChatGPT? | [Storage decision](docs/adr/0001-local-first.md) · [Tutor decision](docs/adr/0002-chatgpt-integration.md) |
+| How do I verify a change? | [Test and review guide](docs/VERIFICATION.md) |
+| How should an agent work here? | [Agent instructions](AGENTS.md) · [Project skills](skills/) |

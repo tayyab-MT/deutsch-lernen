@@ -1,0 +1,16 @@
+# M7 · Reading and listening · Tasks
+
+[Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
+
+**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+
+Use [verification](../../docs/VERIFICATION.md) for each task. Start with a failing behaviour check when implementing. Follow the numbered order and respect any owner-only checks. A labels refer to the local spec.
+
+- [ ] **M7-T01** A1 · Add the original profile with a validated answer key. Pair passage and questions. Check keyboard navigation and lookup while preserving a draft.
+- [ ] **M7-T02** A2 · Inventory real candidate sources and rights. Default unknown rights to external links. Verify a missing source never blocks text practice.
+- [ ] **M7-T03** A3 · Implement player controls for a permitted fixture. Exercise replay and speed, reset on reopening, and hide unsupported transcript or dictation controls.
+- [ ] **M7-T04** A4 · Connect the vocabulary listening mode, grouped comprehension and optional dictation. Test a valid answer, a miss and assisted transcript use.
+- [ ] **M7-T05** A5 · Add annotation anchors, edit and delete controls, revision mismatch recovery and backup transfer. Verify no private notes enter simulated tutor requests.
+- [ ] **M7-T06** A2 · Before claiming real listening delivery, attach rights evidence and demonstrate usable audio. Record missing permission or quality as a limitation.
+
+**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.
