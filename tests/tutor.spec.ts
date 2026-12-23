@@ -80,3 +80,61 @@ test('interrupted question waits across restart until explicitly dismissed',asyn
     expect(fake.requests).toHaveLength(0)
   }finally{await app.close()}
 })
+
+import {completion} from './simulated.ts'
+test('review only the original interview attempt after grouped retry, then ask a question',async({page},info)=>{
+  const fake=simulated()
+  fake.respond=async()=>completion('<b>Use bin.</b>')
+  const app=await launch(info.outputPath('review.sqlite'),fake.send)
+  try{
+    await page.goto(app.link)
+    const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
+    await click('Grammar')
+    await page.getByLabel('Question set').selectOption('interview')
+    const set=sets.find(s=>s.id==='interview')!
+    const fields=page.locator('input[lang="de"]')
+    for(const [i,q] of set.questions.entries()) await fields.nth(i).fill(i===0?'UniqueWrong':i===1?'OtherWrong':q.answer)
+    await click('Check answers')
+    await click('Retry missed')
+    for(let i=0;i<2;i++) await fields.nth(i).fill(set.questions[i].answer)
+    await click('Check answers')
+    await page.getByText('Review with tutor').first().click({timeout:2500})
+    await signIn(page,fake)
+    await page.getByRole('button',{name:'Send review'}).dblclick()
+    await expect(page.getByText('<b>Use bin.</b>')).toBeVisible()
+    expect(fake.requests).toHaveLength(1)
+    expect(fake.requests[0]).toContain('UniqueWrong')
+    expect(fake.requests[0]).not.toContain('OtherWrong')
+    await page.getByLabel('Ask about German').fill('Was bedeutet das?')
+    await click('Ask tutor')
+    await expect.poll(()=>fake.requests.length).toBe(2)
+    expect(fake.requests[1]).toContain('Was bedeutet das?')
+  }finally{await app.close()}
+})
+
+test('quota leaves independent grading available and retry is manual after reload',async({page},info)=>{
+  const fake=simulated()
+  const app=await launch(info.outputPath('quota.sqlite'),fake.send)
+  try{
+    await page.goto(app.link)
+    const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
+    await click('Tutor')
+    await signIn(page,fake)
+    await page.getByLabel('Ask about German').fill('Was ist ein Verb?')
+    await click('Ask tutor')
+    await expect(page.getByText(/Allowance reached/)).toBeVisible()
+    await click('Grammar')
+    await click('Next set')
+    for(const [i,q] of sets[1].questions.entries()) await page.locator('input[lang="de"]').nth(i).fill(q.answer)
+    await click('Check answers')
+    await expect(page.getByText(/of \d+ correct/)).toBeVisible()
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    await page.reload()
+    await expect(page.getByText('Retry request')).toBeEnabled()
+    expect(fake.requests.length).toBe(1)
+    fake.respond=async()=>completion()
+    await click('Retry request')
+    await expect(page.getByText('Use bin.')).toBeVisible()
+    expect(fake.requests.length).toBe(2)
+  }finally{await app.close()}
+})

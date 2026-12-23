@@ -28,3 +28,8 @@ export function simulated(){
   }
   return fake
 }
+
+export function completion(text='Use bin.',model='gpt-6.2-sol',status='completed'){
+  const response={model,status,usage:{total_tokens:42},output:[{type:'message',content:[{type:'output_text',text}]}]}
+  return new Response('data: '+JSON.stringify({type:'response.completed',response})+'\n\n')
+}

@@ -74,12 +74,17 @@ export async function catalog(token,send=fetch) {
 }
 
 export async function runCheck(token,send=fetch) {
+  const result=await infer(token,'Tutor an A1 German learner. Check these three sentences. For each, give the correct German and one short English explanation. Mark correct sentences OK. No Markdown.\n'+sample,send)
+  return result.text
+}
+
+export async function infer(token,content,send){
   await catalog(token,send)
   const headers={Authorization:'Bearer '+token}
   const response=await request(send,resource+'/responses',{
     method:'POST',headers:{...headers,'Content-Type':'application/json'},
     body:JSON.stringify({model,reasoning:{effort:'medium'},store:false,stream:true,
-      input:[{role:'user',content:'Tutor an A1 German learner. Check these three sentences. For each, give the correct German and one short English explanation. Mark correct sentences OK. No Markdown.\n'+sample}]})
+      input:[{role:'user',content}]})
   })
   const stream=Readable.fromWeb(response.body)
   const lines=createInterface({input:stream,crlfDelay:Infinity})
@@ -91,11 +96,15 @@ export async function runCheck(token,send=fetch) {
       const {type,response:r}=JSON.parse(data)
       if (['error','response.failed','response.incomplete'].includes(type)) break
       if (type!=='response.completed' || r?.status!=='completed') continue
-      if (!/^gpt-6\.2-sol(?:-\d{4}-\d{2}-\d{2})?$/.test(r.model))
+      if (typeof r.model!=='string'||!/^gpt-6\.2-sol(?:-\d{4}-\d{2}-\d{2})?$/.test(r.model))
         throw new Notice('Returned model did not match GPT-6.2 Sol. Test stopped.')
-      const text=r.output.filter(o=>o.type==='message').flatMap(o=>o.content)
-        .filter(c=>c.type==='output_text').map(c=>c.text).join('\n').trim()
-      if (text) return text
+      if(!Array.isArray(r.output)) break
+      const parts=r.output.filter(o=>o?.type==='message').flatMap(o=>Array.isArray(o.content)?o.content:[])
+        .filter(c=>c?.type==='output_text')
+      if(parts.some(c=>typeof c.text!=='string')) break
+      const text=parts.map(c=>c.text).join('\n').trim()
+      const tokens=r.usage?.total_tokens
+      if (text) return {text,tokens:Number.isSafeInteger(tokens)&&tokens>=0?tokens:undefined}
     }
     throw new Notice('Response incomplete. No retry.')
   } finally {stream.destroy()}

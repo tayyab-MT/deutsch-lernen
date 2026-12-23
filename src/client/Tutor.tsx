@@ -1,18 +1,25 @@
 import type {useStudy} from './useStudy.ts'
-import {emptyTutor,type Pending} from '../shared/tutor.ts'
+import {emptyTutor,questions,type Target,type Pending} from '../shared/tutor.ts'
 import {useEffect,useState,useRef} from 'react'
 import styles from './workspace.module.css'
 
 const messages:Record<string,string>={
+  invalidResponse:'Incomplete or unexpected response. No feedback applied.',guard:'Check Usage before sending.',
+  busy:'Another request is running.',stale:'Exercise changed. Request stopped.',cancelled:'Request cancelled.',
+  timeout:'Request timed out. Check Usage before retrying.',
   denied:'Sign-in declined.',invalid:'Could not verify account or plan permission.',
   expired:'Access expired. Reconnect ChatGPT.',offline:'Cannot reach the service. Check your connection.',
   quota:'Allowance reached. Continue independently.',model:'Sol medium unavailable. No other model will be used.'
 }
 const initial={connected:false,confirmed:false,error:'',connecting:false}
-export function Tutor({visible,learner}:{visible:boolean,learner:ReturnType<typeof useStudy>}){
+export function Tutor({visible,learner,target,clear}:{target:Target|null,clear:()=>void,visible:boolean,learner:ReturnType<typeof useStudy>}){
   const {study,busy:saving,change,version,current}=learner
   const data=study.tutor??emptyTutor
   const {pending}=data
+  const selected=pending?pending.target:target
+  const exercise=questions.find(q=>q.id===selected?.question)
+  const original=selected&&selected.attempt!==null?study.lesson?.history[selected.question][selected.attempt].answer:null
+  const [feedback,show]=useState('')
   const [text,write]=useState('')
   const [busy,setBusy]=useState(false)
   const running=useRef<AbortController|null>(null)
@@ -23,6 +30,7 @@ export function Tutor({visible,learner}:{visible:boolean,learner:ReturnType<type
     running.current=controller
     setBusy(true)
     report('')
+    show('')
     const tutor={...data,pending:item,started:data.started+1}
     const next={...study,tutor}
     try{
@@ -31,6 +39,15 @@ export function Tutor({visible,learner}:{visible:boolean,learner:ReturnType<type
       const response=await fetch('/tutor/ask',{method:'POST',signal:controller.signal,
         body:JSON.stringify({id:item.id,version:version.current})})
       if(!response.ok) throw Error()
+      const result=await response.json()
+      if(controller.signal.aborted||current.current!==next) return
+      if(result.id===item.id&&result.answer){
+        show(result.answer)
+        void change({...next,tutor:{...tutor,pending:null,completed:tutor.completed+1}})
+      }else{
+        report(messages[result.error]??messages.invalidResponse)
+        void change({...next,tutor:{...tutor,failed:tutor.failed+1}})
+      }
     }catch{
       if(!controller.signal.aborted) report(messages.offline)
     }finally{
@@ -63,7 +80,7 @@ export function Tutor({visible,learner}:{visible:boolean,learner:ReturnType<type
     finally{work(false)}
   }
   return <>
-    <h2>Tutor</h2>
+    <h2 tabIndex={-1}>Tutor</h2>
     <p>{confirmed?'Ready · Sol medium':connected?'Connected · Check usage':connecting?'Awaiting sign-in':'Disconnected'}</p>
     {error && <p role="alert">{messages[error]}</p>}
     {!connected && !connecting && <form method="post" target="_blank" rel="noopener" action="/tutor/connect">
@@ -75,11 +92,15 @@ export function Tutor({visible,learner}:{visible:boolean,learner:ReturnType<type
       <label><input type="checkbox" required/>I verified app credits and automatic purchases are off.</label>
       <button disabled={working} className={styles.primary}>Confirm and check access</button>
     </form>}
+    {exercise&&<p>{exercise.prompt}{original&&<><br/>Your answer · {original}</>}</p>}
+    {feedback&&<output>{feedback}</output>}
     {busy?<p>Asking tutor…</p>:pending?<div>
       <p>Waiting · {pending.text||'Answer review'}</p>
       <button disabled={!confirmed||saving} onClick={()=>void ask({...pending,id:crypto.randomUUID()})}>Retry request</button>
       <button disabled={saving} onClick={()=>void change({...study,tutor:{...data,pending:null}})}>Dismiss request</button>
-    </div>:confirmed&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target:null,id:crypto.randomUUID()})}}>
+    </div>:confirmed&&original&&!feedback?<><button disabled={saving} className={styles.primary}
+      onClick={()=>void ask({intent:'review',target,text:'',id:crypto.randomUUID()})}>Send review</button>
+      <button onClick={clear}>Clear selection</button></>:confirmed&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target,id:crypto.randomUUID()})}}>
       <label htmlFor="question">Ask about German</label>
       <textarea id="question" maxLength={2000} value={text} onChange={e=>write(e.target.value)}/>
       <button className={styles.primary} disabled={saving||!text.trim()}>Ask tutor</button>

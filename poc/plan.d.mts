@@ -1,3 +1,5 @@
+export function infer(token:string,content:string,send:typeof fetch):Promise<{text:string,tokens?:number}>
+export class Notice extends Error {status?:number}
 export function catalog(token:string,send:typeof fetch):Promise<void>
 export type Profile={host:string,client?:string,subject?:string}
 type Attempt={state:string,expires:number}

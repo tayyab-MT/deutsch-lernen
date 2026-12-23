@@ -20,7 +20,7 @@ async function setup(){
     return fake.callback(res.headers.get('location')!)
   }
   const callback=(url:string)=>get(url,cookie)
-  return {app,fake,post,status,connect,callback,file}
+  return {cookie,app,fake,post,status,connect,callback,file}
 }
 
 test('only one verified consent for the installed account can connect',async()=>{
@@ -59,5 +59,60 @@ test('requires owner confirmation and exact visible model, clears confirmation o
     await post('disconnect')
     expect(await status()).toMatchObject({connected:false,confirmed:false})
     expect(fake.requests).toHaveLength(0)
+  }finally{await app.close()}
+})
+
+import {completion} from './simulated.ts'
+
+async function requestFixture(){
+  const env=await setup()
+  const {app,post}=env
+  async function submit(){
+    const {study,version}=await (await env.callback(app.origin+'/study')).json()
+    const id=crypto.randomUUID()
+    study.tutor.started++
+    study.tutor.pending={intent:'question',text:'Warum?',target:null,id}
+    const saved=await fetch(app.origin+'/study',{method:'POST',headers:{origin:app.origin,cookie:env.cookie},
+      body:JSON.stringify({study,version})})
+    expect(saved.status).toBe(204)
+    return async()=> (await post('ask',{id,version:version+1})).json()
+  }
+  return {...env,submit}
+}
+test('one completed Sol response per submission, no partial or substituted answers',async()=>{
+  const {app,fake,connect,callback,submit,post}=await requestFixture()
+  try{
+    expect(await (await submit())()).toMatchObject({error:'expired'})
+    await callback(await connect())
+    expect(await (await submit())()).toMatchObject({error:'guard'})
+    await post('confirm',{blocked:true})
+    expect(fake.requests.length).toBe(0)
+    fake.respond=async()=>completion()
+    const ask=await submit()
+    const results=await Promise.all([ask(),ask()])
+    expect(results.filter(r=>r.answer)).toHaveLength(1)
+    expect(fake.requests).toHaveLength(1)
+    expect(JSON.parse(fake.requests[0])).toMatchObject({model:'gpt-6.2-sol',reasoning:{effort:'medium'},store:false})
+    for(const result of [completion('bad','wrong'),completion(' '),completion('partial',undefined,'incomplete')]){
+      fake.respond=async()=>result
+      expect(await (await submit())()).toMatchObject({error:'invalidResponse'})
+    }
+  }finally{await app.close()}
+})
+
+test('quota, timeout and offline failures never auto-retry or expose provider details',async()=>{
+  const {app,fake,connect,callback,submit,post}=await requestFixture()
+  try{
+    await callback(await connect())
+    await post('confirm',{blocked:true})
+    for(const error of ['quota','timeout','offline']){
+      fake.respond=async()=>{
+        if(error==='quota') return new Response('sensitive',{status:429})
+        if(error==='timeout') throw new DOMException('sensitive','TimeoutError')
+        throw new TypeError('sensitive')
+      }
+      expect(await (await submit())()).toEqual({error})
+    }
+    expect(fake.requests.length).toBe(3)
   }finally{await app.close()}
 })

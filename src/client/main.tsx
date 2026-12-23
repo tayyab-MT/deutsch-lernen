@@ -4,6 +4,8 @@ import {bounds,scales,valid,type Preferences} from '../shared/preferences.ts'
 import styles from './workspace.module.css'
 
 import {Backups} from './Backups.tsx'
+import {SelectQuestion} from './Grammar.tsx'
+import type {Target} from '../shared/tutor.ts'
 import {Tutor} from './Tutor.tsx'
 import {Plan,title} from './Plan.tsx'
 import {useStudy} from './useStudy.ts'
@@ -33,9 +35,11 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   const [preferences,setPreferences]=useState(initial)
   const [section,setSection]=useState<Section|null>(null)
   const answer=useRef<HTMLInputElement|null>(null)
+  const [target,targetQuestion]=useState<Target|null>(null)
   const learner=useStudy(progress)
   const {study,change}=learner
   function select(id:Section|null){
+    targetQuestion(null)
     setSection(id)
     if(id && study.last!==id) change({...study,last:id})
   }
@@ -87,14 +91,23 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
         {!focus && <button aria-expanded={tutor} onClick={()=>{update({tutor:!tutor});if(tutor) answer.current?.focus()}}>Tutor</button>}
         <button onClick={()=>dialog.current?.showModal()}>Settings</button>
       </header>
+      <SelectQuestion.Provider value={ref=>{
+        targetQuestion(ref)
+        if(ref.attempt!==null){
+          setFocus(false)
+          if(!preferences.tutor) update({tutor:true})
+          requestAnimationFrame(()=>document.querySelector<HTMLElement>('aside h2')?.focus())
+        }
+      }}>
       <Plan study={study} section={section} select={select} change={change}/>
+      </SelectQuestion.Provider>
       <div className={styles.notice} aria-live="polite">{learner.message}
         {learner.failed && <button onClick={learner.retry}>Retry</button>}
       </div>
       <div role="status">{status}</div>
     </main>
     {tutor && <><Handle side="right" value={preferences.right} change={right=>update({right})}/></>}
-      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner}/></aside>
+      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner} target={target} clear={()=>targetQuestion(null)}/></aside>
     <dialog ref={dialog} aria-label="Settings" onClose={()=>showCopies(false)}>
       {copies?<Backups version={learner.version.current} back={()=>showCopies(false)}/>:<>
       <h2>Settings</h2>

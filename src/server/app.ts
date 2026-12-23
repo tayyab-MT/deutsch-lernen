@@ -78,6 +78,7 @@ export async function launch(file:string,send:typeof fetch=fetch) {
           res.writeHead(303,{Location:url})
           return res.end()
         }
+        if(path==='/tutor/ask') return json(await tutor.ask(store.progress,await bodyData(256)))
         if(path==='/tutor/confirm') return json(await tutor.confirm((await bodyData(128))?.blocked===true))
         if(path==='/tutor/disconnect') tutor.disconnect()
         else return stop(404)

@@ -1,4 +1,4 @@
-import {useRef,useState} from 'react'
+import {createContext,useContext,useRef,useState} from 'react'
 import notes from '../../content/grammar/introductions.md?raw'
 import sets from '../../content/exercises/introductions.json'
 import {answerLimit,done,completeLesson,checkSet,editing,emptyLesson,retry,type Lesson} from '../shared/exercise.ts'
@@ -54,10 +54,13 @@ function TeachingNotes({id}:{id:string}){
   </>
 }
 
+import type {Target} from '../shared/tutor.ts'
+export const SelectQuestion=createContext<(target:Target)=>void>(()=>{})
 type Question=typeof sets[number]['questions'][number]
 const objectives:Record<string,string>={order:'Word order',pronouns:'Pronouns',sein:'Form of sein',haben:'Form of haben'}
 type ItemProps={question:Question,n:number,lesson:Lesson,save:(next:Lesson)=>void}
 function Item({question:q,n,lesson,save}:ItemProps){
+  const select=useContext(SelectQuestion)
   const id=q.id
   const attempts=lesson.history[id]??[]
   const last=attempts.at(-1)
@@ -75,13 +78,14 @@ function Item({question:q,n,lesson,save}:ItemProps){
       {a.feedback!=='exact' && <p>
         {a.feedback==='incidental'?'Word order correct. Article correction':a.feedback==='form'?'Standard spelling':'Expected answer'} · <strong lang="de">{a.correction}</strong>
       </p>}
+      {!a.correct&&<button type="button" onClick={()=>select({question:id,attempt:i})}>Review with tutor</button>}
       <details><summary>Why?</summary>{a.explanation}</details>
     </div>)}
     {last && !open && !last.correct &&
       <button type="button" aria-label={'Retry '+n} onClick={()=>save(retry(lesson,[id]))}>Retry</button>}
     {open && <>
       <div className={styles.line}>
-        <input lang="de" aria-labelledby={id+'-prompt'} required maxLength={answerLimit}
+        <input onFocus={()=>select({question:id,attempt:null})} lang="de" aria-labelledby={id+'-prompt'} required maxLength={answerLimit}
           autoComplete="off" spellCheck={false} value={lesson.drafts[id]??''}
           onChange={e=>save({...lesson,drafts:{...lesson.drafts,[id]:e.target.value}})}/>
         {!hinted && <button type="button" aria-label={'Hint '+n}
