@@ -78,3 +78,9 @@ dialog:has(.copies) { width:min(500px,92vw) }
 .list { max-height:190px; overflow:auto; margin-bottom:18px }
 .list button { display:block; text-align:left; width:100%; border-bottom:1px solid var(--line) }
 button:disabled { opacity:.6; cursor:wait }
+aside { overflow-wrap:anywhere; font-size:.875em }
+aside p,aside form { margin-bottom:16px }
+aside label { gap:8px }
+aside input { flex:none }
+aside a { color:var(--accent) }
+aside output { display:block; white-space:pre-wrap; margin:16px 0 }

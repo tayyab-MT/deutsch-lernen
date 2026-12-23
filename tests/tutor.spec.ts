@@ -24,3 +24,35 @@ test('Tutor preserves focus and drafts during independent practice',async({page}
     expect(calls).toBe(0)
   }finally{await app.close()}
 })
+
+import {simulated} from './simulated.ts'
+import type {Page} from '@playwright/test'
+
+async function signIn(page:Page,fake:ReturnType<typeof simulated>){
+  await page.context().route('**/tutor/connect',async route=>{
+    const response=await route.fetch({maxRedirects:0})
+    expect(response.status()).toBe(303)
+    expect(response.headers()['referrer-policy']).toBe('no-referrer')
+    await route.fulfill({status:303,headers:{location:fake.callback(response.headers().location)}})
+  })
+  const popup=page.context().waitForEvent('page')
+  await page.getByText('Continue with ChatGPT').click()
+  const tab=await popup
+  await expect(tab.getByText(/Return to Deutsch/)).toBeVisible()
+  await tab.close()
+  await page.getByRole('checkbox',{name:/credits/}).check()
+  await page.getByText('Confirm and check access').click()
+  await expect(page.getByText('Ready · Sol medium')).toBeVisible()
+}
+test('consent opens separately and disconnect removes plan access',async({page},info)=>{
+  const fake=simulated()
+  const app=await launch(info.outputPath('login.sqlite'),fake.send)
+  try{
+    await page.goto(app.link)
+    await page.getByText('Tutor',{exact:true}).first().click()
+    await signIn(page,fake)
+    await page.getByText('Disconnect ChatGPT').click()
+    await expect(page.getByText('Disconnected',{exact:true})).toBeVisible()
+    expect(fake.requests).toHaveLength(0)
+  }finally{await app.close()}
+})

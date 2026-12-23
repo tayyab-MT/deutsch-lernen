@@ -6,6 +6,7 @@ import {once} from 'node:events'
 import {valid} from '../shared/preferences.ts'
 import {InvalidBackup} from './backups.ts'
 import {validStudy} from '../shared/study.ts'
+import {session} from './session.ts'
 import {Conflict,openWorkspace} from './storage.ts'
 
 const mime:Record<string,string>={
@@ -14,6 +15,7 @@ const mime:Record<string,string>={
 
 export async function launch(file:string,send:typeof fetch=fetch) {
   const store=openWorkspace(file)
+  const tutor=session(file+'.registration.json',send)
   const secret=randomUUID()
   const cookie='deutsch_'+randomUUID()+'='+secret
   let origin:string
@@ -36,6 +38,22 @@ export async function launch(file:string,send:typeof fetch=fetch) {
         res.end(JSON.stringify(data))
       }
       if(req.method==='GET'){
+        if(path==='/tutor/status') return json(tutor.status())
+        async function bodyData(limit:number){
+        req.setEncoding('utf8')
+        let body=''
+        for await(const chunk of req){
+          body+=chunk
+          if(body.length>limit) throw new RangeError()
+        }
+        return JSON.parse(body)
+      }
+      if(path?.startsWith('/auth/callback?')){
+          if(!await tutor.callback(new URL(path,origin).searchParams)) return stop(403)
+          res.writeHead(303,{Location:'/signed-in'})
+          return res.end()
+        }
+        if(path==='/signed-in') return res.end('Return to Deutsch to check your connection. You can close this tab.')
         if(path==='/study') return json(store.load())
         if(path==='/backups') return json(store.backups())
         if(path==='/export') {
@@ -43,16 +61,32 @@ export async function launch(file:string,send:typeof fetch=fetch) {
           return json(store.snapshot())
         }
       }
+      async function bodyData(limit:number){
+        req.setEncoding('utf8')
+        let body=''
+        for await(const chunk of req){
+          body+=chunk
+          if(body.length>limit) throw new RangeError()
+        }
+        return JSON.parse(body)
+      }
+      if(path?.startsWith('/tutor/')){
+        if(req.method!=='POST'||req.headers.origin!==origin) return stop(403)
+        if(path==='/tutor/connect'){
+          const url=tutor.connect(origin)
+          if(!url) return stop(409)
+          res.writeHead(303,{Location:url})
+          return res.end()
+        }
+        if(path==='/tutor/confirm') return json(await tutor.confirm((await bodyData(128))?.blocked===true))
+        if(path==='/tutor/disconnect') tutor.disconnect()
+        else return stop(404)
+        return json(tutor.status())
+      }
       if (path==='/preferences'||path==='/study'||path==='/backups'||path==='/restore') {
         if (req.method==='POST') {
           if (req.headers.origin!==origin) return stop(403)
-          req.setEncoding('utf8')
-          let body=''
-          for await (const chunk of req) {
-            body+=chunk
-            if (body.length>4000000) return stop(413)
-          }
-          const data:unknown=JSON.parse(body)
+          const data:unknown=await bodyData(4000000)
           if(path==='/backups') return json(store.backup())
           if(path==='/restore'||path==='/study'){
             if(!data || typeof data!=='object' || !('version' in data) ||
@@ -78,10 +112,11 @@ export async function launch(file:string,send:typeof fetch=fetch) {
       const resource=path==='/'?'/index.html':path
       if (req.method!=='GET'||!resource||
           (resource!=='/index.html'&&!/^\/assets\/[\w.-]+\.(js|css|woff2)$/.test(resource))) return stop(404)
+      if(resource==='/index.html') res.setHeader('Referrer-Policy','same-origin')
       res.setHeader('Content-Type',mime[extname(resource)])
       res.end(readFileSync('dist'+resource))
     } catch (error) {
-      stop(error instanceof Conflict?409:error instanceof SyntaxError||error instanceof InvalidBackup?400:500)
+      stop(error instanceof RangeError?413:error instanceof Conflict?409:error instanceof SyntaxError||error instanceof InvalidBackup?400:500)
     }
   })
   server.listen(0,'127.0.0.1')
@@ -90,6 +125,7 @@ export async function launch(file:string,send:typeof fetch=fetch) {
   if (!address || typeof address==='string') throw new Error('No local port')
   origin='http://127.0.0.1:'+address.port
   return {origin,link:origin+'/open/'+secret,close:async()=>{
+    tutor.disconnect()
     server.close()
     server.closeAllConnections()
     await once(server,'close')

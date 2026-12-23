@@ -5,7 +5,7 @@
   "scripts": {
     "build": "tsc --noEmit && vite build",
     "start": "node src/server/start.ts",
-    "test": "vitest run tests/storage.test.ts tests/grammar.test.ts",
+    "test": "vitest run tests/storage.test.ts tests/grammar.test.ts tests/tutor.test.ts",
     "e2e": "playwright test spec.ts --workers=1 --reporter=list"
   },
   "dependencies": {

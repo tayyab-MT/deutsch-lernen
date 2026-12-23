@@ -28,7 +28,7 @@ async function request(send,url,opts={}) {
   const result = await send(url,{...opts,redirect:'error',signal:AbortSignal.timeout(60000)})
   if (!result.ok) {
     await result.body?.cancel()
-    throw new Notice('OpenAI returned HTTP '+result.status+'. Check your plan access and usage limits. No retry or model switching.')
+    throw Object.assign(new Notice('OpenAI returned HTTP '+result.status+'. Check your plan access and usage limits. No retry or model switching.'),{status:result.status})
   }
   return result
 }
@@ -60,15 +60,22 @@ export async function exchange(profile,attempt,params,send=fetch) {
     || !Number.isFinite(id.exp) || id.exp<=now || id.nbf>now || id.nonce!==attempt.nonce
     || typeof id.sub!=='string' || !id.sub || (profile.subject && profile.subject!==id.sub))
     throw new Notice('Could not verify the selected ChatGPT account.')
-  return {profile:{host:profile.host,client,subject:id.sub},token:tokens.access_token}
+  const expires=Math.min(id.exp*1000,tokens.expires_in===undefined?Infinity:Date.now()+Number(tokens.expires_in)*1000)
+  if(!Number.isFinite(expires)||expires<=Date.now()||typeof tokens.access_token!=='string') throw new Notice('Expired access.')
+  return {expires,profile:{host:profile.host,client,subject:id.sub},token:tokens.access_token}
 }
 
-export async function runCheck(token,send=fetch) {
+export async function catalog(token,send=fetch) {
   if (!token) throw new Notice('Connect ChatGPT first.')
   const headers={Authorization:'Bearer '+token}
   const {models}=await (await request(send,resource+'/models',{headers})).json()
   if (!models?.some(m=>m.visibility==='list' && m.slug===model))
     throw new Notice('GPT-6.2 Sol is unavailable in your plan catalog. No grading request sent.')
+}
+
+export async function runCheck(token,send=fetch) {
+  await catalog(token,send)
+  const headers={Authorization:'Bearer '+token}
   const response=await request(send,resource+'/responses',{
     method:'POST',headers:{...headers,'Content-Type':'application/json'},
     body:JSON.stringify({model,reasoning:{effort:'medium'},store:false,stream:true,
