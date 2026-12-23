@@ -49,6 +49,8 @@ const server=createServer(async(req,res)=>{
     return res.end(readFileSync(new URL('style.css',import.meta.url)))
   }
   if (req.method==='GET' && pathname==='/') {
+    // Keep Origin on local form submissions without sending referrers off-site.
+    res.setHeader('Referrer-Policy','same-origin')
     res.writeHead(200,{'Content-Type':'text/html;charset=utf-8'})
     return res.end(page())
   }
