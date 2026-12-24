@@ -59,7 +59,7 @@ export function submitRecall(state: VocabularyState, ids: string[], day: number,
     if (!e || !state.drafts[entry]?.trim()) return state
     const id = set + '/' + entry + '/' + state.direction
     if (attempts.some(a => a.id === id)) continue
-    const assisted = referenced.includes(entry) || attempts.some(a => a.entry === entry && a.direction === state.direction && a.day === day)
+    const assisted = referenced.includes(entry) || (review && state.revealed.includes(entry)) || attempts.some(a => a.entry === entry && a.direction === state.direction && a.day === day)
     const answer = state.drafts[entry]
     const correct = recallAnswer(e, state.direction, answer)
     attempts.push({ id, entry, direction: state.direction, answer, correct, assisted, day, set, review, fresh: false })
