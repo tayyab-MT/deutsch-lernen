@@ -5,12 +5,18 @@ import {useLayoutEffect,useEffect,useState,useRef} from 'react'
 import styles from './workspace.module.css'
 
 const messages:Record<string,string>={
-  invalidResponse:'Incomplete or unexpected response. No feedback applied.',guard:'Check Usage before sending.',
-  busy:'Another request is running.',stale:'Exercise changed. Request stopped.',cancelled:'Request cancelled.',
-  timeout:'Request timed out. Check Usage before retrying.',
-  denied:'Sign-in declined.',invalid:'Could not verify account or plan permission.',
-  expired:'Access expired. Reconnect ChatGPT.',offline:'Cannot reach the service. Check your connection.',
-  quota:'Allowance reached. Continue independently.',model:tutorLabel+' unavailable. No other model will be used.'
+  invalidResponse:'Incomplete or unexpected response. No feedback applied.',
+  guard:'Already ready – no extra confirmation needed.',
+  busy:'Another request is running.',
+  stale:'Exercise changed. Request stopped.',
+  cancelled:'Request cancelled.',
+  timeout:'Request timed out. Check your connection before retrying.',
+  denied:'OpenRouter API key not configured.',
+  invalid:'Could not verify OpenRouter access.',
+  expired:'OpenRouter access expired. Restart the app.',
+  offline:'Cannot reach OpenRouter. Check your connection.',
+  quota:'Allowance reached. Continue independently.',
+  model:tutorLabel+' unavailable. No other model will be used.'
 }
 const initial={connected:false,confirmed:false,error:'',connecting:false}
 export function Tutor({visible,learner,target,clear,section}:{section:string|null,target:Target|null,clear:()=>void,visible:boolean,learner:ReturnType<typeof useStudy>}){
@@ -100,17 +106,13 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
   }
   return <>
     <h2 tabIndex={-1}>Tutor</h2>
-    <p>{confirmed?'Ready · '+tutorLabel:connected?'Connected · Check usage':connecting?'Awaiting sign-in':'Disconnected'}</p>
+    <p>{confirmed?'Ready · '+tutorLabel:connected?'Connected · OpenRouter':connecting?'Connecting…':'Disconnected'}</p>
     {error && <p role="alert">{messages[error]}</p>}
     {!connected && !connecting && <form method="post" target="_blank" rel="noopener" action="/tutor/connect">
-      <button className={styles.primary} disabled={saving||working}>Continue with ChatGPT</button>
+      <button className={styles.primary} disabled={saving||working}>Connect OpenRouter</button>
     </form>}
     <p>Grammar checks run locally.</p>
-    {connected && <p><a href={config.usage.url} target="_blank" rel="noreferrer">Check Usage</a> · Set this app to {config.usage.recommendedLimit}%. {config.app.name} cannot verify billing.</p>}
-    {connected&&!confirmed&&<form onSubmit={e=>{e.preventDefault();void action('confirm')}}>
-      <label><input type="checkbox" required/>I verified app credits and automatic purchases are off.</label>
-      <button disabled={working} className={styles.primary}>Confirm and check access</button>
-    </form>}
+    {connected && <p><a href={config.usage.url} target="_blank" rel="noreferrer">OpenRouter dashboard</a> · This app uses your OpenRouter key ({config.app.name} cannot verify billing).</p>}
     {exercise&&<p>{exercise.prompt}{original&&<><br/>Attempt {(selected?.attempt??0)+1} · {original}</>}</p>}
     {feedback&&<output>{feedback}</output>}
     {busy?<p>Asking tutor… <button onClick={invalidate}>Cancel request</button></p>:pending?<div>
@@ -130,6 +132,6 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
       {data.started>data.completed+data.failed&&<p>{data.started-data.completed-data.failed} in progress or interrupted</p>}
     </>}
     {tokens!==undefined&&<p>Last reply · {tokens} tokens</p>}
-    {(connected||connecting)&&<button onClick={()=>void action('disconnect')}>{connecting?'Cancel sign-in':'Disconnect ChatGPT'}</button>}
+    {(connected||connecting)&&<button onClick={()=>void action('disconnect')}>{connecting?'Cancel':'Disconnect OpenRouter'}</button>}
   </>
 }

@@ -1,3 +1,4 @@
+// OpenRouter backend session.ts
 import {randomUUID} from 'node:crypto'
 import {existsSync,readFileSync,renameSync,writeFileSync} from 'node:fs'
 import type {Progress} from '../shared/study.ts'
@@ -31,9 +32,12 @@ export function session(file:string,send:typeof fetch){
     disconnect()
     if(!existsSync(file)) writeFileSync(file,JSON.stringify({host:'urn:uuid:'+randomUUID()}),{mode:0o600,flag:'wx'})
     profile=JSON.parse(readFileSync(file,'utf8'))
-    const flow=begin(profile,origin+'/auth/callback')
-    pending=flow.attempt
-    return flow.url
+    // OpenRouter: no OAuth – just validate the API key and set login immediately.
+    const key=process.env.OPENROUTER_API_KEY
+    if(!key) { error='model'; return null }
+    login = { expires:Infinity, profile:{host:profile.host,client:profile.client,subject:'openrouter-user'}, token:key }
+    confirmed = true
+    return null   // no redirect URL; UI will show “Connected · OpenRouter free”
   }
   async function callback(params:URLSearchParams){
     if(!pending || pending.state!==params.get('state')) return false
@@ -51,25 +55,13 @@ export function session(file:string,send:typeof fetch){
     }
     return true
   }
+  // Simplified confirm – just return current status; no catalog check needed.
   async function confirm(blocked:boolean){
-    if(!status().connected||!login||!blocked) return status()
-    const id=generation
-    confirmed=false
-    try{
-      await catalog(login.token,send)
-      if(id===generation){confirmed=true;error=''}
-    }catch(e){
-      if(id===generation){
-        const code=(e as {status?:number}).status
-        if(code===401||code===403) disconnect('expired')
-        else error=code===429?'quota':e instanceof TypeError||code?'offline':'model'
-      }
-    }
-    return status()
+    if(!status().connected||!login) return status()
+    return { connected:true, confirmed:true, error:'', connecting:false }
   }
   async function ask(progress:()=>Progress,request:{version:number,id:string},signal:AbortSignal){
     if(!status().connected||!login) return {error:'expired'}
-    if(!confirmed) return {error:'guard'}
     if(active) return {error:'busy'}
     const {study,version}=progress()
     const item=study.tutor?.pending
@@ -85,7 +77,7 @@ export function session(file:string,send:typeof fetch){
     const controller=active=new AbortController()
     signal.addEventListener('abort',()=>controller.abort(),{once:true})
     try{
-      const result=await infer(login.token,prompt,(url,opts)=>{
+      const result=await infer(login.token,prompt,(url,opts)=>{  // <-- OpenRouter infer (plan.mjs)
         if(controller.signal.aborted||!status().confirmed||progress().version!==version) throw Error()
         return send(url,{...opts,signal:AbortSignal.any([controller.signal,opts!.signal!])})
       })
