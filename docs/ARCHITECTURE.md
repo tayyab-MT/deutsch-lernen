@@ -1,6 +1,6 @@
 # Architecture
 
-## Implemented through M11 (listening audio still unavailable)
+## Implemented through M11 \(M7 local audio integrated\)
 
 Build a single modular application with React, TypeScript, Vite, CSS Modules and variables, Node.js, SQLite through Drizzle, and npm. Use Vitest and Playwright. Separate UI, learning logic, storage and integrations. Use native browser audio for listening. Speaking is instruction-only independent practice with persisted manual completion. No Whisper/whisper.cpp, microphone, transcription, speaking playback or evaluation pipeline. Preserve the existing plan integration until its replacement is verified.
 Keep Markdown lessons and structured JSON curriculum, exercises, answer keys and vocabulary in Git. Keep personal notes, highlights, settings, progress, mistakes and mastery in private SQLite storage.
@@ -64,3 +64,4 @@ Speaking stores task selection and reported completion only. It has no microphon
 Assessment persists the selected area/item path, responses, assistance, previous exposure, status and accepted allocation. Practice estimates never prove mastery. Replayed disclosed questions are assisted, including exposure across concurrently started records. Schedule keys use manual study-day progression; future course content remains unavailable. Accepted allocations have one owner, total 300 minutes and retain assessment identity to prevent charging the same reservation twice. Late allocations can be deferred without carrying an old assessment reservation forward.
 
 The versioned Day 1 manifest references original activities and validates seven section durations, IDs and source presence. The dashboard exposes curriculum and progress separately. The M7 original recording is still not installed; text fallback and unavailable assessment status remain explicit.
+

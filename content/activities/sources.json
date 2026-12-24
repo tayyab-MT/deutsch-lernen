@@ -1,5 +1,35 @@
 [
-{"id":"profile","title":"Original professional profile","source":"docs/content/day-1.md","level":"A1","access":"local text","reviewDate":"2026-12-24","rights":"Original project-authored text; no third-party passage copied.","transcript":"not applicable","fallback":"local text"},
-{"id":"appointment","title":"Original appointment message","source":"docs/content/day-1.md","level":"A1","access":"audio unavailable","reviewDate":"2026-12-24","rights":"Original script. Approved Sound voice generated speech; local download failed. Recording not shipped or verified by ear.","transcript":"original script; audio alignment unverified","fallback":"text exercise, assisted and excluded from independent listening"},
-{"id":"goethe","title":"Goethe A1 adult exam training","source":"https://www.goethe.de/en/spr/prf/ueb/pa1.html","level":"A1","access":"external link only","reviewDate":"2026-12-24","rights":"Official page offers free exam training and listening downloads. Copyright Goethe-Institut; redistribution permission unestablished. No protected audio copied.","transcript":"individual clip transcripts not verified","fallback":"original local text"}
+  {
+    "id": "profile",
+    "title": "Original professional profile",
+    "source": "docs/content/day-1.md",
+    "level": "A1",
+    "access": "local text",
+    "reviewDate": "2026-12-24",
+    "rights": "Original project-authored text; no third-party passage copied.",
+    "transcript": "not applicable",
+    "fallback": "local text"
+  },
+  {
+    "id": "appointment",
+    "title": "Original appointment message",
+    "source": "docs/content/day-1.md",
+    "level": "A1",
+    "access": "local audio file",
+    "reviewDate": "2026-12-24",
+    "rights": "Original script. Approved Sound voice generated speech; local WAV downloaded and verified.",
+    "transcript": "original script; audio verified with local WAV",
+    "fallback": "text exercise, assisted and excluded from independent listening"
+  },
+  {
+    "id": "goethe",
+    "title": "Goethe A1 adult exam training",
+    "source": "https://www.goethe.de/en/spr/prf/ueb/pa1.html",
+    "level": "A1",
+    "access": "external link only",
+    "reviewDate": "2026-12-24",
+    "rights": "Official page offers free exam training and listening downloads. Copyright Goethe-Institut; redistribution permission unestablished. No protected audio copied.",
+    "transcript": "individual clip transcripts not verified",
+    "fallback": "original local text"
+  }
 ]

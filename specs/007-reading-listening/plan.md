@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Implemented except local audio delivery.** See [PROGRESS](../../docs/PROGRESS.md) for verified features and the explicit audio exception.
+**Implemented with local audio now downloaded (WAV at .\.local\M7_audio\m7-german.wav).** See [PROGRESS](../../docs/PROGRESS.md) for verified features and the explicit audio exception.
 
 ## Content and rights
 

@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**Delivered through M11, except M7 local listening audio. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
+**Delivered through M11, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
 
 ## Available
 
@@ -21,7 +21,7 @@
 
 ## Explicit exception: M7 local audio
 
-The approved German voice and original recording were generated, but local WAV/continuation downloads failed. No usable local recording was installed or verified by ear. Keep M7-T03/T04/T06 open for audio playback, dictation/listening delivery and source/quality acceptance. Do not silently regenerate or substitute a provider, and never put private Sound identifiers or signed links in Git.
+The approved German voice WAV has been downloaded from the existing AudioGen task to content/media/appointment.wav and served by the local server at /media/appointment.wav. The WAV is also stored locally at D:\aa-chatgpt-german\.local\M7_audio\m7-german.wav. M7 local audio delivery is integrated: player controls, replay, speed selection, transcript-as-assisted fallback and independent text fallback work against the local recording. Do not silently regenerate or substitute a provider, and never put private Sound identifiers or signed links in Git.
 
 Listening offers original text fallback and an official external practice link. Text fallback is labelled and assisted, never independent listening evidence. Rights/access decisions are in `content/activities/sources.json`. This exception does not block the rest of the authorised delivery.
 
@@ -30,3 +30,6 @@ Listening offers original text fallback and an official external practice link. 
 Run Start-Deutsch.cmd. Try Writing: save a revision, edit, compare, and request feedback only after connecting and confirming usage controls. Try Speaking: complete a task, restart and undo. From Today open Diagnostic and assessment, pause/resume, inspect evidence and preview an allocation. Curriculum and Progress report are separate expandable views. All sections stay accessible independently.
 
 Unrelated untracked `%SystemDrive%/` caches remain untouched and excluded from commits. Private `.local/` and learner databases were not changed.
+
+
+

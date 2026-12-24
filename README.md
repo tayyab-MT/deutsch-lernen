@@ -2,7 +2,7 @@
 
 A self-paced desktop web app for German learners working toward Goethe B1. The first lesson focuses on introducing yourself in everyday life and job interviews.
 
-**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening currently offers an explicitly labelled text fallback and official external practice link; the original local audio remains unavailable. The contextual tutor is optional; the [ChatGPT tutoring experiment](poc/README.md) runs separately.
+**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening now provides the original local audio with player controls, replay and speed, alongside an explicitly labelled text fallback and official external practice link. The contextual tutor is optional; the [ChatGPT tutoring experiment](poc/README.md) runs separately.
 
 ## Try it on Windows
 
@@ -23,7 +23,7 @@ Open **Diagnostic and assessment** from Today to start, skip or resume. It offer
 
 ## Study at your own pace
 
-A study day is a five-hour plan you can spread across sessions. Only you advance the day. Taking a week off leaves your drafts and progress intact. Day 2 offers Day 1 vocabulary reviews and eligible fresh skill checks, alongside unfinished work. It contains no new course. Suggestions never change the plan automatically. Audio awaits M7; current vocabulary practice uses text.
+A study day is a five-hour plan you can spread across sessions. Only you advance the day. Taking a week off leaves your drafts and progress intact. Day 2 offers Day 1 vocabulary reviews and eligible fresh skill checks, alongside unfinished work. It contains no new course. Suggestions never change the plan automatically. Local audio is available for listening practice; vocabulary practice uses text.
 
 ## Data and backups
 
@@ -67,3 +67,5 @@ Start with [current progress](docs/PROGRESS.md) or browse [all 13 milestones](do
 | Why local storage and ChatGPT? | [Storage decision](docs/adr/0001-local-first.md) · [Tutor decision](docs/adr/0002-chatgpt-integration.md) |
 | How do I verify a change? | [Test and review guide](docs/VERIFICATION.md) |
 | How should an agent work here? | [Agent instructions](AGENTS.md) · [Project skills](skills/) |
+
+

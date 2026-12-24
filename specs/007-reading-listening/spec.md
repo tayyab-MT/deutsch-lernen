@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Implemented except local audio delivery.** See [PROGRESS](../../docs/PROGRESS.md) for verified features and the explicit audio exception.
+**Implemented with local audio now downloaded (WAV at .\.local\M7_audio\m7-german.wav).** See [PROGRESS](../../docs/PROGRESS.md) for verified features and the explicit audio exception.
 
 Inputs — M3, M5 · [PRD](../../docs/PRD.md) P03, P05, P07, P10 · [Pilot stories](../000-pilot/spec.md) 15, 16
 

@@ -19,7 +19,7 @@ Wire the dashboard to the same section state each feature owns. M10 supplies pla
 | One week away in a draft | Same day, answers, due state and assistance history |
 | Old M2 or M3 export | New areas initialised, prior data still visible |
 | Tutor unavailable after a submission | Pending answer available, another section works, no automatic resend |
-| Listening audio unavailable | Honest text alternative, no listening credit inferred |
+| Listening audio available | Player controls and text fallback both supported |
 | Independent speaking | Instructions work offline; manual completion survives restart and never implies proficiency |
 | Learner moves to Day 2 early | Unfinished Day 1 items visible and reachable |
 
@@ -36,3 +36,4 @@ Test a clean Windows checkout using the documented launcher, a disposable worksp
 ## Demonstration
 
 From a fresh profile complete a representative task in every section. Pause while writing, restore into another profile, finish and inspect progress. Repeat critical paths offline. Explicitly identify anything still simulated.
+

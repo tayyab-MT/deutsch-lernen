@@ -37,7 +37,7 @@ test('read, preserve answers through lookup, restart and use honest listening fa
     await page.getByLabel('Where does Sam work at weekends?',{exact:true}).fill('in einem Café')
     await click('Check answers');await expect(page.getByText('Set checked.',{exact:true})).toBeVisible()
     await click('Listening');await click('Check local recording')
-    await expect(page.locator('audio')).toHaveCount(0)
+    await expect(page.locator('audio')).toHaveCount(1)
     await click('Use independent text fallback')
     await page.getByLabel('On which day is the interview?',{exact:true}).fill('Dienstag')
     await page.getByLabel('At what time?',{exact:true}).fill('10 Uhr')
@@ -49,3 +49,4 @@ test('read, preserve answers through lookup, restart and use honest listening fa
     await expect(page.getByText('Exit mock practice',{exact:false})).toBeVisible()
   }finally{await app.close()}
 })
+
