@@ -1,51 +1,81 @@
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {lexicon} from '../shared/vocabulary.ts'
-import {emptyVocabulary,submitRecall,dueEntries,type VocabularyState} from '../shared/vocabulary-study.ts'
+import {emptyVocabulary,submitRecall,dueEntries,type VocabularyState,type RecallSet} from '../shared/vocabulary-study.ts'
 import type {Study} from '../shared/study.ts'
+import {WordForms} from './WordLookup.tsx'
 import styles from './workspace.module.css'
 
 export function Vocabulary({study,change,review=false}:{study:Study,change:(s:Study)=>void,review?:boolean}){
   const state=study.vocabulary??emptyVocabulary
   const [query,filter]=useState('')
-  const set=state.set
-  const [feedback,show]=useState(false)
-  const [practising,practice]=useState(false)
+  const [browsing,browse]=useState(false)
   const entries=(review?dueEntries(state,study.day):lexicon).filter(e=>(e.word+' '+e.meaning+' '+e.category).toLowerCase().includes(query.toLowerCase()))
-  const selected=lexicon.find(e=>e.id===state.selected)!
-  const group=entries.slice(Math.max(0,entries.findIndex(e=>e.id===state.selected)),Math.max(0,entries.findIndex(e=>e.id===state.selected))+3)
+  const selected=entries.find(e=>e.id===state.selected)??entries[0]
+  const active=!browsing?state.active:undefined
+  const group=active?.ids.map(id=>lexicon.find(e=>e.id===id)!)??[]
+  const result=(id:string)=>state.attempts.find(a=>a.id===state.set+'/'+id+'/'+state.direction)
+  const submitted=group.length>0&&group.every(e=>result(e.id))
+  const pending=state.active?.ids.some(id=>!result(id))??false
   const save=(next:VocabularyState)=>change({...study,vocabulary:next})
-  const forms=selected.forms
+  useEffect(()=>{
+    if(!active&&!review&&selected&&state.introduced[selected.id]===undefined)save({...state,introduced:{...state.introduced,[selected.id]:study.day}})
+  },[active,selected,state,study.day])
+  function start(mode:RecallSet['mode'],next=false){
+    let pool=entries
+    if(next&&!review){
+      const after=lexicon.findIndex(e=>e.id===group.at(-1)?.id)+1
+      pool=[...lexicon.slice(after),...lexicon.slice(0,after)]
+    }else if(!next&&selected){
+      pool=entries.slice(entries.indexOf(selected))
+    }
+    const ids=pool.slice(0,3).map(e=>e.id)
+    if(!ids.length)return
+    // The detail just displayed this answer. Never label that item unaided.
+    const revealed=!next&&!review&&selected?[selected.id]:[]
+    save({...state,set:crypto.randomUUID(),selected:ids[0],drafts:{},revealed,active:{ids,review,mode},direction:mode==='context'?'recognition':state.direction})
+    browse(false)
+  }
   return <article>
     <h1>{review?'Revision':'Vocabulary'}</h1>
     <p>{review?'Reviews follow study days.':'30 words and phrases for introductions.'} No audio is available yet. These exercises use text.</p>
-    {!practising&&<><label htmlFor="find-word">Find a word or category</label>
-    <input id="find-word" type="search" value={query} onChange={e=>filter(e.target.value)}/>
-    {!entries.length&&<p>No matching entries.</p>}
-    <select aria-label="Vocabulary entry" value={state.selected} onChange={e=>{save({...state,set:crypto.randomUUID(),drafts:{},revealed:[],selected:e.target.value});show(false)}}>
-      {entries.map(e=><option key={e.id} value={e.id}>{e.word}</option>)}
-    </select>
-    <h2>{selected.word}</h2><p>{selected.meaning} · {selected.pos} · {selected.category}</p>
-    {forms&&<p>{'article' in forms?forms.article+' · '+(forms.plural??'No plural in this sense'):'present' in forms?forms.present?.join(' / ')+' · '+forms.preterite+' · '+forms.auxiliary+' '+forms.participle:''}</p>}
-    <p lang="de">{selected.example}</p>
-    <button onClick={()=>{const index=lexicon.findIndex(e=>e.id===selected.id);save({...state,set:crypto.randomUUID(),drafts:{},revealed:[],selected:lexicon[(index+1)%30].id});show(false)}}>Skip known item</button>
-    <label>Practice direction<select value={state.direction} onChange={e=>{save({...state,set:crypto.randomUUID(),drafts:{},revealed:[],direction:e.target.value as VocabularyState['direction']});show(false)}}>
-      <option value="recognition">Recognition</option><option value="production">Written recall</option>
-    </select></label></>}
-    <button onClick={()=>{if(!practising)save({...state,revealed:[...new Set([...state.revealed,state.selected])]});practice(!practising)}}>{practising?'Browse library':'Start recall set'}</button>
-    {practising&&<>
-    <form onSubmit={e=>{e.preventDefault();save(submitRecall(state,group.map(e=>e.id),study.day,set,review));show(true)}}>
-      {group.map(e=><div key={e.id}>
-        <label htmlFor={'recall-'+e.id}>{state.direction==='recognition'?e.example+' — '+e.word:e.meaning+' (include noun article)'}</label>
-        <textarea id={'recall-'+e.id} readOnly={state.attempts.some(a=>a.id===set+'/'+e.id+'/'+state.direction)} maxLength={2000} value={state.drafts[e.id]??''} onChange={event=>save({...state,drafts:{...state.drafts,[e.id]:event.target.value}})}/>
-    <button type="button" onClick={()=>save({...state,revealed:[...new Set([...state.revealed,e.id])]})}>Reveal answer</button>
-        {state.revealed.includes(e.id)&&<p>{state.direction==='recognition'?e.meaning:e.word} · Assisted</p>}
-        {feedback&&<p>{state.attempts.find(a=>a.id===set+'/'+e.id+'/'+state.direction)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word}</p>}
-      </div>)}
-      {!!group.length&&<button className={styles.primary} disabled={group.some(e=>!state.drafts[e.id]?.trim())}>Check vocabulary set</button>}
-    </form>
+    {!active&&<>
+      <label htmlFor="find-word">Find a word or category</label>
+      <input className={styles.search} id="find-word" type="search" value={query} onChange={e=>filter(e.target.value)}/>
+      {!entries.length&&<p>{review?'No vocabulary is due on this study day.':'No matching entries.'}</p>}
+      {!!entries.length&&<>
+        {review?<p>{entries.length} items due. Answers stay hidden until you check or reveal.</p>:<><div className={styles.wordList}><table><caption>Day 1 vocabulary</caption><thead><tr><th>German</th><th>Category</th><th>Review</th></tr></thead>
+          <tbody>{entries.map(e=><tr key={e.id}><td><button aria-pressed={selected?.id===e.id} onClick={()=>save({...state,selected:e.id,revealed:state.active?.ids.includes(e.id)?[...new Set([...state.revealed,e.id])]:state.revealed})}>{e.word}</button></td><td>{e.category}</td><td>{state.introduced[e.id]?'Seen':'New'}</td></tr>)}</tbody>
+        </table></div>
+        {selected&&<section aria-label="Entry details"><h2 lang="de">{selected.word}</h2><p>{selected.meaning} · {selected.pos}</p><WordForms entry={selected}/><p lang="de">{selected.example}</p></section>}
+        <button onClick={()=>{const index=entries.indexOf(selected!);save({...state,selected:entries[(index+1)%entries.length].id})}}>Skip known item</button></>}
+        <label>Practice direction<select disabled={pending} value={state.direction} onChange={e=>{const {active:previous,...rest}=state;save({...rest,drafts:{},revealed:[],direction:e.target.value as VocabularyState['direction']})}}>
+          <option value="recognition">Recognition</option><option value="production">Written recall</option>
+        </select></label>
+        <button disabled={pending} onClick={()=>start('recall')}>Start recall set</button><button disabled={pending} onClick={()=>start('context')}>Context questions</button><button disabled={pending} onClick={()=>start('flashcards')}>Flashcards</button>
+      </>}
+      {state.active&&<button onClick={()=>browse(false)}>Resume saved set</button>}
     </>}
-    <p>Independent recognition · {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted&&a.correct).length}</p>
-    <p>Independent production · {state.attempts.filter(a=>a.direction==='production'&&!a.assisted&&a.correct).length}</p>
+    {active&&<>
+      {active.review!==review&&<p>Your saved {active.review?'review':'vocabulary'} set is open. Finish it before starting another set.</p>}
+      <p>{active.mode==='context'?'Read each original sentence and give the marked word’s English meaning.':active.mode==='flashcards'?'Try recalling each answer before revealing it. Reveals count as assisted.':'Answer the short set, then check together.'}</p>
+      <button onClick={()=>{save({...state,revealed:[...new Set([...state.revealed,...(state.direction==='production'?active.ids:[state.selected])])]});browse(true)}}>Browse library</button>
+      <form onSubmit={e=>{e.preventDefault();save(submitRecall(state,active.ids,study.day,state.set,active.review))}}>
+        {group.map(e=><div key={e.id} className={styles.practiceItem}>
+          {active.mode==='context'&&<p lang="de">{e.example}</p>}
+          <label htmlFor={'recall-'+e.id}>{state.direction==='recognition'?e.word+' — English meaning':e.meaning+(e.pos==='noun'?' (include noun article)':'')}</label>
+          <textarea id={'recall-'+e.id} readOnly={!!result(e.id)} maxLength={2000} value={state.drafts[e.id]??''} onChange={event=>save({...state,drafts:{...state.drafts,[e.id]:event.target.value}})}/>
+          {!submitted&&<button type="button" onClick={()=>save({...state,revealed:[...new Set([...state.revealed,e.id])]})}>Reveal answer</button>}
+          {state.revealed.includes(e.id)&&!submitted&&<p>{state.direction==='recognition'?e.meaning:e.word} · Assisted</p>}
+          {submitted&&<p>{result(e.id)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word} · {result(e.id)?.assisted?'Assisted':'Independent'}</p>}
+        </div>)}
+        {!submitted&&<button className={styles.primary} disabled={group.some(e=>!state.drafts[e.id]?.trim())}>Check vocabulary set</button>}
+      </form>
+      {submitted&&<div role="status">Set checked. {group.filter(e=>result(e.id)?.correct).length} of {group.length} correct.</div>}
+      {submitted&&<button onClick={()=>start(active.mode,true)}>Next recall set</button>}
+      {review&&submitted&&!entries.length&&<p>No further vocabulary is due.</p>}
+    </>}
+    <p>Independent recognition · {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted&&a.correct).length} correct of {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted).length} attempts</p>
+    <p>Independent production · {state.attempts.filter(a=>a.direction==='production'&&!a.assisted&&a.correct).length} correct of {state.attempts.filter(a=>a.direction==='production'&&!a.assisted).length} attempts</p>
     <details><summary>Previous answers</summary>{state.attempts.map(a=><p key={a.id}>{a.answer} · {a.correct?'Correct':'Review'} · {a.assisted?'Assisted':'Independent'}</p>)}</details>
   </article>
 }
