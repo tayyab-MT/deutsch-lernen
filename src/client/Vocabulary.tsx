@@ -33,6 +33,12 @@ export function Vocabulary({study,change,review=false}:{study:Study,change:(s:St
     }
     if(next!==study)change(next)
   },[active,selected,state,study.day])
+  useEffect(() => {
+    if (review) {
+      save({ ...state, revealed: [] })
+    }
+  }, [])
+
   function start(mode:RecallSet['mode'],next=false){
     let pool=entries
     if(next&&!review){
