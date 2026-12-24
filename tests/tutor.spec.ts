@@ -36,13 +36,13 @@ async function signIn(page:Page,fake:ReturnType<typeof simulated>){
     await route.fulfill({status:303,headers:{location:fake.callback(response.headers().location)}})
   })
   const popup=page.context().waitForEvent('page')
-  await page.getByText('Continue with ChatGPT').click()
+  await page.getByText('Connect OpenRouter').click()
   const tab=await popup
   await expect(tab.getByText(/Return to Deutsch/)).toBeVisible()
   await tab.close()
   await page.getByRole('checkbox',{name:/credits/}).check()
   await page.getByText('Confirm and check access').click()
-  await expect(page.getByText('Ready · GPT-6 Luna · low effort')).toBeVisible()
+  await expect(page.getByText('Ready · OpenRouter free · low effort')).toBeVisible()
 }
 test('consent opens separately and disconnect removes plan access',async({page},info)=>{
   const fake=simulated()
@@ -51,7 +51,7 @@ test('consent opens separately and disconnect removes plan access',async({page},
     await page.goto(app.link)
     await page.getByText('Tutor',{exact:true}).first().click()
     await signIn(page,fake)
-    await page.getByText('Disconnect ChatGPT').click()
+    await page.getByText('Disconnect OpenRouter').click()
     await expect(page.getByText('Disconnected',{exact:true})).toBeVisible()
     expect(fake.requests).toHaveLength(0)
   }finally{await app.close()}
@@ -172,7 +172,7 @@ test('late replies cannot follow edits, navigation or disconnect',async({page},i
     await click('Tutor')
     await signIn(page,fake)
     await page.getByLabel('Ask about German').fill('Was bedeutet ich?')
-    for(const action of ['edit','Today','Disconnect ChatGPT']){
+    for(const action of ['edit','Today','Disconnect OpenRouter']){
       const delayed=deferred()
       fake.respond=()=>delayed.promise
       const count=fake.requests.length

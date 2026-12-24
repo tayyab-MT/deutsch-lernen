@@ -84,10 +84,8 @@ export async function launch(file:string,send:typeof fetch=fetch) {
       if(path?.startsWith('/tutor/')){
         if(req.method!=='POST'||req.headers.origin!==origin) return stop(403)
         if(path==='/tutor/connect'){
-          const url=tutor.connect(origin)
-          if(!url) return stop(409)
-          res.writeHead(303,{Location:url})
-          return res.end()
+          tutor.connect(origin)
+          return json(tutor.status())
         }
         if(path==='/tutor/ask'){
           const controller=new AbortController()

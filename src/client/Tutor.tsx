@@ -108,9 +108,7 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
     <h2 tabIndex={-1}>Tutor</h2>
     <p>{confirmed?'Ready · '+tutorLabel:connected?'Connected · OpenRouter':connecting?'Connecting…':'Disconnected'}</p>
     {error && <p role="alert">{messages[error]}</p>}
-    {!connected && !connecting && <form method="post" target="_blank" rel="noopener" action="/tutor/connect">
-      <button className={styles.primary} disabled={saving||working}>Connect OpenRouter</button>
-    </form>}
+    {!connected && !connecting && <button className={styles.primary} disabled={saving||working} onClick={()=>void action('connect')}>Connect OpenRouter</button>}
     <p>Grammar checks run locally.</p>
     {connected && <p><a href={config.usage.url} target="_blank" rel="noreferrer">OpenRouter dashboard</a> · This app uses your OpenRouter key ({config.app.name} cannot verify billing).</p>}
     {exercise&&<p>{exercise.prompt}{original&&<><br/>Attempt {(selected?.attempt??0)+1} · {original}</>}</p>}

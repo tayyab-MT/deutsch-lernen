@@ -80,7 +80,7 @@ async function requestFixture(){
   }
   return {...env,submit}
 }
-test('one completed Luna response per submission, no partial or substituted answers',async()=>{
+test('one completed response per submission, no partial or substituted answers',async()=>{
   const {app,fake,connect,callback,submit,post}=await requestFixture()
   try{
     expect(await (await submit())()).toMatchObject({error:'expired'})
@@ -93,7 +93,7 @@ test('one completed Luna response per submission, no partial or substituted answ
     const results=await Promise.all([ask(),ask()])
     expect(results.filter(r=>r.answer)).toHaveLength(1)
     expect(fake.requests).toHaveLength(1)
-    expect(JSON.parse(fake.requests[0])).toMatchObject({model:'gpt-6-luna',reasoning:{effort:'low'},store:false})
+    expect(JSON.parse(fake.requests[0])).toMatchObject({model:'openrouter/free',reasoning:{effort:'low'},store:false})
     const partial=new Response('data: '+JSON.stringify({type:'response.completed',response:{
       model:config.tutor.model,status:'completed',output:[{type:'message',status:'incomplete',content:[{type:'output_text',text:'half'}]}]
     }})+'\n')

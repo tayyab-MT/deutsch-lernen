@@ -4,7 +4,7 @@ const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048})
 const encode=(value:unknown)=>Buffer.from(JSON.stringify(value)).toString('base64url')
 export function simulated(){
   const fake={
-    nonce:'',sub:'synthetic-owner',scope:'chatgpt.tokens.use.direct',exp:Date.now()/1000+300,
+    nonce:'',sub:'synthetic-owner',scope:'openrouter.tokens.use.direct',exp:Date.now()/1000+300,
     models:[{visibility:'list',slug:config.tutor.model}] as {visibility:string,slug:string}[],requests:[] as string[],
     respond:async()=>new Response('',{status:429}),
     callback(url:string){

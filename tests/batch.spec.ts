@@ -43,7 +43,7 @@ test('writing feedback stays revision-specific, handles quota and is absent afte
   const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
   try{
     await page.goto(app.link);await click('Tutor')
-    const popup=page.waitForEvent('popup');await click('Continue with ChatGPT');const consent=await popup
+    const popup=page.waitForEvent('popup');await click('Connect OpenRouter');const consent=await popup
     await consent.goto(fake.callback(consent.url()));await consent.close()
     await page.getByText('I verified app credits and automatic purchases are off.').check()
     await click('Confirm and check access');await expect(page.getByText('Ready ·',{exact:false})).toBeVisible()
