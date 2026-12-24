@@ -42,12 +42,14 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   const {study,change}=learner
   function select(id:Section|null){
     showSkills(false)
+    showAssessment(false)
     targetQuestion(null)
     setSection(id)
     if(id && study.last!==id) change({...study,last:id})
   }
   const [copies,showCopies]=useState(false)
   const [skills,showSkills]=useState(false)
+  const [assessment,showAssessment]=useState(false)
   const [focus,setFocus]=useState(false)
   const [saving,setSaving]=useState(false)
   const [status,report]=useState('')
@@ -84,7 +86,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
       <button onClick={()=>{targetQuestion(null);showSkills(!skills)}}>Mistakes and skill progress</button>
       <div className={styles.label}>Day {study.day}</div>
-      {study.day===1 && ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
+      {ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
       <footer>Course preview</footer>
     </nav>
     <Handle side="left" value={preferences.left} change={left=>update({left})}/></>}
@@ -104,7 +106,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
           requestAnimationFrame(()=>document.querySelector<HTMLElement>('aside h2')?.focus())
         }
       }}>
-      {skills?<><button onClick={()=>showSkills(false)}>Back to learning</button><Skills study={study} change={change} openSection={id=>{targetQuestion(null);setSection(id);showSkills(false)}}/></>:<Plan study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>}
+      {skills?<><button onClick={()=>showSkills(false)}>Back to learning</button><Skills study={study} change={change} openSection={id=>{targetQuestion(null);setSection(id);showSkills(false)}}/></>:<Plan learner={learner} assessment={assessment} showAssessment={showAssessment} study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>}
       </SelectQuestion.Provider>
       <div className={styles.notice} aria-live="polite">{learner.message}
         {learner.failed && <button onClick={learner.retry}>Retry</button>}
