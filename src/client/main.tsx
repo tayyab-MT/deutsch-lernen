@@ -82,7 +82,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
     {nav && <><nav style={{width:preferences.left}}>
       <div className={styles.brand}>{config.app.name}</div>
       <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
-      <button onClick={()=>showSkills(!skills)}>Mistakes and skill progress</button>
+      <button onClick={()=>{targetQuestion(null);showSkills(!skills)}}>Mistakes and skill progress</button>
       <div className={styles.label}>Day {study.day}</div>
       {study.day===1 && ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
       <footer>Course preview</footer>
@@ -112,7 +112,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <div role="status">{status}</div>
     </main>
     {tutor && <><Handle side="right" value={preferences.right} change={right=>update({right})}/></>}
-      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner} section={section} target={target} clear={()=>targetQuestion(null)}/></aside>
+      <aside hidden={!tutor} style={{width:preferences.right}}><Tutor visible={tutor} learner={learner} section={skills?null:section} target={target} clear={()=>targetQuestion(null)}/></aside>
     <dialog ref={dialog} aria-label="Settings" onClose={()=>showCopies(false)}>
       {copies?<Backups version={learner.version.current} back={()=>showCopies(false)}/>:<>
       <h2>Settings</h2>

@@ -113,3 +113,17 @@ test('a saved active set and review evidence survive a calendar break and a fres
   expect(dueEntries(second.progress().study.vocabulary!,2).map(e=>e.id)).toEqual(['stadt','beruf'])
   reopened.close();second.close()
 })
+
+test('recover a pre-active-set vocabulary draft without inventing review progress',()=>{
+  const root=mkdtempSync(join(tmpdir(),'legacy-words-'))
+  const store=openWorkspace(join(root,'first.db'))
+  const vocabulary={...emptyVocabulary,set:'old',selected:'stadt',direction:'production' as const,drafts:{stadt:'die Staedt'}}
+  const old={format:'deutsch-3',preferences:store.read(),study:{day:1,last:'vocabulary',sections:{},vocabulary}}
+  store.restore(old,0)
+  const restored=store.progress().study.vocabulary!
+  expect(restored).toMatchObject({selected:'stadt',drafts:{stadt:'die Staedt'},active:{ids:['stadt'],review:false,mode:'recall'},reviewed:{}})
+  const snapshot=store.snapshot()
+  store.restore(snapshot,1)
+  expect(store.progress().study.vocabulary).toEqual(restored)
+  store.close()
+})

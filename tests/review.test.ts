@@ -5,8 +5,10 @@ import {skillSummary,skillEvidence} from '../src/shared/skills.ts'
 import {checkSet,emptyLesson} from '../src/shared/exercise.ts'
 import sets from '../content/exercises/introductions.json'
 import {proficientOrder} from './fixtures.ts'
-import {dueSkillCheck,practiceSets} from '../src/shared/skills.ts'
+import {dueSkillCheck,practiceSets,checkPractice,checkVocabulary,referenceWords,referenceEntries} from '../src/shared/skills.ts'
 import {grade} from '../src/shared/grading.ts'
+import {emptyVocabulary} from '../src/shared/vocabulary-study.ts'
+import type {Study} from '../src/shared/study.ts'
 test('review offsets depend only on introduction and completed intervals', () => {
   expect([0, 1, 2, 3].map(step => dueDay(1, step))).toEqual([2, 4, 8, 15])
   expect(dueDay(1, 4)).toBe(null)
@@ -91,4 +93,50 @@ test('recommend a refresher only after repeated independent misses across sets a
   expect(adaptiveRecommendation({...repeated,vocabulary:{...repeated.vocabulary,attempts:rows.slice(0,2).map(a=>({...a,assisted:true}))}})).toBeNull()
   expect(adaptiveRecommendation({...study,vocabulary:{...study.vocabulary,attempts:rows}})?.id).toBe('vocabulary-recovery')
   expect(study.sections).toEqual({})
+})
+
+test('share lexical assistance across vocabulary surfaces in both directions',()=>{
+  const set=practiceSets.find(s=>s.id==='vocabulary-production-easier')!
+  const practice={...emptyLesson,current:set.id,drafts:Object.fromEntries(set.questions.map(q=>[q.id,q.answer]))}
+  const checked=checkPractice({day:1,last:null,sections:{},practice},set)
+  const recall={...emptyVocabulary,set:'separate',direction:'production' as const,drafts:{frage:'die Frage'}}
+  expect(checkVocabulary({...checked,vocabulary:recall},['frage']).vocabulary?.attempts[0].assisted).toBe(true)
+  const first=checkVocabulary({day:1,last:null,sections:{},vocabulary:recall},['frage'])
+  const second=checkPractice({...first,practice},set)
+  expect(second.practice?.history['vocabulary-production-easier-2'][0]).toMatchObject({assisted:true,help:'reference'})
+  expect(second.practice?.history['vocabulary-production-easier-1'][0].assisted).toBe(false)
+  const later={...first,day:2 as const,vocabulary:{...recall,set:'later',attempts:first.vocabulary!.attempts}}
+  expect(checkVocabulary(later,['frage']).vocabulary?.attempts.at(-1)?.assisted).toBe(false)
+  const shown=referenceWords(later,['frage'],'production')
+  expect(checkVocabulary(shown,['frage']).vocabulary?.attempts.at(-1)?.assisted).toBe(true)
+})
+
+test('different pronoun targets do not justify a repeated-target refresher',()=>{
+  const first=sets[0].questions.find(q=>q.id==='self')!
+  const formal=sets.find(s=>s.id==='interview')!.questions[0]
+  const lesson=checkSet(checkSet({...emptyLesson,drafts:{self:'wrong'}},[first]),[formal])
+  const checked=checkSet({...lesson,drafts:{formal:'wrong'}},[formal])
+  expect(adaptiveRecommendation({day:1,last:null,sections:{},lesson:checked})).toBeNull()
+})
+
+test('articles have enough distinct regular practice and a later check to earn mastery',()=>{
+  let study:Study={day:1,last:null,sections:{},practice:{...emptyLesson}}
+  for(const set of practiceSets.filter(s=>s.objective==='articles'&&s.kind!=='check'))
+    study=checkPractice({...study,practice:{...study.practice!,current:set.id,drafts:Object.fromEntries(set.questions.map(q=>[q.id,q.answer]))}},set)
+  expect(skillSummary(study).find(s=>s.objective==='articles')).toMatchObject({level:'Proficient',attempts:12})
+  const later={...study,day:2 as const}
+  const check=dueSkillCheck(later,'articles')!
+  const mastered=checkPractice({...later,practice:{...later.practice!,current:check.id,drafts:Object.fromEntries(check.questions.map(q=>[q.id,q.answer]))}},check)
+  expect(skillSummary(mastered).find(s=>s.objective==='articles')?.level).toBe('Mastered')
+})
+
+test('bilingual references remain assisted after backtracking and repeated views are idempotent',()=>{
+  const state:Study={day:2,last:null,sections:{},vocabulary:{...emptyVocabulary,set:'review',direction:'production',drafts:{stadt:'die Stadt'}}}
+  const day2=referenceEntries(state,['stadt'])
+  const back=referenceEntries({...day2,day:1},['stadt'])
+  const returned={...back,day:2 as const}
+  expect(referenceEntries(returned,['stadt'])).toBe(returned)
+  expect(checkVocabulary(returned,['stadt']).vocabulary?.attempts[0].assisted).toBe(true)
+  const recognized={...returned,vocabulary:{...returned.vocabulary!,direction:'recognition' as const,drafts:{stadt:'city'}}}
+  expect(checkVocabulary(recognized,['stadt']).vocabulary?.attempts[0].assisted).toBe(true)
 })

@@ -24,7 +24,7 @@ export function completeLesson(lesson:Lesson,sets:QuestionSet[]){
   return sets.every(set=>done(lesson,set))
 }
 
-export function checkSet(lesson:Lesson,questions:Question[],context?:{day:number,set:string,fresh:boolean}):Lesson{
+export function checkSet(lesson:Lesson,questions:Question[],context?:{day:number,set:string,fresh:boolean,assisted?:string[]}):Lesson{
   const open=questions.filter(q=>editing(lesson,q.id))
   if(!open.length || open.some(q=>!lesson.drafts[q.id]?.trim())) return lesson
   const history={...lesson.history}
@@ -33,11 +33,11 @@ export function checkSet(lesson:Lesson,questions:Question[],context?:{day:number
     const previous=history[q.id]??[]
     const answer=drafts[q.id]
     // A retry follows the revealed answer, so it cannot prove independent recall.
-    const help=lesson.hints.includes(q.id)?'hint':previous.length?'retry':'none'
+    const help=lesson.hints.includes(q.id)?'hint':previous.length?'retry':context?.assisted?.includes(q.id)?'reference':'none'
     history[q.id]=[...previous,{
       answer,assisted:help!=='none',help,objective:q.objective,revision:lesson.revision,
       correction:q.answer,explanation:q.why??'',...grade(q,answer),
-      ...(context?{...context,fresh:context.fresh&&previous.length===0}:{})
+      ...(context?{day:context.day,set:context.set,fresh:context.fresh&&previous.length===0}:{})
     }]
     delete drafts[q.id]
   }
@@ -70,7 +70,7 @@ export function validLesson(data:unknown):data is Lesson{
       && Array.isArray(list) && list.length>0 && list.every(a=>record(a)
         && (Object.keys(a).length===9 || (Object.keys(a).length===12 && Number.isSafeInteger(a.day) && a.day!>=1 && key(a.set) && typeof a.fresh==='boolean')) && a.revision===1 && answer(a.correction)
         && typeof a.explanation==='string' && a.explanation.length<=500
-        && ['hint','retry','none'].includes(a.help) && answer(a.answer) && key(a.objective)
+        && ['hint','retry','reference','none'].includes(a.help) && answer(a.answer) && key(a.objective)
         && typeof a.assisted==='boolean' && typeof a.correct==='boolean'
         && ['exact','form','incidental','miss'].includes(a.feedback)))
 }

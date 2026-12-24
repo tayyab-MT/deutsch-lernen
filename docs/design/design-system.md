@@ -8,6 +8,7 @@ Applies to every [milestone](../ROADMAP.md). Design for extended keyboard use at
 - Use the [configured app name](../../src/shared/config.ts) without a logo. Support light and dark themes, global text scaling, accessible contrast, keyboard shortcuts and focus mode. Remember interface preferences. Omit sound effects and celebratory animations. Validate the design in the first working interface.
 - Use 14 px for supporting text, 16 px for content and 22 px for headings before global scaling. Use weight, spacing and alignment for hierarchy. Keep essential icons labelled. Use plain text where it works.
 - Reuse the theme variables in [workspace styles](../../src/client/workspace.module.css) and local CSS Modules. Keep consistent gender colours with written articles. Pair correction colours with text.
+- Noun entries and lookup retain written articles: masculine uses muted blue, feminine muted red and neuter muted green. Each has a light/dark theme variable; colour never replaces the article.
 
 ## Navigation
 

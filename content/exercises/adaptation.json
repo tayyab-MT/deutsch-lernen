@@ -552,7 +552,8 @@
         "prompt": "English meaning of Beruf: Was ist Ihr Beruf?",
         "answer": "occupation",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "beruf"
       },
       {
         "id": "vocabulary-recognition-easier-2",
@@ -560,7 +561,8 @@
         "prompt": "English meaning of Frage: Ich habe eine Frage.",
         "answer": "question",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "frage"
       },
       {
         "id": "vocabulary-recognition-easier-3",
@@ -568,7 +570,8 @@
         "prompt": "English meaning of hier: Ich arbeite hier.",
         "answer": "here",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "hier"
       }
     ]
   },
@@ -585,7 +588,8 @@
         "prompt": "English meaning of Erfahrung: Sie hat viel Erfahrung.",
         "answer": "experience",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "erfahrung"
       },
       {
         "id": "vocabulary-recognition-harder-2",
@@ -593,7 +597,8 @@
         "prompt": "English meaning of Bewerbung: Meine Bewerbung ist fertig.",
         "answer": "application",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "bewerbung"
       },
       {
         "id": "vocabulary-recognition-harder-3",
@@ -601,7 +606,8 @@
         "prompt": "English meaning of morgen: Morgen habe ich Zeit.",
         "answer": "tomorrow",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "morgen"
       }
     ]
   },
@@ -618,7 +624,8 @@
         "prompt": "English meaning of Stadt: Bonn ist eine Stadt.",
         "answer": "city",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "stadt"
       },
       {
         "id": "vocabulary-recognition-check-1-2",
@@ -626,7 +633,8 @@
         "prompt": "English meaning of Sprache: Deutsch ist eine Sprache.",
         "answer": "language",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "sprache"
       },
       {
         "id": "vocabulary-recognition-check-1-3",
@@ -634,7 +642,8 @@
         "prompt": "English meaning of Antwort: Danke für Ihre Antwort.",
         "answer": "answer",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "antwort"
       }
     ]
   },
@@ -651,7 +660,8 @@
         "prompt": "English meaning of Name: Ihr Name steht hier.",
         "answer": "name",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "name"
       },
       {
         "id": "vocabulary-recognition-check-2-2",
@@ -659,7 +669,8 @@
         "prompt": "English meaning of Termin: Der Termin ist am Freitag.",
         "answer": "appointment",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "termin"
       },
       {
         "id": "vocabulary-recognition-check-2-3",
@@ -667,7 +678,8 @@
         "prompt": "English meaning of heute: Heute lernen wir zusammen.",
         "answer": "today",
         "hint": "Recall the meaning of the marked word in this sentence.",
-        "why": "Recall the meaning of the marked word in this sentence."
+        "why": "Recall the meaning of the marked word in this sentence.",
+        "entry": "heute"
       }
     ]
   },
@@ -684,7 +696,8 @@
         "prompt": "Write occupation in German, including article.",
         "answer": "der Beruf",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "beruf"
       },
       {
         "id": "vocabulary-production-easier-2",
@@ -692,7 +705,8 @@
         "prompt": "Write question in German, including article.",
         "answer": "die Frage",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "frage"
       },
       {
         "id": "vocabulary-production-easier-3",
@@ -700,7 +714,8 @@
         "prompt": "Write here in German.",
         "answer": "hier",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "hier"
       }
     ]
   },
@@ -717,7 +732,8 @@
         "prompt": "Write experience in German, including article.",
         "answer": "die Erfahrung",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "erfahrung"
       },
       {
         "id": "vocabulary-production-harder-2",
@@ -725,7 +741,8 @@
         "prompt": "Write application in German, including article.",
         "answer": "die Bewerbung",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "bewerbung"
       },
       {
         "id": "vocabulary-production-harder-3",
@@ -733,7 +750,8 @@
         "prompt": "Write tomorrow in German.",
         "answer": "morgen",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "morgen"
       }
     ]
   },
@@ -750,7 +768,8 @@
         "prompt": "Which German noun means city? Include its article.",
         "answer": "die Stadt",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "stadt"
       },
       {
         "id": "vocabulary-production-check-1-2",
@@ -758,7 +777,8 @@
         "prompt": "Which German noun means language? Include its article.",
         "answer": "die Sprache",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "sprache"
       },
       {
         "id": "vocabulary-production-check-1-3",
@@ -766,7 +786,8 @@
         "prompt": "Which German noun means answer? Include its article.",
         "answer": "die Antwort",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "antwort"
       }
     ]
   },
@@ -783,7 +804,8 @@
         "prompt": "Which German noun means name? Include its article.",
         "answer": "der Name",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "name"
       },
       {
         "id": "vocabulary-production-check-2-2",
@@ -791,7 +813,8 @@
         "prompt": "Which German noun means appointment? Include its article.",
         "answer": "der Termin",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "termin"
       },
       {
         "id": "vocabulary-production-check-2-3",
@@ -799,7 +822,8 @@
         "prompt": "Which German word means today?",
         "answer": "heute",
         "hint": "Recall the full dictionary entry. Include the article when requested.",
-        "why": "Recall the full dictionary entry. Include the article when requested."
+        "why": "Recall the full dictionary entry. Include the article when requested.",
+        "entry": "heute"
       }
     ]
   },
@@ -833,6 +857,171 @@
         "answer": "Der",
         "hint": "Beruf is masculine and is the subject.",
         "why": "The masculine nominative definite article is der."
+      }
+    ]
+  },
+  {
+    "id": "articles-foundations",
+    "objective": "articles",
+    "kind": "easier",
+    "title": "Article foundations",
+    "instructions": "Fill each gap with the requested article, then check all three together.",
+    "questions": [
+      {
+        "id": "articles-foundations-1",
+        "objective": "articles",
+        "prompt": "Das ist ___ Termin. (indefinite article)",
+        "answer": "ein",
+        "hint": "Termin is masculine. After ist, the naming phrase uses nominative: ein Termin.",
+        "why": "Termin is masculine. After ist, the naming phrase uses nominative: ein Termin."
+      },
+      {
+        "id": "articles-foundations-2",
+        "objective": "articles",
+        "prompt": "Das ist ___ Frage. (indefinite article)",
+        "answer": "eine",
+        "hint": "Frage is feminine: eine Frage.",
+        "why": "Frage is feminine: eine Frage."
+      },
+      {
+        "id": "articles-foundations-3",
+        "objective": "articles",
+        "prompt": "___ Stadt ist groß. (definite article)",
+        "answer": "Die",
+        "hint": "Stadt is a feminine subject: die Stadt.",
+        "why": "Stadt is a feminine subject: die Stadt."
+      }
+    ]
+  },
+  {
+    "id": "articles-harder",
+    "objective": "articles",
+    "kind": "harder",
+    "title": "Articles in context",
+    "instructions": "Fill each gap with the requested article, then check all three together.",
+    "questions": [
+      {
+        "id": "articles-harder-1",
+        "objective": "articles",
+        "prompt": "Ich habe ___ Bewerbung. (indefinite article)",
+        "answer": "eine",
+        "hint": "Bewerbung is feminine; the accusative indefinite article is eine.",
+        "why": "Bewerbung is feminine; the accusative indefinite article is eine."
+      },
+      {
+        "id": "articles-harder-2",
+        "objective": "articles",
+        "prompt": "Wir haben ___ Beruf. (indefinite article)",
+        "answer": "einen",
+        "hint": "Beruf is masculine; haben takes an accusative object: einen Beruf.",
+        "why": "Beruf is masculine; haben takes an accusative object: einen Beruf."
+      },
+      {
+        "id": "articles-harder-3",
+        "objective": "articles",
+        "prompt": "Sie hat ___ Vorstellungsgespräch. (indefinite article)",
+        "answer": "ein",
+        "hint": "Vorstellungsgespräch is neuter; the accusative indefinite article is ein.",
+        "why": "Vorstellungsgespräch is neuter; the accusative indefinite article is ein."
+      }
+    ]
+  },
+  {
+    "id": "articles-transfer",
+    "objective": "articles",
+    "kind": "harder",
+    "title": "Articles in new sentences",
+    "instructions": "Fill each gap with the requested article, then check all three together.",
+    "questions": [
+      {
+        "id": "articles-transfer-1",
+        "objective": "articles",
+        "prompt": "Hier ist ___ Universität. (indefinite article)",
+        "answer": "eine",
+        "hint": "Universität is feminine: eine Universität.",
+        "why": "Universität is feminine: eine Universität."
+      },
+      {
+        "id": "articles-transfer-2",
+        "objective": "articles",
+        "prompt": "___ Land ist neu für mich. (definite article)",
+        "answer": "Das",
+        "hint": "Land is a neuter subject: das Land.",
+        "why": "Land is a neuter subject: das Land."
+      },
+      {
+        "id": "articles-transfer-3",
+        "objective": "articles",
+        "prompt": "Ich habe ___ Namen notiert. (definite article)",
+        "answer": "den",
+        "hint": "Name is masculine. The accusative phrase is den Namen.",
+        "why": "Name is masculine. The accusative phrase is den Namen."
+      }
+    ]
+  },
+  {
+    "id": "articles-check-1",
+    "objective": "articles",
+    "kind": "check",
+    "title": "Articles fresh check 1",
+    "instructions": "Fill each gap with the requested article, then check all three together.",
+    "questions": [
+      {
+        "id": "articles-check-1-1",
+        "objective": "articles",
+        "prompt": "Ich suche ___ Stelle. (indefinite article)",
+        "answer": "eine",
+        "hint": "Stelle is feminine; use eine in the accusative.",
+        "why": "Stelle is feminine; use eine in the accusative."
+      },
+      {
+        "id": "articles-check-1-2",
+        "objective": "articles",
+        "prompt": "___ Beruf passt zu mir. (definite article)",
+        "answer": "Der",
+        "hint": "Beruf is a masculine subject: der Beruf.",
+        "why": "Beruf is a masculine subject: der Beruf."
+      },
+      {
+        "id": "articles-check-1-3",
+        "objective": "articles",
+        "prompt": "Wir haben ___ Termin am Montag. (indefinite article)",
+        "answer": "einen",
+        "hint": "Termin is masculine; use einen after haben.",
+        "why": "Termin is masculine; use einen after haben."
+      }
+    ]
+  },
+  {
+    "id": "articles-check-2",
+    "objective": "articles",
+    "kind": "check",
+    "title": "Articles fresh check 2",
+    "instructions": "Fill each gap with the requested article, then check all three together.",
+    "questions": [
+      {
+        "id": "articles-check-2-1",
+        "objective": "articles",
+        "prompt": "___ Antwort ist richtig. (definite article)",
+        "answer": "Die",
+        "hint": "Antwort is a feminine subject: die Antwort.",
+        "why": "Antwort is a feminine subject: die Antwort."
+      },
+      {
+        "id": "articles-check-2-2",
+        "objective": "articles",
+        "prompt": "Ich habe ___ Land ausgewählt. (indefinite article)",
+        "answer": "ein",
+        "hint": "Land is neuter; use ein in the accusative.",
+        "why": "Land is neuter; use ein in the accusative."
+      },
+      {
+        "id": "articles-check-2-3",
+        "objective": "articles",
+        "prompt": "___ Name steht hier. (definite article)",
+        "answer": "Der",
+        "hint": "Name is a masculine subject: der Name.",
+        "why": "Name is a masculine subject: der Name."
       }
     ]
   }

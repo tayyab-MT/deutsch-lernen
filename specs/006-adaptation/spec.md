@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+**Implemented.** Verification and learner-review checkpoint: [PROGRESS](../../docs/PROGRESS.md).
 
 Inputs — M3–M5 · [PRD](../../docs/PRD.md) P02, P03, P05, P06, P08 · [Pilot stories](../000-pilot/spec.md) 4, 9–11, 19, 20
 

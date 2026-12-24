@@ -1,6 +1,7 @@
 import {Grammar} from './Grammar.tsx'
 import {Vocabulary} from './Vocabulary.tsx'
-import {WordLookup} from './WordLookup.tsx'
+import {WordLookup,WordReferences} from './WordLookup.tsx'
+import {referenceEntries} from '../shared/skills.ts'
 import {ids,minutes,draftLimit,type Study,type Section} from '../shared/study.ts'
 import styles from './workspace.module.css'
 
@@ -16,7 +17,7 @@ const sections:Record<Section,{title:string,goal:string,german:string,english:st
 export const title=(key:Section)=>sections[key].title
 function state(study:Study,id:Section) {
   const entry=study.sections[id]
-  return entry?.complete?'Complete':entry?.draft||(id==='grammar'&&study.lesson)?'In progress':'Not started'
+  return entry?.complete?'Complete':entry?.draft||(id==='grammar'&&study.lesson)||(id==='vocabulary'&&study.vocabulary)||(id==='revision'&&study.vocabulary?.attempts.some(a=>a.review))?'In progress':'Not started'
 }
 
 type Props={
@@ -27,7 +28,7 @@ type Props={
 }
 export function Plan({study,section,select,change}:Props) {
   if(section==='vocabulary'||section==='revision')return <Vocabulary study={study} change={change} review={section==='revision'}/>
-  if(section==='grammar') return <><WordLookup/><Grammar study={study} change={change} back={()=>select(null)}/></>
+  if(section==='grammar') return <WordReferences.Provider value={ids=>{const next=referenceEntries(study,ids);if(next!==study)change(next)}}><WordLookup/><Grammar study={study} change={change} back={()=>select(null)}/></WordReferences.Provider>
   const unfinished=ids.filter(id=>!study.sections[id]?.complete)
   if(study.day===2) return <article>
     <div className={styles.label}>Day 2</div>

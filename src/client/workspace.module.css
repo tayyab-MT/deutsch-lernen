@@ -9,12 +9,14 @@ body { margin:0; font:16px/1.55 Inter,sans-serif }
 .shell {
   --bg:#fff; --panel:#f7f8fa; --ink:#1d2633; --sub:#525f70;
   --line:#dfe3e9; --accent:#275b95; --selected:#e4edf9;
+  --masculine:#24558e; --feminine:#a3394b; --neuter:#216b4d;
   background:var(--bg); color:var(--ink); display:flex; min-height:100vh;
 }
 .shell[data-dark=true] {
   color-scheme:dark;
   --bg:#181c22; --panel:#1f242d; --ink:#edf1f7; --sub:#b8c2d0;
   --line:#3a424d; --accent:#a6caff; --selected:#293e58;
+  --masculine:#9dc5ff; --feminine:#ffb2be; --neuter:#a1d6b4;
 }
 button,select { color:inherit; font:inherit; cursor:pointer; padding:7px 12px; border:none; background:none; border-radius:4px }
 button:hover { background:var(--panel); color:var(--accent) }
@@ -79,6 +81,9 @@ dialog:has(.copies) { width:min(500px,92vw) }
 .list button { display:block; text-align:left; width:100%; border-bottom:1px solid var(--line) }
 button:disabled { opacity:.6; cursor:wait }
 .search { width:100%; height:auto; font:inherit; color:inherit; background:var(--bg); border:1px solid var(--line); padding:8px }
+.gender[data-article=der] { color:var(--masculine) }
+.gender[data-article=die] { color:var(--feminine) }
+.gender[data-article=das] { color:var(--neuter) }
 .wordList { max-height:240px; overflow:auto; margin:16px 0 }
 .wordList table { width:100%; border-collapse:collapse; text-align:left }
 .wordList td,.wordList th { padding:4px 8px; border-bottom:1px solid var(--line) }

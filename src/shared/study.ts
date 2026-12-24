@@ -11,7 +11,13 @@ export type Progress = { study: Study, version: number }
 export const draftLimit = 2000
 
 export function upgrade(study: Study) {
-  return { ...study, tutor: study.tutor ?? { ...emptyTutor } }
+  const next={ ...study, tutor: study.tutor ?? { ...emptyTutor } }
+  const vocabulary=next.vocabulary
+  if(vocabulary&&!vocabulary.active){
+    const ids=Object.keys(vocabulary.drafts).filter(id=>!vocabulary.attempts.some(a=>a.id===vocabulary.set+'/'+id+'/'+vocabulary.direction))
+    if(ids.length>0&&ids.length<=3)next.vocabulary={...vocabulary,active:{ids,review:false,mode:'recall'}}
+  }
+  return next
 }
 
 export function validStudy(data: unknown): data is Study {
