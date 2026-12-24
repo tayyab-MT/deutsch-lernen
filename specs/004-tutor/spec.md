@@ -12,12 +12,12 @@ Ask a question beside the active exercise and request a review of a rejected ans
 
 ## Example
 
-The learner enters a plausible introduction outside the key. Local feedback remains visible. Choosing **Review with tutor** sends the selected answer and its objective after plan access is confirmed. Show the explanation beside the attempt and let the learner retry without silently changing the local score.
+The learner enters a plausible introduction outside the key. Local feedback remains visible. Choosing **Review with tutor** sends the selected answer and its objective after OpenRouter access is confirmed. Show the explanation beside the attempt and let the learner retry without silently changing the local score.
 
 ## Acceptance criteria
 
 - **A1** Open, close and reopen Tutor in a lesson without losing a draft or focus. Disconnected users can still check answers locally. Only an explicit connect action begins sign-in.
-- **A2** Block inference without a verified session, granted plan permission, owner-confirmed credit block and the approved model in the account catalog. Sign-in success alone is insufficient. Disconnect clears local credentials and transient feedback.
+- **A2** Block inference without a verified session, OpenRouter API key present, owner-confirmed credit block and the approved model in the account catalog. Sign-in success alone is insufficient. Disconnect clears local credentials and transient feedback.
 - **A3** One learner submission produces at most one inference, including double clicks. Send only selected context. Show a completed answer for the expected model. Never show partial output as final.
 - **A4** On quota, offline, timeout, cancellation, expired access or mismatched output, explain the state, keep learner work and allow independent practice. Restart never sends pending work. Retry requires an explicit action.
 - **A5** Ignore results for a stale attempt, restored workspace or disconnected session. Never overwrite original answer, grade or help history. No tokens, account identity or raw model output in study exports.

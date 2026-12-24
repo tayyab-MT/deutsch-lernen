@@ -2,7 +2,7 @@
 
 A self-paced desktop web app for German learners working toward Goethe B1. The first lesson focuses on introducing yourself in everyday life and job interviews.
 
-**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening now provides the original local audio with player controls, replay and speed, alongside an explicitly labelled text fallback and official external practice link. The contextual tutor is optional; the [ChatGPT tutoring experiment](poc/README.md) runs separately.
+**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening now provides the original local audio with player controls, replay and speed, alongside an explicitly labelled text fallback and official external practice link. The contextual tutor uses the OpenRouter free model by default and runs entirely on the local server.
 
 ## Try it on Windows
 

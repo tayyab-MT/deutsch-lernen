@@ -5,7 +5,7 @@
 ## Available
 
 - Grammar, vocabulary, revision warm-up, reading and contextual lookup; independent/assisted evidence stays separate.
-- Writing: saved drafts, immutable submitted revisions, local self-check and explicit revision-specific ChatGPT review. Generated feedback stays in memory; stale replies cannot replace newer text.
+- Writing: saved drafts, immutable submitted revisions, local self-check and explicit revision-specific OpenRouter free-model review. Generated feedback stays in memory; stale replies cannot replace newer text. The tutor now uses the OpenRouter free model and all requests are handled server‑side.
 - Speaking: four guided independent scenarios, task selection and manual completion/undo. No microphone, Whisper, transcription, playback or automated speaking score.
 - Diagnostic/assessment: resumable item paths, original A1-B1 probes and distinct confirmations, helped/replayed evidence, unavailable/pending areas, manual seven-study-day scheduling and optional attempts. Small-sample estimates are unofficial. Speaking remains unassessed; unavailable listening and ungraded writing never acquire invented scores.
 - Editable five-hour allocations require explicit acceptance, total 300 minutes and protect completed work. Assessment reservations are not charged twice.
@@ -27,7 +27,7 @@ Listening offers original text fallback and an official external practice link. 
 
 ## Try it
 
-Run Start-Deutsch.cmd. Try Writing: save a revision, edit, compare, and request feedback only after connecting and confirming usage controls. Try Speaking: complete a task, restart and undo. From Today open Diagnostic and assessment, pause/resume, inspect evidence and preview an allocation. Curriculum and Progress report are separate expandable views. All sections stay accessible independently.
+Run Start-Deutsch.cmd. Try Writing: save a revision, edit, compare, and request feedback only after connecting OpenRouter. Try Speaking: complete a task, restart and undo. From Today open Diagnostic and assessment, pause/resume, inspect evidence and preview an allocation. Curriculum and Progress report are separate expandable views. All sections stay accessible independently.
 
 Unrelated untracked `%SystemDrive%/` caches remain untouched and excluded from commits. Private `.local/` and learner databases were not changed.
 
