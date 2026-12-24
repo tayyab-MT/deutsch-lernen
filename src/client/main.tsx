@@ -41,6 +41,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
   const learner=useStudy(progress)
   const {study,change}=learner
   function select(id:Section|null){
+    showSkills(false)
     targetQuestion(null)
     setSection(id)
     if(id && study.last!==id) change({...study,last:id})
@@ -103,7 +104,7 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
           requestAnimationFrame(()=>document.querySelector<HTMLElement>('aside h2')?.focus())
         }
       }}>
-      {skills?<><button onClick={()=>showSkills(false)}>Back to learning</button><Skills study={study}/></>:<Plan study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>}
+      {skills?<><button onClick={()=>showSkills(false)}>Back to learning</button><Skills study={study} change={change} openSection={id=>{targetQuestion(null);setSection(id);showSkills(false)}}/></>:<Plan study={study} section={section} select={select} change={next=>{if(next.lesson?.current!==study.lesson?.current) targetQuestion(null);change(next)}}/>}
       </SelectQuestion.Provider>
       <div className={styles.notice} aria-live="polite">{learner.message}
         {learner.failed && <button onClick={learner.retry}>Retry</button>}

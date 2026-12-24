@@ -4,6 +4,7 @@ import sets from '../../content/exercises/introductions.json'
 import {answerLimit,done,completeLesson,checkSet,editing,emptyLesson,retry,type Lesson} from '../shared/exercise.ts'
 import type {Study} from '../shared/study.ts'
 import styles from './grammar.module.css'
+import {WordLookup} from './WordLookup.tsx'
 
 const explanations=Object.fromEntries(notes.replaceAll('\r','').split(/^## /m).filter(Boolean).map(block=>{
   const [id,...paragraphs]=block.trim().split('\n\n')
@@ -49,6 +50,7 @@ function TeachingNotes({id}:{id:string}){
     </table>
     <input type="search" aria-label="Find a grammar term" placeholder="Find a grammar term" value={query} onChange={e=>filter(e.target.value)}/>
     <dl>{entries.map(([term,text])=><div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}</dl>
+    <div><WordLookup word="sein"/><WordLookup word="haben"/></div>
     {!entries.length && <p>No matching terms.</p>}
     </details>
   </>
@@ -128,7 +130,7 @@ export function Grammar({study,change,back}:{study:Study,change:(study:Study)=>v
     {oldDraft && <details><summary>Your earlier grammar draft</summary><p>{oldDraft}</p></details>}
     <div key={set.id}>
       <TeachingNotes id={set.id}/>
-      <form onSubmit={e=>{e.preventDefault();save(checkSet(lesson,set.questions))}}>
+      <form onSubmit={e=>{e.preventDefault();save(checkSet(lesson,set.questions,{day:study.day,set:set.id,fresh:false}))}}>
         <h2>{set.id==='check'?'Final practice check':'Practice'}</h2>
         <p>{set.instructions}</p>
         {set.questions.map((q,i)=><Item key={q.id} question={q} n={i+1} lesson={lesson} save={save}/>)}

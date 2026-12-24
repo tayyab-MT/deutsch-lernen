@@ -1,0 +1,839 @@
+[
+  {
+    "id": "order-easier",
+    "objective": "order",
+    "kind": "easier",
+    "title": "order · easier",
+    "instructions": "Write each statement starting with its first chunk. Only word order is scored.",
+    "questions": [
+      {
+        "id": "order-easier-1",
+        "objective": "order",
+        "prompt": "Ich / hier / bin",
+        "answer": "Ich bin hier.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-easier-2",
+        "objective": "order",
+        "prompt": "Wir / Zeit / haben",
+        "answer": "Wir haben Zeit.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-easier-3",
+        "objective": "order",
+        "prompt": "Du / bereit / bist",
+        "answer": "Du bist bereit.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      }
+    ]
+  },
+  {
+    "id": "order-harder",
+    "objective": "order",
+    "kind": "harder",
+    "title": "order · harder",
+    "instructions": "Write each statement starting with its first chunk. Only word order is scored.",
+    "questions": [
+      {
+        "id": "order-harder-1",
+        "objective": "order",
+        "prompt": "Am Dienstag / ich / einen Termin / habe",
+        "answer": "Am Dienstag habe ich einen Termin.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-harder-2",
+        "objective": "order",
+        "prompt": "Im Team / wir / Deutsch / sprechen",
+        "answer": "Im Team sprechen wir Deutsch.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-harder-3",
+        "objective": "order",
+        "prompt": "Heute / Mira / in Berlin / arbeitet",
+        "answer": "Heute arbeitet Mira in Berlin.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      }
+    ]
+  },
+  {
+    "id": "order-check-1",
+    "objective": "order",
+    "kind": "check",
+    "title": "order · fresh check 1",
+    "instructions": "Write each statement starting with its first chunk. Only word order is scored.",
+    "questions": [
+      {
+        "id": "order-check-1-1",
+        "objective": "order",
+        "prompt": "Am Freitag / ich / in Hamburg / bin",
+        "answer": "Am Freitag bin ich in Hamburg.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-check-1-2",
+        "objective": "order",
+        "prompt": "In Köln / wir / Deutsch / lernen",
+        "answer": "In Köln lernen wir Deutsch.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-check-1-3",
+        "objective": "order",
+        "prompt": "Morgen / du / eine Frage / hast",
+        "answer": "Morgen hast du eine Frage.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      }
+    ]
+  },
+  {
+    "id": "order-check-2",
+    "objective": "order",
+    "kind": "check",
+    "title": "order · fresh check 2",
+    "instructions": "Write each statement starting with its first chunk. Only word order is scored.",
+    "questions": [
+      {
+        "id": "order-check-2-1",
+        "objective": "order",
+        "prompt": "Am Abend / wir / zu Hause / sind",
+        "answer": "Am Abend sind wir zu Hause.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-check-2-2",
+        "objective": "order",
+        "prompt": "In Bonn / Mira / heute / arbeitet",
+        "answer": "In Bonn arbeitet Mira heute.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      },
+      {
+        "id": "order-check-2-3",
+        "objective": "order",
+        "prompt": "Nachmittags / ich / Zeit / habe",
+        "answer": "Nachmittags habe ich Zeit.",
+        "hint": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed.",
+        "why": "The first chunk fills position one. Put the conjugated verb second, then the subject if needed."
+      }
+    ]
+  },
+  {
+    "id": "pronouns-easier",
+    "objective": "pronouns",
+    "kind": "easier",
+    "title": "pronouns · easier",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "pronouns-easier-1",
+        "objective": "pronouns",
+        "prompt": "I · naming yourself",
+        "answer": "ich",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      },
+      {
+        "id": "pronouns-easier-2",
+        "objective": "pronouns",
+        "prompt": "we · you and a friend",
+        "answer": "wir",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      },
+      {
+        "id": "pronouns-easier-3",
+        "objective": "pronouns",
+        "prompt": "you · one friend",
+        "answer": "du",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      }
+    ]
+  },
+  {
+    "id": "pronouns-harder",
+    "objective": "pronouns",
+    "kind": "harder",
+    "title": "pronouns · harder",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "pronouns-harder-1",
+        "objective": "pronouns",
+        "prompt": "___ haben einen Termin. (formal you)",
+        "answer": "Sie",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": true
+      },
+      {
+        "id": "pronouns-harder-2",
+        "objective": "pronouns",
+        "prompt": "___ arbeitet hier. (he)",
+        "answer": "er",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      },
+      {
+        "id": "pronouns-harder-3",
+        "objective": "pronouns",
+        "prompt": "___ seid bereit. (familiar plural you)",
+        "answer": "ihr",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      }
+    ]
+  },
+  {
+    "id": "pronouns-check-1",
+    "objective": "pronouns",
+    "kind": "check",
+    "title": "pronouns · fresh check 1",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "pronouns-check-1-1",
+        "objective": "pronouns",
+        "prompt": "___ ist Frau Meier. (she)",
+        "answer": "sie",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": true
+      },
+      {
+        "id": "pronouns-check-1-2",
+        "objective": "pronouns",
+        "prompt": "___ bin aus Bonn. (I)",
+        "answer": "ich",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      },
+      {
+        "id": "pronouns-check-1-3",
+        "objective": "pronouns",
+        "prompt": "___ sind ein Team. (we)",
+        "answer": "wir",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      }
+    ]
+  },
+  {
+    "id": "pronouns-check-2",
+    "objective": "pronouns",
+    "kind": "check",
+    "title": "pronouns · fresh check 2",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "pronouns-check-2-1",
+        "objective": "pronouns",
+        "prompt": "___ hast eine Frage. (familiar singular you)",
+        "answer": "du",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      },
+      {
+        "id": "pronouns-check-2-2",
+        "objective": "pronouns",
+        "prompt": "___ hat Zeit. (he)",
+        "answer": "er",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": false
+      },
+      {
+        "id": "pronouns-check-2-3",
+        "objective": "pronouns",
+        "prompt": "___ haben Erfahrung. (formal you)",
+        "answer": "Sie",
+        "hint": "Match the subject in the description. Formal Sie has a capital S.",
+        "why": "Match the subject in the description. Formal Sie has a capital S.",
+        "strictCase": true
+      }
+    ]
+  },
+  {
+    "id": "sein-easier",
+    "objective": "sein",
+    "kind": "easier",
+    "title": "sein · easier",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "sein-easier-1",
+        "objective": "sein",
+        "prompt": "Ich ___ hier.",
+        "answer": "bin",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-easier-2",
+        "objective": "sein",
+        "prompt": "Du ___ im Team.",
+        "answer": "bist",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-easier-3",
+        "objective": "sein",
+        "prompt": "Er ___ neu.",
+        "answer": "ist",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      }
+    ]
+  },
+  {
+    "id": "sein-harder",
+    "objective": "sein",
+    "kind": "harder",
+    "title": "sein · harder",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "sein-harder-1",
+        "objective": "sein",
+        "prompt": "Seit heute ___ wir ein Team.",
+        "answer": "sind",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-harder-2",
+        "objective": "sein",
+        "prompt": "Wo ___ ihr heute?",
+        "answer": "seid",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-harder-3",
+        "objective": "sein",
+        "prompt": "Frau Schulz, Sie ___ hier richtig.",
+        "answer": "sind",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      }
+    ]
+  },
+  {
+    "id": "sein-check-1",
+    "objective": "sein",
+    "kind": "check",
+    "title": "sein · fresh check 1",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "sein-check-1-1",
+        "objective": "sein",
+        "prompt": "Am Donnerstag ___ ich in Bonn.",
+        "answer": "bin",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-check-1-2",
+        "objective": "sein",
+        "prompt": "Mein Kollege ___ heute bereit.",
+        "answer": "ist",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-check-1-3",
+        "objective": "sein",
+        "prompt": "Wir ___ aus Hamburg.",
+        "answer": "sind",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      }
+    ]
+  },
+  {
+    "id": "sein-check-2",
+    "objective": "sein",
+    "kind": "check",
+    "title": "sein · fresh check 2",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "sein-check-2-1",
+        "objective": "sein",
+        "prompt": "Du ___ heute früh hier.",
+        "answer": "bist",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-check-2-2",
+        "objective": "sein",
+        "prompt": "Ihr ___ zusammen im Büro.",
+        "answer": "seid",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      },
+      {
+        "id": "sein-check-2-3",
+        "objective": "sein",
+        "prompt": "Die Bewerberin ___ aus Köln.",
+        "answer": "ist",
+        "hint": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.",
+        "why": "Match the subject: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind."
+      }
+    ]
+  },
+  {
+    "id": "haben-easier",
+    "objective": "haben",
+    "kind": "easier",
+    "title": "haben · easier",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "haben-easier-1",
+        "objective": "haben",
+        "prompt": "Ich ___ Zeit.",
+        "answer": "habe",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-easier-2",
+        "objective": "haben",
+        "prompt": "Du ___ eine Frage.",
+        "answer": "hast",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-easier-3",
+        "objective": "haben",
+        "prompt": "Sie (she) ___ einen Termin.",
+        "answer": "hat",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      }
+    ]
+  },
+  {
+    "id": "haben-harder",
+    "objective": "haben",
+    "kind": "harder",
+    "title": "haben · harder",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "haben-harder-1",
+        "objective": "haben",
+        "prompt": "Heute ___ wir ein Gespräch.",
+        "answer": "haben",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-harder-2",
+        "objective": "haben",
+        "prompt": "Ihr ___ viel Erfahrung.",
+        "answer": "habt",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-harder-3",
+        "objective": "haben",
+        "prompt": "Herr Meier, Sie ___ eine Nachricht.",
+        "answer": "haben",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      }
+    ]
+  },
+  {
+    "id": "haben-check-1",
+    "objective": "haben",
+    "kind": "check",
+    "title": "haben · fresh check 1",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "haben-check-1-1",
+        "objective": "haben",
+        "prompt": "Am Dienstag ___ ich frei.",
+        "answer": "habe",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-check-1-2",
+        "objective": "haben",
+        "prompt": "Meine Kollegin ___ eine Idee.",
+        "answer": "hat",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-check-1-3",
+        "objective": "haben",
+        "prompt": "Wir ___ morgen einen Termin.",
+        "answer": "haben",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      }
+    ]
+  },
+  {
+    "id": "haben-check-2",
+    "objective": "haben",
+    "kind": "check",
+    "title": "haben · fresh check 2",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "haben-check-2-1",
+        "objective": "haben",
+        "prompt": "Du ___ heute ein Gespräch.",
+        "answer": "hast",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-check-2-2",
+        "objective": "haben",
+        "prompt": "Ihr ___ noch Zeit.",
+        "answer": "habt",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      },
+      {
+        "id": "haben-check-2-3",
+        "objective": "haben",
+        "prompt": "Der Bewerber ___ eine Frage.",
+        "answer": "hat",
+        "hint": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.",
+        "why": "Match the subject: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-recognition-easier",
+    "objective": "vocabulary-recognition",
+    "kind": "easier",
+    "title": "vocabulary-recognition · easier",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-recognition-easier-1",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Beruf: Was ist Ihr Beruf?",
+        "answer": "occupation",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-easier-2",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Frage: Ich habe eine Frage.",
+        "answer": "question",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-easier-3",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of hier: Ich arbeite hier.",
+        "answer": "here",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-recognition-harder",
+    "objective": "vocabulary-recognition",
+    "kind": "harder",
+    "title": "vocabulary-recognition · harder",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-recognition-harder-1",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Erfahrung: Sie hat viel Erfahrung.",
+        "answer": "experience",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-harder-2",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Bewerbung: Meine Bewerbung ist fertig.",
+        "answer": "application",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-harder-3",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of morgen: Morgen habe ich Zeit.",
+        "answer": "tomorrow",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-recognition-check-1",
+    "objective": "vocabulary-recognition",
+    "kind": "check",
+    "title": "vocabulary-recognition · fresh check 1",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-recognition-check-1-1",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Stadt: Bonn ist eine Stadt.",
+        "answer": "city",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-check-1-2",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Sprache: Deutsch ist eine Sprache.",
+        "answer": "language",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-check-1-3",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Antwort: Danke für Ihre Antwort.",
+        "answer": "answer",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-recognition-check-2",
+    "objective": "vocabulary-recognition",
+    "kind": "check",
+    "title": "vocabulary-recognition · fresh check 2",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-recognition-check-2-1",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Name: Ihr Name steht hier.",
+        "answer": "name",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-check-2-2",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of Termin: Der Termin ist am Freitag.",
+        "answer": "appointment",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      },
+      {
+        "id": "vocabulary-recognition-check-2-3",
+        "objective": "vocabulary-recognition",
+        "prompt": "English meaning of heute: Heute lernen wir zusammen.",
+        "answer": "today",
+        "hint": "Recall the meaning of the marked word in this sentence.",
+        "why": "Recall the meaning of the marked word in this sentence."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-production-easier",
+    "objective": "vocabulary-production",
+    "kind": "easier",
+    "title": "vocabulary-production · easier",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-production-easier-1",
+        "objective": "vocabulary-production",
+        "prompt": "Write occupation in German, including article.",
+        "answer": "der Beruf",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-easier-2",
+        "objective": "vocabulary-production",
+        "prompt": "Write question in German, including article.",
+        "answer": "die Frage",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-easier-3",
+        "objective": "vocabulary-production",
+        "prompt": "Write here in German.",
+        "answer": "hier",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-production-harder",
+    "objective": "vocabulary-production",
+    "kind": "harder",
+    "title": "vocabulary-production · harder",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-production-harder-1",
+        "objective": "vocabulary-production",
+        "prompt": "Write experience in German, including article.",
+        "answer": "die Erfahrung",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-harder-2",
+        "objective": "vocabulary-production",
+        "prompt": "Write application in German, including article.",
+        "answer": "die Bewerbung",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-harder-3",
+        "objective": "vocabulary-production",
+        "prompt": "Write tomorrow in German.",
+        "answer": "morgen",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-production-check-1",
+    "objective": "vocabulary-production",
+    "kind": "check",
+    "title": "vocabulary-production · fresh check 1",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-production-check-1-1",
+        "objective": "vocabulary-production",
+        "prompt": "Which German noun means city? Include its article.",
+        "answer": "die Stadt",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-check-1-2",
+        "objective": "vocabulary-production",
+        "prompt": "Which German noun means language? Include its article.",
+        "answer": "die Sprache",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-check-1-3",
+        "objective": "vocabulary-production",
+        "prompt": "Which German noun means answer? Include its article.",
+        "answer": "die Antwort",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-production-check-2",
+    "objective": "vocabulary-production",
+    "kind": "check",
+    "title": "vocabulary-production · fresh check 2",
+    "instructions": "Answer all three, then check together.",
+    "questions": [
+      {
+        "id": "vocabulary-production-check-2-1",
+        "objective": "vocabulary-production",
+        "prompt": "Which German noun means name? Include its article.",
+        "answer": "der Name",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-check-2-2",
+        "objective": "vocabulary-production",
+        "prompt": "Which German noun means appointment? Include its article.",
+        "answer": "der Termin",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      },
+      {
+        "id": "vocabulary-production-check-2-3",
+        "objective": "vocabulary-production",
+        "prompt": "Which German word means today?",
+        "answer": "heute",
+        "hint": "Recall the full dictionary entry. Include the article when requested.",
+        "why": "Recall the full dictionary entry. Include the article when requested."
+      }
+    ]
+  },
+  {
+    "id": "articles-easier",
+    "objective": "articles",
+    "kind": "easier",
+    "title": "Articles · prerequisite practice",
+    "instructions": "Complete the article. This set scores articles separately from word order.",
+    "questions": [
+      {
+        "id": "articles-termin",
+        "objective": "articles",
+        "prompt": "Ich habe ___ Termin.",
+        "answer": "einen",
+        "hint": "Termin is masculine. Haben takes an accusative object.",
+        "why": "Use einen for an indefinite masculine accusative object."
+      },
+      {
+        "id": "articles-frage",
+        "objective": "articles",
+        "prompt": "Ich habe ___ Frage.",
+        "answer": "eine",
+        "hint": "Frage is feminine.",
+        "why": "The indefinite feminine accusative article is eine."
+      },
+      {
+        "id": "articles-beruf",
+        "objective": "articles",
+        "prompt": "___ Beruf ist interessant. (definite article)",
+        "answer": "Der",
+        "hint": "Beruf is masculine and is the subject.",
+        "why": "The masculine nominative definite article is der."
+      }
+    ]
+  }
+]

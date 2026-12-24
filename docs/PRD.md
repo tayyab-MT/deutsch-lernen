@@ -60,7 +60,7 @@ Diagnostics and scheduled assessments share the 300 minutes. Seek learner approv
 ## P06 · Review and adaptation
 
 - Schedule reviews after 1, 3, 7 and 14 study days, adjusted by performance.
-- Track each objective as Not started, Learning, Proficient or Mastered. Proficiency requires at least 85% correct across at least 12 independent attempts spanning multiple question sets. Record assisted answers separately and exclude them from both the score and minimum count. Confirm mastery through a successful later review.
+- Track each objective as Not started, Learning, Proficient or Mastered. Proficiency requires at least 85% correct across at least 12 independent attempts spanning multiple question sets. Record assisted answers separately and exclude them from both the score and minimum count. The pilot uses cumulative independent evidence. Confirm mastery with three fresh independent answers correct out of three on a later study day. A failed or hinted check cannot earn mastery; offer another fresh check on a later study day. Legacy attempts without reliable dates cannot establish delayed retention.
 - For familiar topics, recommend a refresher and later review while keeping the full lesson accessible. For repeated difficulties, explain the error, simplify examples and exercises, check prerequisites, offer a short remedial lesson and schedule targeted practice and reassessment. Never block advancement.
 - Review vocabulary, grammar and previous mistakes. Neither a single mistake nor an assisted success proves a learner’s underlying knowledge. Practise weak areas without blocking new material.
 

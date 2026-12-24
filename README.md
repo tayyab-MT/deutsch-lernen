@@ -2,7 +2,7 @@
 
 A self-paced desktop web app for German learners working toward Goethe B1. The first lesson focuses on introducing yourself in everyday life and job interviews.
 
-**Day 1 pilot.** Grammar is playable. The other study sections are previews. The [ChatGPT tutoring experiment](poc/README.md) runs separately. The grammar lesson works locally without an account or API key.
+**Day 1 pilot.** Grammar, vocabulary, revision and skill progress are playable offline. Reading, listening, writing and speaking remain previews. The contextual tutor is optional; the [ChatGPT tutoring experiment](poc/README.md) runs separately.
 
 ## Try it on Windows
 
@@ -13,9 +13,11 @@ A self-paced desktop web app for German learners working toward Goethe B1. The f
 
 The six sets cover pronouns, *sein*, *haben* and word order, followed by interview practice and a final check. The grader recognises prepared answers and selected variants. It can miss valid alternatives.
 
+Vocabulary contains 30 words and phrases, searchable grammatical details, text flashcards, context questions and written recall. **Mistakes and skill progress** explains the scores and offers prerequisite, easier and harder practice. Proficiency needs 85% across 12 independent attempts in multiple sets; mastery needs a fresh independent 3/3 check on a later study day. Hints and revealed answers stay separate.
+
 ## Study at your own pace
 
-A study day is a five-hour plan you can spread across sessions. Only you advance the day. Taking a week off leaves your drafts and progress intact. Day 2 currently lists unfinished work from the pilot.
+A study day is a five-hour plan you can spread across sessions. Only you advance the day. Taking a week off leaves your drafts and progress intact. Day 2 offers Day 1 vocabulary reviews and eligible fresh skill checks, alongside unfinished work. It contains no new course. Suggestions never change the plan automatically. Audio awaits M7; current vocabulary practice uses text.
 
 ## Data and backups
 

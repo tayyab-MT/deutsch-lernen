@@ -27,6 +27,7 @@ type Props={
 }
 export function Plan({study,section,select,change}:Props) {
   if(section==='vocabulary'||section==='revision')return <Vocabulary study={study} change={change} review={section==='revision'}/>
+  if(section==='grammar') return <><WordLookup/><Grammar study={study} change={change} back={()=>select(null)}/></>
   const unfinished=ids.filter(id=>!study.sections[id]?.complete)
   if(study.day===2) return <article>
     <div className={styles.label}>Day 2</div>
@@ -38,7 +39,6 @@ export function Plan({study,section,select,change}:Props) {
     {unfinished.map(id=><p key={id}>{title(id)} · {state(study,id)}</p>)}
     <button className={styles.primary} onClick={()=>change({...study,day:1})}>Previous day</button>
   </article>
-  if(section==='grammar') return <><WordLookup/><Grammar study={study} change={change} back={()=>select(null)}/></>
   if(section){
     const item=sections[section]
     const entry=study.sections[section]??{draft:'',complete:false}

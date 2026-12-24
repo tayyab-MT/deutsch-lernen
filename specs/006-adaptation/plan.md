@@ -10,13 +10,15 @@ Build a shared pure projection over [M3 attempts](../../src/shared/exercise.ts) 
 
 Derive counts by objective from unique attempts. Compare integers before rounding. 10/12 is below target, 11/12 qualifies across two or more sets, 17/20 qualifies exactly. Empty history is Not started. Exposure or assisted evidence alone can indicate Learning. Completion is separate. A later check must use fresh items.
 
-## Proposed policies requiring learner confirmation before scoring
+## Pilot policies
+
+The learner approved the proposed 85% / 12-attempt rule and later fresh 3/3 check. The implementation uses the following pilot rules. Time and vocabulary changes remain dismissible proposals; M10 owns approved timetable editing.
 
 - Use cumulative independent attempts per objective in the pilot. Schedule a distinct check on or after the next study day after proficiency. Require three fresh independent answers correct out of three. A missed check leaves the skill Proficient if its overall score still qualifies. Offer another check on a later study day. A hint makes that item ineligible. Require new evidence after a failed retained-skill check.
 - Keep one due entry per skill. Backtracking never reissues completed intervals. Advancing across multiple intervals surfaces one due review per item. Order older due items first and split into small sets. An incorrect independent review adds one next-study-day retry. No calendar backlog.
 - After two independent misses on the same target across distinct sets, suggest a simpler example and prerequisite refresher. Below 85% independent productive recall after at least 12 attempts, suggest five fewer new items for the next study day. Recover toward 30 in increments of five on improved retention. Keep time and count suggestions dismissible.
 
-Until confirmed, test policy variants with fixtures, show observed counts and the agreed proficiency rule, and leave mastery, schedule exceptions and volume changes unapplied. Keep policy functions separate from React.
+Keep policy functions separate from React. Never apply proposed time or vocabulary-count changes automatically. Provide two authored fresh check sets per supported objective; after exhaustion explain that more fresh content is needed. The Day 1 pilot exposes only Days 1 and 2; later intervals and failed-check retries use synthetic study days in tests.
 
 ## Practice and visibility
 

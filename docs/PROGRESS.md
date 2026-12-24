@@ -1,41 +1,36 @@
 # Development checkpoint
 
-**M5 and M6 in progress on `feature/m5-vocabulary`, based on `a152b1a`.** Learner authorised both milestones and approved the 85% / 12-attempt proficiency rule plus a later fresh 3/3 mastery check. Implementation remains incomplete. Do not treat this branch as milestone acceptance.
+**M5 and M6 implemented on `feature/m5-vocabulary`; final verification and review in progress.** Base: `a152b1a`. Both milestones authorised together. Stop after M6 for learner feedback; M7 is not authorised.
 
-Current work includes the 30-entry authored bank, validation, vocabulary and revision screens, transfer of vocabulary state, grammar dictionary lookup and initial mistake projections. Build and 22 Vitest checks pass. The new browser journey verifies vocabulary recovery and lookup, with Escape-focus verification still pending at this checkpoint.
+## What works
 
-Continue with M5-T02 onward. Finish authored word links, robust active-set recovery, review transitions and independent versus assisted evidence. M6 still needs fresh delayed-check content and delivery, targeted variants, persistent dismissal, broader boundary tests and reviewed integration. Both milestone checklists remain open. No live provider calls were made.
+- 30 authored Day 1 vocabulary entries: search, grammatical details, text flashcards, contextual recognition and article-aware written recall. Inline grammar lookup shows meaning and grammar only, supports inflections and keyboard dismissal.
+- Stable short sets retain drafts, revealed answers and feedback through navigation, restart and transfer. Independent recognition and production remain separate. Repeated submissions do not add attempts.
+- Vocabulary reviews use study-day offsets 1/3/7/14. Day 2 reviews Day 1 material. Late intervals collapse into one due item; an independent miss retries next study day. Calendar breaks and revisits impose no penalty.
+- Mistakes show objective, frequency, original answer, correction and explanation. Original retries, prerequisite exercises and easier/harder authored sets are usable. The enumerated article error retains word-order credit without inferring a diagnosis.
+- Cumulative proficiency: at least 12 independent attempts across multiple sets, at least 85% correct. Mastery: a later fresh independent 3/3 check. New grammar attempts record day/set; legacy dates stay unknown. Two fresh checks per supported objective; no fabricated unlimited content.
+- Evidence-based vocabulary/refresher suggestions can be dismissed durably. Suggestions never change the five-hour plan. Timetable editing remains M10.
 
-## Last verified application
+## Verification
 
-| Milestone | Evidence at delivery | Learner feedback |
-| --- | --- | --- |
-| M0 | Pilot scope and test boundaries recorded in `089a9a3` | Proceeded to M1 |
-| M1 | Windows launch and settings verified through `76ef2cf` | Accepted for now |
-| M2 | Save, restart, advancement, backup and recovery through `069ef41` | Proceeded to M3 |
-| M3 | Build, 12 Vitest checks and 6 Playwright checks passed at delivery, through `bc48d55` | Learner authorised M4 without recording M3 review |
-| M4 | Through `d6faded`, build, 18 Vitest, 12 Chrome journeys and 9 isolated experiment checks passed. Standards and spec review fixes retested. | Live verification pending |
+Build passed. 36 full-suite Vitest checks plus newly focused review checks passed. Full Chrome journeys and independent spec/standards review are running. Replace this paragraph with final evidence before delivery. No live provider calls or personal learner data used.
 
-Try [the launcher](../Start-Deutsch.cmd) → Grammar → hint → submit → retry → restart and resume. Review the [M3 criteria](../specs/003-grammar/spec.md). Other sections remain previews. Day 2 shows unfinished work.
+Storage preserves M2/M3/M4 snapshots and M5 vocabulary (`deutsch-3`); targeted practice exports as `deutsch-4`. Boundary checks cover restart, transfer, repeated restore, stale saves, invalid attempts and unknown legacy dates.
 
-The separate [tutor experiment](../poc/README.md) passed nine offline checks. The learner reported one successful sign-in and one three-sentence correction with the previous model. The tutor and experiment now use the [shared configuration](../src/shared/config.ts). Live model access and feedback remain unverified. The first two errors were fixed and the third sentence accepted. With the app cap at 90%, usage displayed 0%. That display cannot establish exact consumption, credit spend or capacity for a full day.
+## Learner demonstration
 
-## Next handoff
+Run [Start-Deutsch.cmd](../Start-Deutsch.cmd). Open Vocabulary, choose Written recall, answer a short set, reveal one answer, check, then continue. Restart midway to verify recovery. Advance manually to Day 2 and choose Review Day 1 vocabulary. Open Mistakes and skill progress to inspect evidence and try easier/prerequisite practice. A fresh check appears after proficiency on a later study day.
 
-1. Follow the [M4 owner check](../specs/004-tutor/plan.md#owner-check-for-m4-t08) for one optional live review. The workspace has a separate registration. Recheck the recommended cap and credit block. Stop if uncertain.
-2. Record sanitised feedback and usage evidence. Simulations covered consent, model selection, targeted review after retry, quota, cancellation, stale replies, backup transfer and manual recovery. Never infer live access or advance to [M5](ROADMAP.md) without learner feedback.
+Audio remains unavailable until M7. The local grader accepts prepared answers and explicit spelling variants; it cannot judge every valid alternative. The pilot exposes only Days 1 and 2; later intervals and failed-check retries are verified with synthetic study-day fixtures.
 
-## Decisions and evidence still needed
+## Earlier delivery and remaining owner checks
 
-| When | Unknown | Safe work until resolved |
-| --- | --- | --- |
-| M4 | Live eligibility, exact usage outcome and feasibility of repeated requests | Simulate the provider. Account owner checks spending controls before any live inference. |
-| M5–M6 | Response to missed reviews, skipped or revisited study days, evidence window and delayed mastery threshold | Use [review proposals](../specs/006-adaptation/plan.md) in isolated tests. Confirm before applying to real scores. |
-| M7 | Audio suitability, reuse rights and transcript availability | Link to official material. Use original fixtures for testing. |
-| M9 | Local transcription accuracy, voice quality and device performance | Provide independent prompts. No upload or paid substitute. |
-| M10 | Diagnostic branching, partial assessment completion and how to redistribute time | Preview [proposed rules](../specs/010-assessment/plan.md) before committing recommendations. |
-| M12 | Usability, real allowance and readiness for more course content | Learner evaluation required. Never infer sign-off. |
+M1 through `76ef2cf`, M2 through `069ef41`, M3 through `bc48d55`, M4 through `d6faded` and `50085c0`. Learner authorised each following milestone; M3 teaching review was not separately recorded.
+
+M4 live model eligibility, allowance usage and repeated-request feasibility remain unverified. Follow the [M4 owner check](../specs/004-tutor/plan.md#owner-check-for-m4-t08) only if the learner chooses. Offline provider simulations cannot establish live access or spending controls. The separate [experiment](../poc/README.md) remains available.
+
+Unrelated untracked `%SystemDrive%/` was present on resumption. Leave it out of commits and preserve it pending identification. Private `.local/` and learner databases remain untouched.
 
 ## Documentation provenance
 
-The original four documents are recoverable at `5a79eae` using Git. The former product decisions map to [PRD](PRD.md), [design](design/design-system.md), [architecture](ARCHITECTURE.md) and its decisions. The Day 1 spec maps to [M0](../specs/000-pilot/spec.md) and milestone acceptance criteria. The overview and roadmap map to this checkpoint, the README and [delivery sequence](ROADMAP.md). The working agreement stays in [AGENTS.md](../AGENTS.md).
+Original documents remain in Git at `5a79eae`. Product scope lives in [PRD](PRD.md), delivery order in [ROADMAP](ROADMAP.md), implementation contracts in [architecture](ARCHITECTURE.md), ticket state in milestone checklists and agent partnership in [AGENTS.md](../AGENTS.md).

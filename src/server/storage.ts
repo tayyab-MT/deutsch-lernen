@@ -2,7 +2,7 @@ import {sql} from 'drizzle-orm'
 import {drizzle} from 'drizzle-orm/node-sqlite'
 import {defaults,valid,type Preferences} from '../shared/preferences.ts'
 import {upgrade,validStudy,type Study,type Progress} from '../shared/study.ts'
-import {backups,check,type Snapshot} from './backups.ts'
+import {backups,check,snapshotFormat,type Snapshot} from './backups.ts'
 
 export class Conflict extends Error {}
 
@@ -39,7 +39,7 @@ export function openWorkspace(file:string,now=()=>new Date()) {
   }
   function snapshot():Snapshot{
     const study=progress().study
-    return {format:study.vocabulary?'deutsch-3':'deutsch-2',preferences:read(),study}
+    return {format:snapshotFormat(study),preferences:read(),study}
   }
   return {
     progress, read, save, snapshot,

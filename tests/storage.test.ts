@@ -111,3 +111,16 @@ test('upgrade twice and recover interrupted tutor work without replay or provide
   reopened.close()
   copy.close()
 })
+
+test('persist and restore a dismissed recommendation without changing the plan', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'deutsch-')), 'dismiss.sqlite')
+  const store = openWorkspace(file)
+  const { study, version } = store.progress()
+  const dismissed = { ...study, dismissed: ['mistake-refresher'] }
+  store.saveStudy(dismissed, version)
+  store.close()
+  const reopened = openWorkspace(file)
+  expect(reopened.progress().study.dismissed).toEqual(['mistake-refresher'])
+  expect(reopened.progress().study.sections).toEqual({})
+  reopened.close()
+})

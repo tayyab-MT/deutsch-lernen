@@ -1,6 +1,6 @@
 # Architecture
 
-## Implemented through M4
+## Implemented through M6
 
 Build a single modular application with React, TypeScript, Vite, CSS Modules and variables, Node.js, SQLite through Drizzle, and npm. Use Vitest and Playwright. Separate UI, learning logic, storage and integrations. Use native browser audio and evaluate local Whisper. Preserve the existing plan integration until its replacement is verified.
 Keep Markdown lessons and structured JSON curriculum, exercises, answer keys and vocabulary in Git. Keep personal notes, highlights, settings, progress, mistakes and mastery in private SQLite storage.
@@ -19,6 +19,7 @@ Start-Practice.cmd → separate proof of concept → ChatGPT sign-in and test
 | Workspace | [main](../src/client/main.tsx), [plan](../src/client/Plan.tsx), [grammar](../src/client/Grammar.tsx) | Render controls and route the active section. [useStudy](../src/client/useStudy.ts) serialises pending saves and warns on conflicts. |
 | Rules | [study](../src/shared/study.ts), [exercise](../src/shared/exercise.ts), [grading](../src/shared/grading.ts) | Framework-independent state, attempts and scoring. One stable identifier per question and a lesson revision. |
 | Content | [lesson](../content/grammar/introductions.md), [questions](../content/exercises/introductions.json) | Section IDs join Markdown to JSON. Never reuse an ID for a different objective. |
+| Vocabulary and adaptation | [lexicon](../content/vocabulary-day-1.json), [practice bank](../content/exercises/adaptation.json), [recall rules](../src/shared/vocabulary-study.ts), [skill projections](../src/shared/skills.ts) | Versioned original content, stable attempt identity, independent evidence per objective. Fresh checks use distinct authored items; ordinary repeated recall cannot prove freshness. |
 | Persistence | [storage](../src/server/storage.ts), [copies](../src/server/backups.ts) | Drizzle over Node SQLite. One preferences row and one versioned progress row. Private data outside Git. |
 | Provider experiment | [test guide](../poc/README.md), [plan adapter](../poc/plan.mjs) | Separate fixed exercise. Both clients use the same provider protocol. |
 | Contextual tutor | [panel](../src/client/Tutor.tsx), [session](../src/server/session.ts), [state](../src/shared/tutor.ts) | The workspace uses its own registration beside the database. Session tokens and replies stay in memory. Confirm credit controls before catalog access. Only explicit sends use saved learner context. |
@@ -31,8 +32,10 @@ Both launchers use [shared configuration](../src/shared/config.ts). See [ADR 000
 
 - Read or write preferences and study with GET or POST to `/preferences` and `/study`. Study updates carry the last observed version. A successful write increments it. On 409 preserve the unsaved work and show recovery instructions. Never blindly replay a stale snapshot.
 - GET `/backups` lists server-owned names. POST creates a manual copy. GET `/export` downloads plain JSON. POST `/restore` accepts a known local name or supplied snapshot with the current version. Validate before replacing data and create a recovery copy. Quarantine unreadable records separately.
-- The current shape is `Study { day, last, sections, lesson?, tutor }`. Day accepts 1 or 2. Section entries have draft and completion. Lesson revision 1 stores current set, drafts, hints and attempt lists. The database write version, content revision and export format `deutsch-2` have different purposes.
+- The current shape is `Study { day, last, sections, lesson?, tutor, vocabulary?, practice?, dismissed? }`. Day accepts 1 or 2. Section entries have draft and completion. Lesson revision 1 stores current set, drafts, hints and attempt lists. New grammar/practice attempts also carry day, set and freshness. Legacy attempts retain unknown dates and stable question/index identity. The database write version, content revision and export format have different purposes.
 - Read legacy `deutsch-1` with empty counters and no pending work. New exports include a tutor draft and one optional pending question or review, keyed by submission UUID and question/attempt index. Resume requires an explicit retry. Counts reflect learner submissions, including interrupted requests, never exact plan consumption. Restore disconnects the tutor.
+- Read and preserve M4 `deutsch-2` snapshots. Vocabulary adds `deutsch-3`; targeted practice adds `deutsch-4`. All use the same validated study contract and recovery transaction. Recall keeps the active item IDs, mode, direction, drafts, reveals, attempts, introduction days, completed intervals and retry days. UI feedback is derived from saved attempts. Duplicate submissions cannot add evidence. Dismissals persist across restart and transfer; suggestions never edit the five-hour plan.
+- Review offsets are 1/3/7/14 study days. One due row per item, oldest first; a successful late review closes elapsed intervals, a miss retries on the next study day. Fresh skill checks require proficiency and a later study day. The pilot has two distinct three-item checks per supported objective; exhausting them shows an explicit limit. Independent cumulative scores and the latest fresh check determine proficiency/mastery. Hints disqualify that check. No calendar decay or automatic day advancement.
 - A study change updates a dated backup. Backup rotation uses calendar dates. Learning rules use study days exclusively. See [ADR 0001](adr/0001-local-first.md).
 
 ## Planned integration contracts

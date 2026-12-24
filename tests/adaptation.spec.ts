@@ -1,0 +1,80 @@
+import {test,expect} from '@playwright/test'
+import {launch} from '../src/server/app.ts'
+import {openWorkspace} from '../src/server/storage.ts'
+import {proficientOrder} from './fixtures.ts'
+import {emptyVocabulary} from '../src/shared/vocabulary-study.ts'
+
+test.use({channel:'chrome'})
+
+test('resume a fresh Day 2 check and earn mastery through the visible flow',async({page},info)=>{
+  const file=info.outputPath('mastery.sqlite')
+  const seed=openWorkspace(file)
+  seed.saveStudy(proficientOrder(),0);seed.close()
+  let app=await launch(file)
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  try{
+    await page.goto(app.link)
+    await button('Mistakes and skill progress').click()
+    await expect(page.getByRole('heading',{name:'Word order · Proficient',exact:true})).toBeVisible()
+    await expect(button('Start fresh retention check')).toHaveCount(0)
+    await button('Today').click()
+    await button('Next day').click()
+    await button('Mistakes and skill progress').click()
+    await button('Start fresh retention check').click()
+    await page.locator('textarea').first().fill('Am Freitag bin ich in Hamburg.')
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    await app.close();app=await launch(file)
+    await page.goto(app.link)
+    await button('Mistakes and skill progress').click()
+    await button('Resume targeted practice').click()
+    await expect(page.locator('textarea').first()).toHaveValue('Am Freitag bin ich in Hamburg.')
+    await page.locator('textarea').nth(1).fill('In Köln lernen wir Deutsch.')
+    await page.locator('textarea').nth(2).fill('Morgen hast du eine Frage.')
+    await button('Check practice set').click()
+    await expect(page.getByText('Set checked. 3 of 3 correct.',{exact:true})).toBeVisible()
+    await button('Back to skill progress').click()
+    await expect(page.getByRole('heading',{name:'Word order · Mastered',exact:true})).toBeVisible()
+    await expect(button('Start fresh retention check')).toHaveCount(0)
+    await button('Today').click()
+    await button('Previous day').click()
+    await expect(page.getByText('Study plan · 5 hours')).toBeVisible()
+  }finally{await app.close()}
+})
+
+test('persist dismissal and practise articles without losing word-order credit',async({page},info)=>{
+  const file=info.outputPath('mistakes.sqlite')
+  const seed=openWorkspace(file)
+  const vocabulary={...emptyVocabulary,attempts:Array.from({length:12},(_,i)=>({id:'miss-'+i,entry:'beruf',direction:'production' as const,answer:'wrong',correct:false,assisted:false,day:1,set:'set-'+i})),introduced:{beruf:1}}
+  seed.saveStudy({...seed.progress().study,vocabulary},0);seed.close()
+  const app=await launch(file)
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  try{
+    await page.goto(app.link)
+    await button('Mistakes and skill progress').click()
+    await expect(page.getByText('0/12 independent productive answers correct; below 85%.')).toBeVisible()
+    await button('Dismiss suggestion').click()
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    await page.reload()
+    await button('Mistakes and skill progress').click()
+    await expect(button('Dismiss suggestion')).toHaveCount(0)
+    await button('Grammar').click()
+    await page.getByLabel('Question set',{exact:true}).selectOption('order')
+    const inputs=page.locator('form input[lang="de"]')
+    for(const [i,value] of ['Ich habe eine Termin.','Heute bin ich müde.','Am Montag haben wir Zeit.','Hier bin ich neu.'].entries())await inputs.nth(i).fill(value)
+    await button('Check answers').click()
+    await button('Mistakes and skill progress').click()
+    await expect(page.getByRole('region',{name:'Word order',exact:true})).toContainText('4 correct of 4 independent attempts')
+    await expect(page.getByRole('heading',{name:'Article patterns · 1',exact:true})).toBeVisible()
+    await button('Practise articles separately').click()
+    await expect(page.getByRole('heading',{name:'Articles · easier practice',exact:true})).toBeVisible()
+    await page.locator('textarea').first().fill('eine')
+    await page.locator('textarea').nth(1).fill('eine')
+    await page.locator('textarea').nth(2).fill('Der')
+    await button('Check practice set').click()
+    await expect(page.getByText('Set checked. 2 of 3 correct.',{exact:true})).toBeVisible()
+    await button('Back to skill progress').click()
+    await expect(page.getByRole('region',{name:'Articles',exact:true})).toContainText('2 correct of 3 independent attempts')
+    await button('Today').click()
+    await expect(page.getByText('Study plan · 5 hours')).toBeVisible()
+  }finally{await app.close()}
+})
