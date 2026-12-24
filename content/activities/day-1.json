@@ -1,0 +1,167 @@
+{
+  "reading": {
+    "id": "reading",
+    "revision": 1,
+    "block": "profile",
+    "text": "Hallo, ich heiße Sam. Ich wohne in Köln und studiere Informatik. Am Wochenende arbeite ich in einem Café. Ich suche eine Stelle in der Softwareentwicklung.",
+    "title": "A professional introduction",
+    "sets": [
+      {
+        "id": "facts",
+        "title": "Profile facts",
+        "questions": [
+          {
+            "id": "location",
+            "prompt": "Where does Sam live?",
+            "answer": "Köln",
+            "alternatives": [
+              "Koeln",
+              "in Köln",
+              "in Koeln"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          },
+          {
+            "id": "studies",
+            "prompt": "What does Sam study?",
+            "answer": "Informatik",
+            "alternatives": [],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          },
+          {
+            "id": "workplace",
+            "prompt": "Where does Sam work at weekends?",
+            "answer": "Café",
+            "alternatives": [
+              "Cafe",
+              "in einem Café",
+              "in einem Cafe"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          }
+        ]
+      },
+      {
+        "id": "inference",
+        "title": "Work and plans",
+        "questions": [
+          {
+            "id": "developer",
+            "prompt": "Does Sam already work as a software developer? (yes/no)",
+            "answer": "no",
+            "alternatives": [
+              "nein"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          },
+          {
+            "id": "looking",
+            "prompt": "What kind of position is Sam seeking?",
+            "answer": "Softwareentwicklung",
+            "alternatives": [
+              "eine Stelle in der Softwareentwicklung"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          }
+        ]
+      }
+    ]
+  },
+  "listening": {
+    "id": "listening",
+    "revision": 1,
+    "block": "appointment",
+    "text": "Guten Tag, hier ist Frau Becker. Ihr Vorstellungsgespräch ist am Dienstag um zehn Uhr. Bitte kommen Sie in die Gartenstraße zwölf. Vielen Dank.",
+    "title": "An appointment message",
+    "sets": [
+      {
+        "id": "comprehension",
+        "title": "Appointment details",
+        "questions": [
+          {
+            "id": "weekday",
+            "prompt": "On which day is the interview?",
+            "answer": "Dienstag",
+            "alternatives": [
+              "am Dienstag"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          },
+          {
+            "id": "clock",
+            "prompt": "At what time?",
+            "answer": "zehn Uhr",
+            "alternatives": [
+              "10 Uhr",
+              "um zehn Uhr",
+              "um 10 Uhr"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          },
+          {
+            "id": "number",
+            "prompt": "What is the house number?",
+            "answer": "zwölf",
+            "alternatives": [
+              "zwoelf",
+              "12"
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          }
+        ]
+      },
+      {
+        "id": "recognition",
+        "title": "Listening vocabulary",
+        "questions": [
+          {
+            "id": "heard-interview",
+            "prompt": "What does Vorstellungsgespräch mean in the message?",
+            "answer": "job interview",
+            "alternatives": [
+              "interview"
+            ],
+            "objective": "listening-vocabulary",
+            "why": "Vorstellungsgespräch means job interview.",
+            "entry": "vorstellungsgesprach"
+          },
+          {
+            "id": "heard-come",
+            "prompt": "What does kommen mean in the message?",
+            "answer": "to come",
+            "alternatives": [
+              "come"
+            ],
+            "objective": "listening-vocabulary",
+            "why": "Kommen means to come.",
+            "entry": "kommen"
+          }
+        ]
+      },
+      {
+        "id": "dictation",
+        "title": "Dictation",
+        "questions": [
+          {
+            "id": "dictate",
+            "prompt": "Write the second sentence.",
+            "answer": "Ihr Vorstellungsgespräch ist am Dienstag um zehn Uhr.",
+            "alternatives": [
+              "Ihr Vorstellungsgespräch ist am Dienstag um 10 Uhr."
+            ],
+            "objective": "reading",
+            "why": "Use the facts in the original passage."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -41,6 +41,8 @@ Both launchers use [shared configuration](../src/shared/config.ts). See [ADR 000
 
 ## Planned integration contracts
 
+M7 branch adds optional `literacy` state and `deutsch-5` exports, preserving older snapshots. Activity content lives in `content/activities/`; answers, assistance, annotations and pending note composition live in private study state. Anchors use revision/block/offset/quote; changed revisions remain unattached. Audio position is never persisted. The one allowlisted original-audio route supports byte ranges and session authentication; no recording is installed yet. Tutor context remains an explicit question/grammar selection and excludes literacy notes.
+
 These are implementation guidance for future milestones. Actual interfaces above take precedence when describing existing code.
 
 1. **Maintain backward compatibility.** Before adding fields update the strict validators, store, client, size bounds and import/export together. Accept both M2 without a lesson and M3 with lesson revision 1. Preserve M4 snapshots when adding new versions. Import old formats through a pure conversion that supplies empty new areas, preserves all prior data and rejects unknown future formats. Back up before destructive conversion. Test migration twice. Reject malformed, oversized or stale input without partial writes.

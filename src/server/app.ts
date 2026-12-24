@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto'
 import {createServer} from 'node:http'
-import {readFileSync} from 'node:fs'
+import {readFileSync,existsSync} from 'node:fs'
 import {extname} from 'node:path'
 import {once} from 'node:events'
 import {valid} from '../shared/preferences.ts'
@@ -33,6 +33,22 @@ export async function launch(file:string,send:typeof fetch=fetch) {
       return res.end()
     }
     if (!req.headers.cookie?.split('; ').includes(cookie)) return stop(403)
+    if(path==='/media/appointment.wav'&&(req.method==='GET'||req.method==='HEAD')){
+      const file='content/media/appointment.wav'
+      if(!existsSync(file))return stop(404)
+      const bytes=readFileSync(file)
+      res.setHeader('Content-Type','audio/wav');res.setHeader('Accept-Ranges','bytes')
+      const range=req.headers.range
+      if(range){
+        const match=/^bytes=(\d+)-(\d*)$/.exec(range)
+        const start=match?Number(match[1]):-1,end=match&&match[2]?Number(match[2]):bytes.length-1
+        if(start<0||start>=bytes.length||end<start||end>=bytes.length){res.setHeader('Content-Range','bytes */'+bytes.length);return stop(416)}
+        res.writeHead(206,{'Content-Range':`bytes ${start}-${end}/${bytes.length}`,'Content-Length':end-start+1})
+        return res.end(req.method==='HEAD'?undefined:bytes.subarray(start,end+1))
+      }
+      res.setHeader('Content-Length',bytes.length)
+      return res.end(req.method==='HEAD'?undefined:bytes)
+    }
     try {
       const json=(data:unknown)=>{
         res.setHeader('Content-Type','application/json')

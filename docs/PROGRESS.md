@@ -1,6 +1,16 @@
 # Development checkpoint
 
-**M5 and M6 complete; awaiting learner feedback.** Implementation through `ca246df`, reviewed against base `a152b1a`. Both milestones authorised together. Preserve individual commits when merging locally. M7 is not authorised.
+**M7 authorised and in progress on `feature/m7-reading-listening`, based on `54ff5a9`. M7 is not complete.** Reading, grouped local grading, dictionary lookup, original listening text fallback, private annotation anchors/drafts and `deutsch-5` recovery are implemented. M8 is not authorised.
+
+## M7 blocker and continuation
+
+Sound saved the learner-approved German narrator and generated the original appointment recording. Local WAV and continuation downloads failed. No usable recording was installed or audited by ear. The Sound skill requires stopping file recovery after a failed save; do not silently regenerate or substitute a speech provider. Original result remains in this session's private Sound result storage. Do not put its task, voice identifiers or signed links in Git.
+
+Playable audio, playback/seek verification and real listening acceptance remain open (M7-T03/T04/T06). The app explicitly offers original text fallback with assisted evidence; it never claims this establishes listening. Goethe's official A1 training is an external link only. Source decisions are in `content/activities/sources.json`. Install an authorised, reviewed original appointment WAV at `content/media/appointment.wav` before enabling real playback; preserve provenance and validate transcript alignment first.
+
+M7 evidence: build passed; full Vitest 45 checks passed before one additional focused test (three literacy checks now pass); full Chrome suite 21 passed, followed by a focused M7 browser recheck after final rule changes. Standards/spec review identified pending-note draft loss, inline authored content, mock annotation leakage, source metadata and M5 linkage; these were corrected. Player controls and annotations still need the remaining M7 acceptance demonstrations before merge. Keep this branch separate from stable main.
+
+M5/M6 remain complete through `ca246df`; their prior evidence follows.
 
 ## What works
 

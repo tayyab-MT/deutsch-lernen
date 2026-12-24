@@ -1,4 +1,5 @@
 import {Grammar} from './Grammar.tsx'
+import {Literacy} from './Literacy.tsx'
 import {Vocabulary} from './Vocabulary.tsx'
 import {WordLookup,WordReferences} from './WordLookup.tsx'
 import {referenceEntries} from '../shared/skills.ts'
@@ -27,6 +28,7 @@ type Props={
   change:(study:Study)=>void
 }
 export function Plan({study,section,select,change}:Props) {
+  if(section==='reading'||section==='listening')return <Literacy key={section} id={section} study={study} change={change}/>
   if(section==='vocabulary'||section==='revision')return <Vocabulary study={study} change={change} review={section==='revision'}/>
   if(section==='grammar') return <WordReferences.Provider value={ids=>{const next=referenceEntries(study,ids);if(next!==study)change(next)}}><WordLookup/><Grammar study={study} change={change} back={()=>select(null)}/></WordReferences.Provider>
   const unfinished=ids.filter(id=>!study.sections[id]?.complete)

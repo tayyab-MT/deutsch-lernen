@@ -1,0 +1,33 @@
+import {test,expect} from '@playwright/test'
+import {launch} from '../src/server/app.ts'
+test.use({channel:'chrome'})
+test('read, preserve answers through lookup, restart and use honest listening fallback',async({page},info)=>{
+  const file=info.outputPath('reading.db')
+  let app=await launch(file)
+  const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
+  try{
+    await page.goto(app.link);await click('Reading')
+    await page.getByLabel('Where does Sam live?',{exact:true}).fill('Koeln')
+    await click('Look up Stelle')
+    await expect(page.getByRole('dialog',{name:'Word lookup'})).toContainText('job position')
+    await page.keyboard.press('Escape')
+    await expect(page.getByLabel('Where does Sam live?',{exact:true})).toHaveValue('Koeln')
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    await app.close();app=await launch(file);await page.goto(app.link);await click('Reading')
+    await expect(page.getByLabel('Where does Sam live?',{exact:true})).toHaveValue('Koeln')
+    await page.getByLabel('What does Sam study?',{exact:true}).fill('Informatik')
+    await page.getByLabel('Where does Sam work at weekends?',{exact:true}).fill('in einem Café')
+    await click('Check answers');await expect(page.getByText('Set checked.',{exact:true})).toBeVisible()
+    await click('Listening');await click('Check local recording')
+    await expect(page.locator('audio')).toHaveCount(0)
+    await click('Use independent text fallback')
+    await page.getByLabel('On which day is the interview?',{exact:true}).fill('Dienstag')
+    await page.getByLabel('At what time?',{exact:true}).fill('10 Uhr')
+    await page.getByLabel('What is the house number?',{exact:true}).fill('12')
+    await click('Check answers')
+    await expect(page.getByText('Dienstag · Correct · Assisted',{exact:true})).toBeVisible()
+    await page.getByLabel('Mock practice').check()
+    await expect(page.getByRole('region',{name:'Source passage'})).toHaveCount(0)
+    await expect(page.getByText('Exit mock practice',{exact:false})).toBeVisible()
+  }finally{await app.close()}
+})

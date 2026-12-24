@@ -13,4 +13,6 @@ Use [verification](../../docs/VERIFICATION.md) for each task. Start with a faili
 - [ ] **M7-T05** A5 · Add annotation anchors, edit and delete controls, revision mismatch recovery and backup transfer. Verify no private notes enter simulated tutor requests.
 - [ ] **M7-T06** A2 · Before claiming real listening delivery, attach rights evidence and demonstrate usable audio. Record missing permission or quality as a limitation.
 
+Checkpoint: reading/fallback/annotation implementation and regression checks exist. Audio download failed; usable media, player demonstration and final acceptance remain blocked. See [PROGRESS](../../docs/PROGRESS.md). Do not mark the milestone delivered from text-only evidence.
+
 **Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.
