@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**M7 authorised and in progress on `feature/m7-reading-listening`, based on `54ff5a9`. M7 is not complete.** Reading, grouped local grading, dictionary lookup, original listening text fallback, private annotation anchors/drafts and `deutsch-5` recovery are implemented. M8 is not authorised.
+**M7 authorised and in progress on `feature/m7-reading-listening`, based on `54ff5a9`. M7 is not complete.** Reading, grouped local grading, dictionary lookup, original listening text fallback, private annotation anchors/drafts and `deutsch-5` recovery are implemented. The learner adopted delivery in batches of milestones. This documentation change does not start a new coding batch; record the requested batch before resuming. Speaking is now guided independent practice plus manual completion, without speech processing or Whisper.
 
 ## M7 blocker and continuation
 

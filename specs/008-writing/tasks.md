@@ -12,4 +12,4 @@ Use [verification](../../docs/VERIFICATION.md) for each task. Start with a faili
 - [ ] **M8-T04** A4 · Map safe spans and provide a list fallback. Compare revisions when an old result arrives. Keep the newer draft untouched.
 - [ ] **M8-T05** A5 · Simulate quota, reconnect and explicit retry. Transfer the exercise and inspect synthetic exports for absence of generated prose.
 
-**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.
+**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback at the authorised batch boundary; continue between milestones inside that batch.

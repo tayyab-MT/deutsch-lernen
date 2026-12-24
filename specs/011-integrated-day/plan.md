@@ -19,7 +19,8 @@ Wire the dashboard to the same section state each feature owns. M10 supplies pla
 | One week away in a draft | Same day, answers, due state and assistance history |
 | Old M2 or M3 export | New areas initialised, prior data still visible |
 | Tutor unavailable after a submission | Pending answer available, another section works, no automatic resend |
-| Audio or microphone unavailable | Honest alternative, no listening or speaking credit inferred |
+| Listening audio unavailable | Honest text alternative, no listening credit inferred |
+| Independent speaking | Instructions work offline; manual completion survives restart and never implies proficiency |
 | Learner moves to Day 2 early | Unfinished Day 1 items visible and reachable |
 
 ## Delivery

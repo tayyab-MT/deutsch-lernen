@@ -70,16 +70,16 @@ Diagnostics and scheduled assessments share the 300 minutes. Seek learner approv
 - Prioritise existing free German listening material from DW, Goethe-Institut and similar sources. Link to the official source where reuse is uncertain. Only supplement gaps with free audio.
 - Offer replay, speed control, optional transcripts with word lookup and dictation where supported. Limit assistance in mock exams.
 - Practise messages, formal emails, complaints, invitations, opinions, applications and essays. Aim for expandable feedback with highlighted errors, explanations, corrections, natural alternatives, vocabulary suggestions, estimated level and retries.
-- Cover interviews, workplace conversations, appointments, shopping, calls and Goethe scenarios. Include independent prompts and, where feasible at no extra cost, recording, feedback and interactive voice practice. Give feedback after the learner finishes speaking or the conversation ends.
-- Test turn-based speaking with local speech recognition and synthesis. ChatGPT supplies conversation and feedback. Evaluate Whisper for transcription and verify quality, performance and cost.
+- Speaking provides scenarios, what to say and concrete practice steps for interviews, workplace conversations, appointments, shopping, calls and Goethe tasks. The learner speaks independently and marks practice complete; completion can be undone and survives restart/transfer.
+- No speaking recording, transcription, playback, speech synthesis, automated evaluation, tutor conversation or corrective feedback. No Whisper/whisper.cpp dependency or microphone access. Completion records practice, never assessed proficiency.
 - Reuse the study day's vocabulary and grammar across all four skills wherever feasible. Prioritise free materials over an exact audio match.
 
 ## P08 · Assessments
 
-- Include a pausable diagnostic in Day 1’s five hours. Allow about 45 minutes across grammar (10), vocabulary (8), reading (7), listening (7), writing (8) and speaking (5). Assess each area separately, starting at A1 and probing A2 and B1 as performance warrants. Allow skipping, starting at A1 and taking the diagnostic later. Use regular practice to refine estimates.
+- Include a pausable diagnostic in Day 1’s five hours. Allow about 45 minutes across grammar (10), vocabulary (8), reading (7), listening (7), writing (8) and speaking (5). Assess supported areas separately, starting at A1 and probing A2 and B1 as performance warrants. The speaking slot is guided independent practice with manual completion; infer no speaking score or level. Allow skipping, starting at A1 and taking the diagnostic later. Use regular practice to refine estimates.
 - Include level-appropriate Goethe-style tasks from Day 1, assessments every seven study days and full mock exams near the end. Allow optional assessments anytime.
-- Every seven study days, include a recommended 60–90 minute assessment within the five hours. Cover recent and mastered material, recurring weaknesses, all six areas and Goethe-style tasks. Report results and recommend plan adjustments. Skipped assessments remain incomplete and available later without blocking progress.
-- Show estimated B1 readiness separately for reading, listening, writing and speaking. Include practice performance, trends, mock exam results, strengths, gaps, priorities and confidence based on available evidence. Clearly label estimates as unofficial.
+- Every seven study days, include a recommended 60–90 minute assessment within the five hours. Cover recent and mastered material, recurring weaknesses, assessed areas and Goethe-style tasks, with independent speaking rehearsal recorded only as practice completion. Report results and recommend plan adjustments. Skipped assessments remain incomplete and available later without blocking progress.
+- Show estimated B1 readiness separately for assessed reading, listening and writing. Speaking shows independent practice completion and an explicit unassessed status, without a level or readiness estimate. Include practice performance, trends, mock exam results, strengths, gaps, priorities and confidence based on available evidence. Clearly label estimates as unofficial.
 
 ## P09 · Tutor and cost
 

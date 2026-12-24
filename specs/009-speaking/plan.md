@@ -1,29 +1,17 @@
-# M9 · Speaking · Technical plan
+﻿# M9 Speaking: technical plan
 
-[Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
+[Spec](spec.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+## Approach
 
-## Feasibility before integration
+Use original structured prompts in content/, based on the Day 1 material brief. Each task has a stable ID/revision, scenario, goal, what to say, practice steps, optional follow-up prompts and self-check questions. Give enough guidance for independent rehearsal without generating replies or grading performance.
 
-Run a local device trial with consent and non-sensitive German samples. Evaluate a multilingual [Whisper](https://github.com/openai/whisper) implementation and an installed local German voice. Document dependency licence, download and disk sizes, setup, cold and warm latency, transcription of names, numbers and umlauts, and learner judgement. Do not install extra software or fetch models silently. Confirm tools work without a remote speech endpoint. If unsuitable, keep the prompt, timer, replay where available, and typed conversation. Report the missing capability before changing scope.
+Replace the Speaking preview with instructions and task selection. Keep the 40-minute plan allocation as guidance, not a timer or completion gate. Provide explicit Complete/Unfinished controls; no recording, player, transcript editor or tutor submission flow.
 
-## Interaction and privacy
+Reuse existing study persistence and completion where sufficient. Add per-task state only as needed; validate new fields and preserve old drafts and snapshots. No new speech packages, native binaries, speech models or audio storage.
 
-Separate capture, transcription and playback from conversation. Suggested sequence — idle → requesting permission → recording → review locally → confirm text → waiting for reply → next turn or finish. Cancel can return to idle from every transient state. Stop all tracks and revoke object URLs, including on unmount or a permission grant arriving after cancellation. Enforce one active microphone and one outstanding provider request. Never restart recording automatically.
+## Verification and delivery
 
-Prompts come from [Day 1](../../docs/content/day-1.md). Use short turns and send only necessary text. Keep media buffers and assistant turns in memory. Save only learner-confirmed drafts, completed turns and task state, with clear disclosure. Resume as a new exchange after restart if conversational context is lost. No permanent raw recording, no automatic resend and no audio in snapshots. An unreviewed transcript is never scored as an error.
+Use focused public storage checks for selection/completion, repeated saves, undo, restart and transfer. Include the speaking flow in one batch browser journey; verify it works offline and requests no microphone permission. Verify completion never enters assessed skill scores. No hardware trial or speaking-quality certification is required.
 
-## Verification
-
-Use simulated device, transcription and provider boundaries. Verify no network call during recording or transcription, denied permission, silence, cancelled capture, missing local voice, quota in mid-turn and late responses. A synthetic browser test cannot certify microphone or voice quality.
-
-## Implementation map
-
-- Speaking — start with [workspace navigation](../../src/client/main.tsx) and [section routing](../../src/client/Plan.tsx). Suggested UI units — Speaking, TranscriptReview. Add local device adapters outside the view. M4 handles confirmed conversational text only.
-- In [shared rules](../../src/shared/) define turn state, device capability and confirmed text. Reuse existing identifiers. Follow the [state contract](../../docs/ARCHITECTURE.md) for anything persisted. Preserve prior previews and drafts on upgrade.
-- Add focused rule checks and a Playwright journey in [tests](../../tests/). Include denied microphone, cancelled recording, final feedback and cleanup. Update test discovery and verify the checks appear.
-
-## Demonstration
-
-Introduce yourself without granting microphone access. Then use an approved local setup or clearly identified fixture, edit a transcript, answer one follow-up, end the exchange and review feedback. Repeat with quota exhausted.
+Deliver within the authorised batch: demonstrate instructions, manual completion, recovery and undo. Stop for feedback at the batch boundary.

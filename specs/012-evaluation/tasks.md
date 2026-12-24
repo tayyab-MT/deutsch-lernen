@@ -12,4 +12,4 @@ Use [verification](../../docs/VERIFICATION.md) for each task. Start with a faili
 - [ ] **M12-T04** A4 · Reproduce agreed defects first, implement only authorised fixes in small commits, and rerun affected checks plus the integration journey.
 - [ ] **M12-T05** A5 · Present remaining limitations and the expansion recommendation. Record the learner decision or explicitly leave the milestone pending.
 
-**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.
+**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback at the authorised batch boundary; continue between milestones inside that batch.

@@ -51,7 +51,7 @@ Review task coverage before grammar. A message that confirms Thursday has misund
 
 ## M9 · Speaking
 
-Start with “Guten Tag. Stellen Sie sich bitte kurz vor.” Follow with “Was studieren Sie?” or “Was haben Sie studiert?” and “Wann haben Sie Zeit?” Adapt to the learner’s actual answer. Offer a part-time variant asking “Können Sie am Samstag arbeiten?” End explicitly before giving corrective feedback.
+Start with “Guten Tag. Stellen Sie sich bitte kurz vor.” Follow with “Was studieren Sie?” or “Was haben Sie studiert?” and “Wann haben Sie Zeit?” Adapt to the learner’s actual answer. Offer a part-time variant asking “Können Sie am Samstag arbeiten?” Provide written follow-up prompts and a practice sequence for independent rehearsal. Let the learner mark practice complete; do not capture or assess speech.
 
 Self-check — did I give a name, describe a skill or studies and state availability? Accept fictional details. Never infer professional suitability from language proficiency.
 
@@ -66,6 +66,6 @@ Use fresh equivalents rather than scoring memorised examples. Provisional diffic
 | Reading | Find a name in a profile | Interpret a changed meeting time | Infer the reason for an application decision from a message |
 | Listening | Identify a spoken time | Follow a rescheduling message | Distinguish an opinion from a proposal in a short discussion |
 | Writing | Confirm an appointment | Request another time and explain why | Present a reasoned alternative and address the recipient’s concern |
-| Speaking | Introduce yourself | Describe a familiar activity | Compare options and justify a preference |
+| Speaking (independent practice, unassessed) | Introduce yourself | Describe a familiar activity | Compare options and justify a preference |
 
 For short skills prepare parallel sets per reachable band and one confirmation set as needed. For writing and speaking evaluate task fulfilment, comprehensibility, target structures and register separately. Save evidence, uncertainty and assistance. An absent recording or ungraded submission is missing evidence. These probes are not validated placement instruments.

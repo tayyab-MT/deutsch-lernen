@@ -18,7 +18,7 @@ Applies to every [milestone](../ROADMAP.md). Design for extended keyboard use at
 ## Study surfaces
 
 - Autosave inline drafts. Support Tab and Enter where appropriate. Submit once per set and show each original answer with its correction and expandable explanation below. Allow individual or grouped retries without disruptive pop-ups or navigation.
-- Centre scrollable grammar lessons. Give vocabulary a searchable table and practice mode. Pair reading passages with questions and writing editors with feedback. Place audio controls above listening questions. Show speaking transcripts and recording controls. Keep revision focused, exams distraction-free and progress reports to tables and simple charts.
+- Centre scrollable grammar lessons. Give vocabulary a searchable table and practice mode. Pair reading passages with questions and writing editors with feedback. Place audio controls above listening questions. Show speaking practice instructions, written follow-up prompts and manual Complete/Unfinished controls. No speaking recorder, transcript editor, playback or automated feedback. Keep revision focused, exams distraction-free and progress reports to tables and simple charts.
 - Keep the original material available while answering. Show each question’s target and assistance state. Opening a hint must disclose its effect. Use expandable feedback to avoid interrupting work. Preserve previous attempts on retry.
 - Make empty, saving, saved, offline, failed and unavailable states legible. Never show a success state after a failed save. Keep drafts accessible and explain the next safe action. A quota error must leave a route back to independent practice.
 

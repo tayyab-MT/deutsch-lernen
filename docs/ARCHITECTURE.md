@@ -2,7 +2,7 @@
 
 ## Implemented through M6
 
-Build a single modular application with React, TypeScript, Vite, CSS Modules and variables, Node.js, SQLite through Drizzle, and npm. Use Vitest and Playwright. Separate UI, learning logic, storage and integrations. Use native browser audio and evaluate local Whisper. Preserve the existing plan integration until its replacement is verified.
+Build a single modular application with React, TypeScript, Vite, CSS Modules and variables, Node.js, SQLite through Drizzle, and npm. Use Vitest and Playwright. Separate UI, learning logic, storage and integrations. Use native browser audio for listening. Speaking is instruction-only independent practice with persisted manual completion. No Whisper/whisper.cpp, microphone, transcription, speaking playback or evaluation pipeline. Preserve the existing plan integration until its replacement is verified.
 Keep Markdown lessons and structured JSON curriculum, exercises, answer keys and vocabulary in Git. Keep personal notes, highlights, settings, progress, mistakes and mastery in private SQLite storage.
 
 ```text

@@ -15,4 +15,4 @@ Use [verification](../../docs/VERIFICATION.md) for each task. Start with a faili
 
 Checkpoint: reading/fallback/annotation implementation and regression checks exist. Audio download failed; usable media, player demonstration and final acceptance remain blocked. See [PROGRESS](../../docs/PROGRESS.md). Do not mark the milestone delivered from text-only evidence.
 
-**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.
+**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback at the authorised batch boundary; continue between milestones inside that batch.

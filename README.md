@@ -15,6 +15,8 @@ The six sets cover pronouns, *sein*, *haben* and word order, followed by intervi
 
 Vocabulary contains 30 words and phrases, searchable grammatical details, text flashcards, context questions and written recall. **Mistakes and skill progress** explains the scores and offers prerequisite, easier and harder practice. Proficiency needs 85% across 12 independent attempts in multiple sets; mastery needs a fresh independent 3/3 check on a later study day. Hints and revealed answers stay separate.
 
+Speaking is planned as guided independent practice: read what/how to practise, speak on your own, then mark complete. No recording, transcription or automated speaking feedback.
+
 ## Study at your own pace
 
 A study day is a five-hour plan you can spread across sessions. Only you advance the day. Taking a week off leaves your drafts and progress intact. Day 2 offers Day 1 vocabulary reviews and eligible fresh skill checks, alongside unfinished work. It contains no new course. Suggestions never change the plan automatically. Audio awaits M7; current vocabulary practice uses text.

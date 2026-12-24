@@ -12,7 +12,7 @@ Use stable assessment, skill, level, item, response and rubric revision IDs. Per
 
 ## Policy proposals for learner review
 
-- For short-answer skills start with three A1 items. Three independent successes probe the next band, two invite one same-band confirmation set and fewer flag a gap. Stop after B1, a second same-band set or a learner stop. Treat estimates from small samples as tentative. Author distinct parallel items. Open writing and speaking use a short sample and rubric. No automated promotion on self-rating alone.
+- For short-answer skills start with three A1 items. Three independent successes probe the next band, two invite one same-band confirmation set and fewer flag a gap. Stop after B1, a second same-band set or a learner stop. Treat estimates from small samples as tentative. Author distinct parallel items. Open writing uses a short sample and rubric. Speaking is guided independent practice with manual completion; collect no recording or transcript and apply no rubric, level estimate or automated feedback. No automated promotion on self-rating alone.
 - Keep an assessment incomplete until all six areas are attempted and submitted. Show pending grading separately from missing answers. Skip preserves an unfinished record. Retake creates a new record. One scheduled assessment per seventh study day, keyed to its day number. No automatic catch-up.
 - Offer an editable preview with current and proposed minutes, affected objectives and reasons. Use [worked allocations](../../docs/content/day-1.md). If a late diagnostic would displace completed work, apply adjustments only to available minutes or explicitly defer to a later plan. Never erase elapsed work, force a longer session or charge minutes twice.
 - Report item counts and the basis of estimates. Show a trend only with comparable observations. Show unavailable or limited evidence where applicable. Use [Goethe B1 practice material](https://www.goethe.de/en/spr/prf/ueb/pb1.html) as an exam-format reference. Do not copy restricted content or claim validated equivalence.
@@ -31,4 +31,4 @@ Exercise synthetic Days 6, 7, 8 and 14, a multi-week break, revisit, manual adva
 
 ## Demonstration
 
-Pause during listening, restart, skip an unavailable speaking assessment and inspect the resulting uncertainty. Adjust a proposed plan, verify 300 minutes and decline a second revision. Simulate reaching Day 7 with fixtures.
+Pause during listening, restart, complete or skip independent speaking practice without generating an assessment and inspect the resulting uncertainty. Adjust a proposed plan, verify 300 minutes and decline a second revision. Simulate reaching Day 7 with fixtures.

@@ -13,4 +13,4 @@ Use [verification](../../docs/VERIFICATION.md) for each task. Start with a faili
 - [ ] **M10-T05** A5 · Provide four separate readiness views plus six-area diagnostic detail. Show sample size, uncertainty, missing evidence and distinct practice versus exam results.
 - [ ] **M10-T06** A1 · Restore a partial assessment into a new workspace. Confirm identical item IDs, drafts, schedule and accepted allocation without repeating a request.
 
-**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback.
+**Exit.** Verify every acceptance criterion, run the relevant suites, review changes and update [progress](../../docs/PROGRESS.md). Report missing evidence. Stop for learner feedback at the authorised batch boundary; continue between milestones inside that batch.
