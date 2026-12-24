@@ -1,0 +1,578 @@
+[
+  {
+    "id": "grammar-A1-probe",
+    "area": "grammar",
+    "level": "A1",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "grammar-A1-p0",
+        "prompt": "Ich ___ Sam.",
+        "answer": "bin",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "grammar-A1-p1",
+        "prompt": "Wir ___ Zeit.",
+        "answer": "haben",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "grammar-A1-p2",
+        "prompt": "Heute / ich / hier / bin",
+        "answer": "Heute bin ich hier.",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "grammar-A2-probe",
+    "area": "grammar",
+    "level": "A2",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "grammar-A2-p0",
+        "prompt": "Gestern ___ ich gelernt.",
+        "answer": "habe",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "grammar-A2-p1",
+        "prompt": "Ich fahre mit ___ Bus.",
+        "answer": "dem",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "grammar-A2-p2",
+        "prompt": "Ich bleibe zu Hause, ___ ich krank bin.",
+        "answer": "weil",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "grammar-B1-probe",
+    "area": "grammar",
+    "level": "B1",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "grammar-B1-p0",
+        "prompt": "Wenn ich Zeit ___, würde ich kommen.",
+        "answer": "hätte",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "grammar-B1-p1",
+        "prompt": "Obwohl er krank ist, ___ er.",
+        "answer": "arbeitet",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "grammar-B1-p2",
+        "prompt": "Er sagte, dass er morgen ___ würde.",
+        "answer": "kommen",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-A1-probe",
+    "area": "vocabulary",
+    "level": "A1",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "vocabulary-A1-p0",
+        "prompt": "occupation, including article",
+        "answer": "der Beruf",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "vocabulary-A1-p1",
+        "prompt": "to come",
+        "answer": "kommen",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "vocabulary-A1-p2",
+        "prompt": "appointment, including article",
+        "answer": "der Termin",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-A2-probe",
+    "area": "vocabulary",
+    "level": "A2",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "vocabulary-A2-p0",
+        "prompt": "application, including article",
+        "answer": "die Bewerbung",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "vocabulary-A2-p1",
+        "prompt": "experience, including article",
+        "answer": "die Erfahrung",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "vocabulary-A2-p2",
+        "prompt": "job interview, including article",
+        "answer": "das Vorstellungsgespräch",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-B1-probe",
+    "area": "vocabulary",
+    "level": "B1",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "vocabulary-B1-p0",
+        "prompt": "qualification, including article",
+        "answer": "die Qualifikation",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "vocabulary-B1-p1",
+        "prompt": "responsibility, including article",
+        "answer": "die Verantwortung",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "vocabulary-B1-p2",
+        "prompt": "to agree",
+        "answer": "zustimmen",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "reading-A1-probe",
+    "area": "reading",
+    "level": "A1",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "reading-A1-p0",
+        "prompt": "Sam wohnt in Bonn. Where does Sam live?",
+        "answer": "Bonn",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "reading-A1-p1",
+        "prompt": "Lea lernt Deutsch. Which language?",
+        "answer": "Deutsch",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "reading-A1-p2",
+        "prompt": "Der Termin ist am Montag. Which day?",
+        "answer": "Montag",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "reading-A2-probe",
+    "area": "reading",
+    "level": "A2",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "reading-A2-p0",
+        "prompt": "Der Termin wurde von Montag auf Mittwoch verschoben. Which day now?",
+        "answer": "Mittwoch",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "reading-A2-p1",
+        "prompt": "Mira arbeitet erst ab Juni. In which month does she start?",
+        "answer": "Juni",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "reading-A2-p2",
+        "prompt": "Das Büro bleibt wegen Renovierung geschlossen. Why?",
+        "answer": "Renovierung",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "reading-B1-probe",
+    "area": "reading",
+    "level": "B1",
+    "kind": "probe",
+    "questions": [
+      {
+        "id": "reading-B1-p0",
+        "prompt": "Die Stelle setzt Erfahrung voraus, eine Ausbildung ist jedoch nicht zwingend. What is required?",
+        "answer": "Erfahrung",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "reading-B1-p1",
+        "prompt": "Trotz hoher Nachfrage bleibt der Preis gleich. What remains unchanged?",
+        "answer": "Preis",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      },
+      {
+        "id": "reading-B1-p2",
+        "prompt": "Da ihr Zug ausfiel, nahm sie den Bus. What did she take?",
+        "answer": "Bus",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Compare the requested fact or form with the expected answer."
+      }
+    ]
+  },
+  {
+    "id": "grammar-A1-confirm",
+    "area": "grammar",
+    "level": "A1",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "grammar-A1-c0",
+        "prompt": "Du ___ neu.",
+        "answer": "bist",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      },
+      {
+        "id": "grammar-A1-c1",
+        "prompt": "Ihr ___ Fragen.",
+        "answer": "habt",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      },
+      {
+        "id": "grammar-A1-c2",
+        "prompt": "Morgen / wir / Zeit / haben",
+        "answer": "Morgen haben wir Zeit.",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      }
+    ]
+  },
+  {
+    "id": "grammar-A2-confirm",
+    "area": "grammar",
+    "level": "A2",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "grammar-A2-c0",
+        "prompt": "Letzte Woche ___ wir gearbeitet.",
+        "answer": "haben",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "grammar-A2-c1",
+        "prompt": "Sie spricht mit ___ Kollegin.",
+        "answer": "der",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "grammar-A2-c2",
+        "prompt": "Er kommt nicht, ___ er arbeiten muss.",
+        "answer": "weil",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      }
+    ]
+  },
+  {
+    "id": "grammar-B1-confirm",
+    "area": "grammar",
+    "level": "B1",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "grammar-B1-c0",
+        "prompt": "Wenn ich reich ___, würde ich reisen.",
+        "answer": "wäre",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "grammar-B1-c1",
+        "prompt": "Obwohl es regnet, ___ wir spazieren.",
+        "answer": "gehen",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "grammar-B1-c2",
+        "prompt": "Sie hofft, dass er pünktlich ___ wird.",
+        "answer": "kommen",
+        "objective": "grammar",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-A1-confirm",
+    "area": "vocabulary",
+    "level": "A1",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "vocabulary-A1-c0",
+        "prompt": "city, including article",
+        "answer": "die Stadt",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      },
+      {
+        "id": "vocabulary-A1-c1",
+        "prompt": "today",
+        "answer": "heute",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      },
+      {
+        "id": "vocabulary-A1-c2",
+        "prompt": "question, including article",
+        "answer": "die Frage",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-A2-confirm",
+    "area": "vocabulary",
+    "level": "A2",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "vocabulary-A2-c0",
+        "prompt": "invitation, including article",
+        "answer": "die Einladung",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "vocabulary-A2-c1",
+        "prompt": "working hours, including article",
+        "answer": "die Arbeitszeit",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "vocabulary-A2-c2",
+        "prompt": "to apply for a job (reflexive infinitive)",
+        "answer": "sich bewerben",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      }
+    ]
+  },
+  {
+    "id": "vocabulary-B1-confirm",
+    "area": "vocabulary",
+    "level": "B1",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "vocabulary-B1-c0",
+        "prompt": "requirement, including article",
+        "answer": "die Voraussetzung",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "vocabulary-B1-c1",
+        "prompt": "decision, including article",
+        "answer": "die Entscheidung",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "vocabulary-B1-c2",
+        "prompt": "to convince",
+        "answer": "überzeugen",
+        "objective": "vocabulary",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      }
+    ]
+  },
+  {
+    "id": "reading-A1-confirm",
+    "area": "reading",
+    "level": "A1",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "reading-A1-c0",
+        "prompt": "Lea wohnt in Berlin. Where?",
+        "answer": "Berlin",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      },
+      {
+        "id": "reading-A1-c1",
+        "prompt": "Sam arbeitet im Café. Where?",
+        "answer": "Café",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      },
+      {
+        "id": "reading-A1-c2",
+        "prompt": "Das Gespräch ist am Freitag. Which day?",
+        "answer": "Freitag",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the supplied context; the result is a tentative practice estimate."
+      }
+    ]
+  },
+  {
+    "id": "reading-A2-confirm",
+    "area": "reading",
+    "level": "A2",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "reading-A2-c0",
+        "prompt": "Das Gespräch beginnt nicht um neun, sondern um elf Uhr. At what time?",
+        "answer": "elf Uhr",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "reading-A2-c1",
+        "prompt": "Der Kurs dauert bis August. Until which month?",
+        "answer": "August",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "reading-A2-c2",
+        "prompt": "Wegen Krankheit arbeitet Paul heute zu Hause. Why at home?",
+        "answer": "Krankheit",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      }
+    ]
+  },
+  {
+    "id": "reading-B1-confirm",
+    "area": "reading",
+    "level": "B1",
+    "kind": "confirm",
+    "questions": [
+      {
+        "id": "reading-B1-c0",
+        "prompt": "Die Bewerbungsfrist endet am Freitag; spätere Unterlagen werden abgelehnt. What ends on Friday?",
+        "answer": "Bewerbungsfrist",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "reading-B1-c1",
+        "prompt": "Der Kurs entfällt nicht, sondern findet online statt. Where does it take place?",
+        "answer": "online",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      },
+      {
+        "id": "reading-B1-c2",
+        "prompt": "Mangels Personal musste das Geschäft früher schließen. What was lacking?",
+        "answer": "Personal",
+        "objective": "reading",
+        "alternatives": [],
+        "why": "Use the new context. This small-sample result is tentative."
+      }
+    ]
+  }
+]

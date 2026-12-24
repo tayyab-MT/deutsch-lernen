@@ -1,0 +1,41 @@
+{
+  "id": "day-1",
+  "revision": 1,
+  "sections": [
+    {
+      "id": "revision",
+      "activity": "greetings-easier",
+      "minutes": 30
+    },
+    {
+      "id": "grammar",
+      "activity": "introductions",
+      "minutes": 60
+    },
+    {
+      "id": "vocabulary",
+      "activity": "vocabulary-day-1",
+      "minutes": 45
+    },
+    {
+      "id": "reading",
+      "activity": "reading",
+      "minutes": 40
+    },
+    {
+      "id": "listening",
+      "activity": "listening",
+      "minutes": 45
+    },
+    {
+      "id": "writing",
+      "activity": "recruiter-email",
+      "minutes": 40
+    },
+    {
+      "id": "speaking",
+      "activity": "independent-speaking",
+      "minutes": 40
+    }
+  ]
+}

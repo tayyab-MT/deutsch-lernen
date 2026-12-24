@@ -1,0 +1,13 @@
+{
+  "id": "recruiter-email",
+  "revision": 1,
+  "objective": "Confirm an appointment with a recruiter politely and accurately.",
+  "prompt": "Write a formal reply to Frau Becker. Thank her for the invitation, confirm Tuesday at ten, ask one relevant question, and include a greeting and closing. Suggested length: 30-50 words; length alone is not a score.",
+  "checklist": [
+    "Did I thank Frau Becker?",
+    "Did I confirm Tuesday at ten?",
+    "Did I ask one relevant question?",
+    "Did I include a formal greeting and closing?",
+    "Did I check verb position and noun articles?"
+  ]
+}

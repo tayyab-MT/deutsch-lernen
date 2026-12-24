@@ -1,0 +1,91 @@
+[
+  {
+    "id": "introduction",
+    "title": "Introduce yourself",
+    "goal": "Give a short introduction in everyday German.",
+    "prepare": "Choose real or fictional details: name, city, studies and one interest.",
+    "steps": [
+      "Read the prompts once. Put the screen aside and speak for about one minute.",
+      "Say your name, where you live, what you studied and what interests you.",
+      "Repeat once without reading. Change one detail and repeat again."
+    ],
+    "prompts": [
+      "Wie heißen Sie?",
+      "Wo wohnen Sie?",
+      "Was haben Sie studiert?",
+      "Wofür interessieren Sie sich?"
+    ],
+    "check": [
+      "Did I cover all four details?",
+      "Did I put the conjugated verb second?"
+    ],
+    "revision": 1
+  },
+  {
+    "id": "interview",
+    "title": "Rehearse a software interview",
+    "goal": "Explain your education, interests and availability to a recruiter.",
+    "prepare": "Choose one study project and one skill you can explain simply.",
+    "steps": [
+      "Introduce yourself formally.",
+      "Describe your computer science/software engineering studies and one project in three short sentences.",
+      "Answer each follow-up aloud. Ask one question of your own.",
+      "Repeat with a different project; use short sentences if stuck."
+    ],
+    "prompts": [
+      "Stellen Sie sich bitte kurz vor.",
+      "Welche Erfahrung haben Sie?",
+      "Wann haben Sie Zeit?",
+      "Haben Sie noch Fragen?"
+    ],
+    "check": [
+      "Did I describe a concrete project?",
+      "Did I state availability and ask a question?"
+    ],
+    "revision": 1
+  },
+  {
+    "id": "part-time",
+    "title": "Ask about part-time work",
+    "goal": "Practise a practical conversation about hours and availability.",
+    "prepare": "Choose a fictional shop or café and the hours you could work.",
+    "steps": [
+      "Greet the employer and say you are looking for part-time work.",
+      "Explain which days you are available.",
+      "Answer the follow-ups aloud, then ask about working hours.",
+      "Repeat the conversation with different days."
+    ],
+    "prompts": [
+      "Suchen Sie eine Teilzeitstelle?",
+      "Können Sie am Samstag arbeiten?",
+      "Wann können Sie anfangen?"
+    ],
+    "check": [
+      "Did I state days clearly?",
+      "Did I ask about hours?"
+    ],
+    "revision": 1
+  },
+  {
+    "id": "appointment",
+    "title": "Arrange an everyday appointment",
+    "goal": "Give a time, request clarification and confirm an appointment.",
+    "prepare": "Choose a day, time and location.",
+    "steps": [
+      "Greet the other person. Ask for an appointment.",
+      "Say a day and time. Pretend that time is unavailable and suggest another.",
+      "Ask the speaker to repeat the address. Confirm the final details.",
+      "Repeat once without notes."
+    ],
+    "prompts": [
+      "Haben Sie am Dienstag Zeit?",
+      "Passt es um zehn Uhr?",
+      "Können Sie die Adresse bitte wiederholen?"
+    ],
+    "check": [
+      "Did I confirm day, time and place?",
+      "Could I ask for repetition?"
+    ],
+    "revision": 1
+  }
+]

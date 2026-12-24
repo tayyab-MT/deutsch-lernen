@@ -1024,5 +1024,43 @@
         "why": "Name is a masculine subject: der Name."
       }
     ]
+  },
+  {
+    "id": "greetings-easier",
+    "objective": "greetings",
+    "kind": "easier",
+    "title": "Greetings warm-up",
+    "instructions": "Recall a greeting and short introduction. Check the three answers together.",
+    "questions": [
+      {
+        "id": "greeting-day",
+        "objective": "greetings",
+        "prompt": "Write the formal greeting meaning good day.",
+        "answer": "Guten Tag",
+        "alternatives": [],
+        "hint": "Begin with Guten.",
+        "why": "Guten Tag is a polite daytime greeting."
+      },
+      {
+        "id": "greeting-name",
+        "objective": "greetings",
+        "prompt": "Complete: Ich ___ Sam. (use sein)",
+        "answer": "bin",
+        "alternatives": [],
+        "hint": "Use the ich form of sein.",
+        "why": "Ich bin Sam introduces your name."
+      },
+      {
+        "id": "greeting-question",
+        "objective": "greetings",
+        "prompt": "Complete: Wie ___ Sie? (what is your name?)",
+        "answer": "heißen",
+        "alternatives": [
+          "heissen"
+        ],
+        "hint": "Use the formal form of the verb for being called.",
+        "why": "Wie heißen Sie? asks a person’s name politely."
+      }
+    ]
   }
 ]
