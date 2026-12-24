@@ -77,7 +77,7 @@ export function Vocabulary({study,change,review=false}:{study:Study,change:(s:St
         {group.map(e=><div key={e.id} className={styles.practiceItem}>
           {active.mode==='context'&&<p lang="de">{e.example}</p>}
           <label htmlFor={'recall-'+e.id}>{state.direction==='recognition'?e.word+' — English meaning':e.meaning+(e.pos==='noun'?' (include noun article)':'')}</label>
-          <textarea id={'recall-'+e.id} readOnly={!!result(e.id)} maxLength={2000} value={state.drafts[e.id]??''} onChange={event=>save({...state,drafts:{...state.drafts,[e.id]:event.target.value}})}/>
+          <textarea id={'recall-'+e.id} maxLength={2000} value={state.drafts[e.id]??''} onChange={event=>save({...state,drafts:{...state.drafts,[e.id]:event.target.value}})}/>
           {!submitted&&<button type="button" onClick={()=>save({...state,revealed:[...new Set([...state.revealed,e.id])]})}>Reveal answer</button>}
           {state.revealed.includes(e.id)&&!submitted&&<p>{state.direction==='recognition'?e.meaning:e.word} · Assisted</p>}
           {submitted&&<p>{result(e.id)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word} · {result(e.id)?.assisted?'Assisted':'Independent'}</p>}
