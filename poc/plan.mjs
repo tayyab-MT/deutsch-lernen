@@ -4,16 +4,16 @@ import {config,modelName,practiceName} from '../src/shared/config.ts'
 const {model,reasoningEffort}=config.tutor
 export const sample = 'Heute ich bin müde.\nIch habe eine Termin.\nMorgen arbeite ich im Büro.'
 
-export type Profile = { host:string; client:string; subject:string }
+// Profile is just { host, client, subject } — defined inline where needed
 
 export class Notice extends Error {}
 
-export function begin(profile:Profile, redirect:string) {
+export function begin(profile, redirect) {
   // OpenRouter requires no OAuth flow; return a dummy attempt.
   return {attempt:{state:randomBytes(32).toString('base64url'),nonce:randomBytes(32).toString('base64url'),verifier:'',redirect,expires:Date.now()+300000},url:null}
 }
 
-export async function exchange(profile:Profile,attempt:Record<string,unknown>,params:URLSearchParams,send:typeof fetch=fetch) {
+export async function exchange(profile,attempt,params,send=fetch) {
   const key=process.env.OPENROUTER_API_KEY
   if(!key) throw new Notice('OpenRouter API key not configured.')
   try{
@@ -23,7 +23,7 @@ export async function exchange(profile:Profile,attempt:Record<string,unknown>,pa
     })
     if(!response.ok) throw Object.assign(new Notice('OpenRouter returned HTTP '+response.status+'. Check your key and limits.'),{status:response.status})
     const models=await response.json()
-    if(!models.some((m:{slug:string})=>m.slug===model))
+    if(!models.some((m)=>m.slug===model))
       throw new Notice(modelName+' is unavailable in your OpenRouter catalog.')
   }catch(e){
     if(e instanceof Notice) throw e
@@ -32,7 +32,7 @@ export async function exchange(profile:Profile,attempt:Record<string,unknown>,pa
   return {expires:Infinity,profile:{host:profile.host,client:profile.client,subject:'openrouter-user'},token:key}
 }
 
-export async function catalog(token:string,send:typeof fetch=fetch) {
+export async function catalog(token,send=fetch) {
   if(!token) throw new Notice('Connect OpenRouter first.')
   const response=await send('https://openrouter.ai/api/v1/models',{
     headers:{Authorization:'Bearer '+token},
@@ -41,11 +41,11 @@ export async function catalog(token:string,send:typeof fetch=fetch) {
   if(!response.ok)
     throw Object.assign(new Notice('OpenRouter returned HTTP '+response.status+'. Check your key.'),{status:response.status})
   const models=await response.json()
-  if(!models.some((m:{slug:string})=>m.slug===model))
+  if(!models.some((m)=>m.slug===model))
     throw new Notice(modelName+' is unavailable in your OpenRouter catalog.')
 }
 
-export async function infer(token:string,content:string,send:typeof fetch=fetch) {
+export async function infer(token,content,send=fetch) {
   const response=await send('https://openrouter.ai/api/v1/chat/completions',{
     method:'POST',
     headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
@@ -65,7 +65,7 @@ export async function infer(token:string,content:string,send:typeof fetch=fetch)
   return {text:text.trim(),tokens:Number.isSafeInteger(tokens)&&tokens>=0?tokens:undefined}
 }
 
-export async function runCheck(token:string,send:typeof fetch=fetch) {
+export async function runCheck(token,send=fetch) {
   const result=await infer(token,'Tutor an A1 German learner. Check these three sentences. For each, give the correct German and one short English explanation. Mark correct sentences OK. No Markdown.\n'+sample,send)
   return result.text
 }
