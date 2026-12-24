@@ -1,4 +1,4 @@
-﻿# M9 Speaking: technical plan
+# M9 Speaking: technical plan
 
 [Spec](spec.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 

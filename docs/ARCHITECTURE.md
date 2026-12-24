@@ -1,6 +1,6 @@
 # Architecture
 
-## Implemented through M6
+## Implemented through M11 (listening audio still unavailable)
 
 Build a single modular application with React, TypeScript, Vite, CSS Modules and variables, Node.js, SQLite through Drizzle, and npm. Use Vitest and Playwright. Separate UI, learning logic, storage and integrations. Use native browser audio for listening. Speaking is instruction-only independent practice with persisted manual completion. No Whisper/whisper.cpp, microphone, transcription, speaking playback or evaluation pipeline. Preserve the existing plan integration until its replacement is verified.
 Keep Markdown lessons and structured JSON curriculum, exercises, answer keys and vocabulary in Git. Keep personal notes, highlights, settings, progress, mistakes and mastery in private SQLite storage.
@@ -54,3 +54,13 @@ These are implementation guidance for future milestones. Actual interfaces above
 ## Engineering checks
 
 See [verification](VERIFICATION.md) and [agent workflow](../AGENTS.md). Update this file when a planned boundary ships. Capture hard-to-reverse trade-offs in [ADRs](adr/0002-chatgpt-integration.md).
+
+## Writing, speaking and assessment batch
+
+Optional `writing`, `speaking` and `assessments` study areas export as `deutsch-6`; older formats remain readable. Writing preserves its working draft, selected immutable submission and explicit pending review identity. The existing tutor session resolves only the selected writing revision, with the shared model/effort and spending confirmation. Generated feedback is bounded, validated and kept in client memory; safe quoted spans refer only to frozen text. No private literacy notes enter tutor prompts.
+
+Speaking stores task selection and reported completion only. It has no microphone or speech-processing dependency and contributes no assessed score. Original instructions live in content/speaking/.
+
+Assessment persists the selected area/item path, responses, assistance, previous exposure, status and accepted allocation. Practice estimates never prove mastery. Replayed disclosed questions are assisted, including exposure across concurrently started records. Schedule keys use manual study-day progression; future course content remains unavailable. Accepted allocations have one owner, total 300 minutes and retain assessment identity to prevent charging the same reservation twice. Late allocations can be deferred without carrying an old assessment reservation forward.
+
+The versioned Day 1 manifest references original activities and validates seven section durations, IDs and source presence. The dashboard exposes curriculum and progress separately. The M7 original recording is still not installed; text fallback and unavailable assessment status remain explicit.

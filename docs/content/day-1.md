@@ -68,4 +68,4 @@ Use fresh equivalents rather than scoring memorised examples. Provisional diffic
 | Writing | Confirm an appointment | Request another time and explain why | Present a reasoned alternative and address the recipient’s concern |
 | Speaking (independent practice, unassessed) | Introduce yourself | Describe a familiar activity | Compare options and justify a preference |
 
-For short skills prepare parallel sets per reachable band and one confirmation set as needed. For writing and speaking evaluate task fulfilment, comprehensibility, target structures and register separately. Save evidence, uncertainty and assistance. An absent recording or ungraded submission is missing evidence. These probes are not validated placement instruments.
+For short skills prepare parallel sets per reachable band and one confirmation set as needed. For writing evaluate task fulfilment, comprehensibility, target structures and register separately. Save evidence, uncertainty and assistance. Ungraded writing remains pending. Speaking provides guided rehearsal and manual completion only; do not capture audio, grade it or infer readiness. These probes are not validated placement instruments.

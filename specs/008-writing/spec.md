@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+**Implemented in the M8-M11 batch.** See [PROGRESS](../../docs/PROGRESS.md) for verification and remaining capability limitations.
 
 Inputs — M3–M4, M6 · [PRD](../../docs/PRD.md) P03, P07, P09, P10 · [Pilot stories](../000-pilot/spec.md) 10, 13, 17
 

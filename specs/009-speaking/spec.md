@@ -1,8 +1,8 @@
-﻿# M9 Speaking: specification
+# M9 Speaking: specification
 
 [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-Planned, revised by the learner. Implementation requires authorisation, individually or within a batch. Inputs: M2 persistence; PRD P07.
+Implemented under the learner-authorised M8-M11 batch; speaking scope follows the revised independent-practice requirement. Inputs: M2 persistence; PRD P07.
 
 ## Outcome
 

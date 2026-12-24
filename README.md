@@ -2,7 +2,7 @@
 
 A self-paced desktop web app for German learners working toward Goethe B1. The first lesson focuses on introducing yourself in everyday life and job interviews.
 
-**Day 1 pilot.** Grammar, vocabulary, revision and skill progress are playable offline. Reading, listening, writing and speaking remain previews. The contextual tutor is optional; the [ChatGPT tutoring experiment](poc/README.md) runs separately.
+**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening currently offers an explicitly labelled text fallback and official external practice link; the original local audio remains unavailable. The contextual tutor is optional; the [ChatGPT tutoring experiment](poc/README.md) runs separately.
 
 ## Try it on Windows
 
@@ -15,7 +15,11 @@ The six sets cover pronouns, *sein*, *haben* and word order, followed by intervi
 
 Vocabulary contains 30 words and phrases, searchable grammatical details, text flashcards, context questions and written recall. **Mistakes and skill progress** explains the scores and offers prerequisite, easier and harder practice. Proficiency needs 85% across 12 independent attempts in multiple sets; mastery needs a fresh independent 3/3 check on a later study day. Hints and revealed answers stay separate.
 
-Speaking is planned as guided independent practice: read what/how to practise, speak on your own, then mark complete. No recording, transcription or automated speaking feedback.
+Speaking provides guided independent practice: read what/how to practise, speak on your own, then mark complete. No recording, transcription or automated speaking feedback.
+
+Writing preserves submitted revisions and offers explicit, revision-specific tutor feedback when connected. Independent self-check and completion work offline. Generated feedback is session-only.
+
+Open **Diagnostic and assessment** from Today to start, skip or resume. It offers tentative grammar/vocabulary/reading probes, explicit unavailable/pending states for listening/writing and unassessed speaking practice. Accept, edit, defer or dismiss a five-hour allocation. Scheduled assessments become available every seventh study day; calendar time has no effect. The small pilot bank counts previously disclosed items as assisted.
 
 ## Study at your own pace
 

@@ -2,7 +2,7 @@
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
-**Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
+**Implemented except local audio delivery.** See [PROGRESS](../../docs/PROGRESS.md) for verified features and the explicit audio exception.
 
 ## Content and rights
 

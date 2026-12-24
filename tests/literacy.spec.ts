@@ -1,6 +1,24 @@
 import {test,expect} from '@playwright/test'
 import {launch} from '../src/server/app.ts'
 test.use({channel:'chrome'})
+test('preserve an unfinished private annotation, then save, edit and delete it',async({page},info)=>{
+  const app=await launch(info.outputPath('annotations.db'))
+  const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
+  try{
+    await page.goto(app.link);await click('Reading')
+    await page.getByRole('region',{name:'Source passage'}).locator('p[lang="de"]').evaluate(element=>{const range=document.createRange();range.setStart(element.firstChild!,0);range.setEnd(element.firstChild!,5);const selection=window.getSelection()!;selection.removeAllRanges();selection.addRange(range)})
+    await click('Highlight selected phrase');await page.getByLabel('Private note',{exact:true}).fill('Unfinished private note')
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    await page.reload();await click('Reading')
+    await expect(page.getByLabel('Private note',{exact:true})).toHaveValue('Unfinished private note')
+    await click('Save highlight and note')
+    await page.getByLabel('Note',{exact:true}).fill('<script>plain private text</script>')
+    await expect(page.getByText('Progress saved')).toBeVisible()
+    await page.reload();await click('Reading')
+    await expect(page.getByLabel('Note',{exact:true})).toHaveValue('<script>plain private text</script>')
+    await click('Delete annotation');await expect(page.getByLabel('Note',{exact:true})).toHaveCount(0)
+  }finally{await app.close()}
+})
 test('read, preserve answers through lookup, restart and use honest listening fallback',async({page},info)=>{
   const file=info.outputPath('reading.db')
   let app=await launch(file)
