@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**M5 and M6 implemented on `feature/m5-vocabulary`; final verification and review in progress.** Base: `a152b1a`. Both milestones authorised together. Stop after M6 for learner feedback; M7 is not authorised.
+**M5 and M6 complete; awaiting learner feedback.** Implementation through `ca246df`, reviewed against base `a152b1a`. Both milestones authorised together. Preserve individual commits when merging locally. M7 is not authorised.
 
 ## What works
 
@@ -13,9 +13,24 @@
 
 ## Verification
 
-Build passed. 36 full-suite Vitest checks plus newly focused review checks passed. Full Chrome journeys and independent spec/standards review are running. Replace this paragraph with final evidence before delivery. No live provider calls or personal learner data used.
+Final verification passed on 24 December 2026:
+
+- `npm run build` — TypeScript and production bundle.
+- `npm test` — 43 checks across all six Vitest suites.
+- `npm run e2e` — 20 Chrome journeys, including M1–M4 regressions, M5/M6, restart, keyboard lookup, both themes and every text scale.
+- `git diff --check` — clean. Test discovery includes every new suite. No live provider calls or personal learner data used.
 
 Storage preserves M2/M3/M4 snapshots and M5 vocabulary (`deutsch-3`); targeted practice exports as `deutsch-4`. Boundary checks cover restart, transfer, repeated restore, stale saves, invalid attempts and unknown legacy dates.
+
+## Standards review
+
+Three initial findings: pending-draft replacement, missed assistance during browsing and missing gender colours. Fixed; follow-up found no remaining violations. Dictionary, correction and feedback exposure now follow the same rule across surfaces and revisited study days.
+
+## Spec review
+
+Five initial findings: invalid targeted vocabulary retry, cross-surface assistance, missing section completion/old drafts, unreachable article proficiency and overly broad repeated-target evidence. Fixed and covered by regression checks. Follow-up found no remaining defects or scope creep.
+
+Review totals: Standards 3 initial / 0 unresolved; Spec 5 initial / 0 unresolved. Highest initial issues were draft loss and a retry crash respectively.
 
 ## Learner demonstration
 
