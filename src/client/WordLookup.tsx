@@ -33,10 +33,6 @@ export function WordLookup({word}:{word?:string}={}){
         <WordForms entry={e}/>
       </section>)}
       {showPrompt&&matches.length===lexicon.length&&<p>Type a German word to refine the list.</p>}
-      {matches.map(e=><section key={e.id}><h2><WordName entry={e}/></h2><p>{e.meaning} · {e.pos}</p>
-        <WordForms entry={e}/>
-      </section>)}
-      <button onClick={()=>dialog.current?.close()}>Close lookup</button>
     </dialog>
   </>
 }
