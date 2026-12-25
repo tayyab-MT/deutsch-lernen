@@ -41,7 +41,7 @@ test('complete the lesson with a hint, restart, retry and keep original answers'
       await saved()
       if(index<sets.length-1) await click('Next set')
     }
-    await click('Back to overview')
+    
     await expect(page.getByText('1 of 7 complete')).toBeVisible()
   } finally {await app.close()}
 })

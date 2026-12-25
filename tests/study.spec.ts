@@ -17,13 +17,11 @@ test('resume an unfinished answer after restart, advance and revisit',async({pag
     await page.goto(next.link)
     await button('Resume learning').click()
     await expect(page.getByLabel('Your draft')).toHaveValue('Ich heiße Änne.')
-    await button('Back to overview').click()
     await button('Next day').click()
     await expect(page.getByText('Writing · In progress')).toBeVisible()
     await button('Previous day').click()
     await button('Resume learning').click()
     await button('Mark complete').click()
-    await button('Back to overview').click()
     await expect(page.getByText('1 of 7 complete')).toBeVisible()
   } finally {await next.close()}
 })
