@@ -4,8 +4,6 @@
 
 | ID | Date | Area | Type | Description | Status |
 |----|------|------|------|-------------|--------|
-| L5 | 2026-12-24 | Vocabulary/Lookup | UI/UX | "Look up German word" button feels out of place, does nothing useful, and gives no visible feedback or obvious next step after clicking. | Open |
-| L12 | 2026-12-24 | Vocabulary | UI/UX | "Check vocabulary set" button is disabled until all three drafts are non-empty, but no hint which fields are empty. | Open |
 
 ## Fixed
 
@@ -20,6 +18,8 @@
 | L9 | 2026-12-24 | Reveal no longer auto-fires on page load for revision sets; revealed state is reset on mount in review mode. | 93ad759 |
 | L10 | 2026-12-24 | Revision page (review mode) has no "Back to overview" button — only Mark complete / Mark unfinished. Resolved by L4 fix. | Fixed |
 | L11 | 2026-12-24 | Merged into L5 — same "Look up German word" button issue. | Fixed |
+| L5 | 2026-12-24 | "Look up German word" button gives visible feedback: prompt when clicked without input, search placeholder, Close lookup button restored. | 43251f9, 65d3edf, d56436c |
 | L13 | 2026-12-24 | Files | Files not needed anymore | test-results/ SQLite DB files and backup JSONs are generated test artifacts, not source. | Fixed |
 | L14 | 2026-12-24 | Files | Files not needed anymore | Start-Practice.cmd removed; replaced by Start-Deutsch.cmd and OpenRouter integration. | Fixed |
 | L15 | 2026-12-24 | Docs | Bug | README.md and ADR references may still mention old ChatGPT/Luna branding in spots not yet updated. | Fixed |
+| L12 | 2026-12-24 | "Check vocabulary set" button shows hint "Enter a meaning for each word before checking" when draft fields are empty. | 0a1cd85 |
