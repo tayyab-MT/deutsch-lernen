@@ -30,6 +30,7 @@ nav button:hover,button[aria-current],header button[aria-expanded=true]:nth-last
 .brand { font-size:1.375em; font-weight:650; letter-spacing:-.04em; padding-left:12px; margin-bottom:22px }
 .label,footer,header,summary, [role=status] { font-size:.875em }
 .label,summary { color:var(--accent); font-weight:550 }
+.bread { font-size:.875em; color:var(--sub) }
 nav .label,footer { color:var(--sub); padding:22px 12px 6px }
 footer { margin-top:auto; padding-bottom:24px }
 header { border-bottom:1px solid var(--line); padding:0 4%; gap:4px; flex-wrap:wrap; height:auto; min-height:64px; font-weight:500 }

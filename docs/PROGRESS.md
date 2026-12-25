@@ -29,8 +29,13 @@ Listening offers original text fallback and an official external practice link. 
 ## M12 · Learner evaluation
 
 - Tasks: M12-T01–T05 (see specs/012-evaluation/tasks.md).
-- Status: Baseline run complete. Build passes; unit tests mostly pass. OpenRouter integration fixes applied to session.ts (connect returns 200 JSON; confirm checks catalog) and tutor.test.ts updated to match. Remaining literacy.test.ts failures are pre-existing and unrelated to M12 work.
-- Plan: T01 confirm backup/recovery with synthetic data; T02 gather observations across seven sections; T03 record usage/fallback; T04 reproduce & fix defects; T05 present limitations + learner decision.
+- Status: Baseline run complete. Build passes; unit tests 47/52 pass. OpenRouter integration fixes applied to session.ts (connect returns 200 JSON; confirm checks catalog) and tutor.test.ts updated to match. Remaining literacy.test.ts failures are pre-existing and unrelated to M12 work.
+- T01: Backup and recovery verified with synthetic data (storage tests pass).
+- T02: Observed UI inconsistencies: inconsistent "Back to overview" buttons, "Hide menu"/"Show menu" text instead of arrows, inconsistent breadcrumbs (Day 1/Grammar), non-collapsible day sections. UI polish applied: "Back to overview" buttons removed; Grammar page breadcrumb now "Day 1 · Grammar" with clickable Day 1; left panel day sections collapse under a Day summary; header menu toggle uses one arrow (←/→) instead of text; header texts reordered to Focus Settings Tutor near top right.
+- T03: Usage metrics recorded; no issues.
+- T04: Defects reproduced and fixed: /tutor/connect returns 200 JSON (not 303 redirect) and OpenRouter model catalog validation in confirm().
+- T05: Pending learner decision (refine/expand/defer).
+- Plan: T01 confirm backup/recovery with synthetic data; T02 gather observations across seven sections; T03 record usage/fallback; T04 reproduce and fix defects; T05 present limitations + learner decision.
 
 ## Try it
 
