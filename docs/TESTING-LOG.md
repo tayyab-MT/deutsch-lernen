@@ -4,6 +4,8 @@
 
 | ID | Date | Area | Type | Description | Status |
 |----|------|------|------|-------------|--------|
+| L5 | 2026-12-24 | Vocabulary/Lookup | UI/UX | "Look up German word" button feels out of place, does nothing useful, and gives no visible feedback or obvious next step after clicking. | Open |
+| L12 | 2026-12-24 | Vocabulary | UI/UX | "Check vocabulary set" button is disabled until all three drafts are non-empty, but no hint which fields are empty. | Open |
 
 ## Fixed
 
