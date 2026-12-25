@@ -6,7 +6,7 @@ import type {Study} from '../shared/study.ts'
 import {WordForms,WordName} from './WordLookup.tsx'
 import styles from './workspace.module.css'
 
-export function Vocabulary({study,change,review=false}:{study:Study,change:(s:Study)=>void,review?:boolean}){
+export function Vocabulary({study,change,review=false,back}: {study:Study,change:(s:Study)=>void,review?:boolean,back?:()=>void}){
   const state=study.vocabulary??emptyVocabulary
   const section=review?'revision':'vocabulary'
   const earlier=study.sections[section]?.draft
@@ -96,6 +96,7 @@ export function Vocabulary({study,change,review=false}:{study:Study,change:(s:St
     </>}
     <p>Independent recognition · {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted&&a.correct).length} correct of {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted).length} attempts</p>
     <p>Independent production · {state.attempts.filter(a=>a.direction==='production'&&!a.assisted&&a.correct).length} correct of {state.attempts.filter(a=>a.direction==='production'&&!a.assisted).length} attempts</p>
+    {back && <button onClick={back}>Back to overview</button>}
     <details onToggle={e=>{if(e.currentTarget.open){const next=referenceEntries(study,state.attempts.map(a=>a.entry));if(next!==study)change(next)}}}><summary>Previous answers</summary>{state.attempts.map(a=><p key={a.id}>{a.answer} · {a.correct?'Correct':'Review'} · {a.assisted?'Assisted':'Independent'}</p>)}</details>
     <button onClick={()=>{const section=review?'revision':'vocabulary';const entry=study.sections[section]??{draft:'',complete:false};change({...study,sections:{...study.sections,[section]:{...entry,complete:!entry.complete}}})}}>{study.sections[review?'revision':'vocabulary']?.complete?'Mark unfinished':'Mark complete'}</button>
   </article>

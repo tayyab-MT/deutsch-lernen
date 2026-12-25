@@ -35,7 +35,9 @@ function TeachingNotes({id}:{id:string}){
     }
   }
   const [query,filter]=useState('')
-  const entries=terms.filter(row=>row.join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+  // Filter by exact term name so clicking a term shows ONLY that term's info,
+  // not terms whose descriptions merely contain the word.
+  const entries=terms.filter(([term])=>term.toLowerCase().includes(query.trim().toLowerCase()))
   return <>
     <details open><summary>Lesson</summary>
       {explanations[id].map((line:string)=><p key={line}>

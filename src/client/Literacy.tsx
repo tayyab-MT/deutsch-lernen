@@ -7,7 +7,7 @@ import {referenceEntries} from '../shared/skills.ts'
 import styles from './workspace.module.css'
 import sources from '../../content/activities/sources.json'
 
-export function Literacy({id,study,change}:{id:'reading'|'listening',study:Study,change:(s:Study)=>void}){
+export function Literacy({id,study,change,back}: {id:'reading'|'listening',study:Study,change:(s:Study)=>void,back?:()=>void}){
   const activity=activities[id]
   const state=study.literacy?.[id]??{...emptyActivity,current:activity.sets[0].id}
   const set=activity.sets.find(s=>s.id===state.current)!
@@ -61,6 +61,7 @@ export function Literacy({id,study,change}:{id:'reading'|'listening',study:Study
       </div>)}
       {!submitted&&<button className={styles.primary} disabled={set.questions.some(q=>editing(state.lesson,q.id)&&!state.lesson.drafts[q.id]?.trim())}>Check answers</button>}
       {submitted&&<><p role="status">Set checked.</p><button type="button" onClick={()=>save({...state,lesson:retry(state.lesson,set.questions.map(q=>q.id))})}>Retry missed</button></>}
+       {back && <button onClick={back}>Back to overview</button>}
     </form>}
     <button onClick={()=>{const entry=study.sections[id]??{draft:'',complete:false};change({...study,sections:{...study.sections,[id]:{...entry,complete:!entry.complete}}})}}>{study.sections[id]?.complete?'Mark unfinished':'Mark complete'}</button>
   </article></WordReferences.Provider>
