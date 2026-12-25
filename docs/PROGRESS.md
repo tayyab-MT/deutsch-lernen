@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**Delivered through M11, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M11.1 (vocabulary feedback, specs authored) is planned but not started; M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
+**Delivered through M11, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M11.1 (vocabulary grading alignment, specs authored) is planned but not started; M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
 
 ## Available
 

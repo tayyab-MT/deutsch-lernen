@@ -1,23 +1,22 @@
-# M11.1 · Vocabulary feedback · Specification
+# M11.1 · Vocabulary feedback (grading alignment) · Specification
 
 [Spec](spec.md) · [Plan](plan.md) · [Tasks](tasks.md) · [Roadmap](../../docs/ROADMAP.md)
 
 **Planned.** Implementation requires an explicit milestone start. See the [current checkpoint](../../docs/PROGRESS.md).
 
-Inputs — M5, M11 · [PRD](../../docs/PRD.md) P03, P10 · Testing log L5, L12 · [Goethe grading research](../../docs/TESTING-LOG.md)
+Inputs — M5, M11 · [PRD](../../docs/PRD.md) P03, P10 · [Goethe grading research]
 
 ## Outcome
 
-After checking a vocabulary recall set, the learner sees why each answer was marked correct or incorrect: the expected answer, how close their attempt was, and a clear next step. Close-but-not-exact answers (e.g. "job application" for "application") remain binary-graded but receive an explanatory "close" note. Scoring itself stays binary and unchanged.
+Adjust vocabulary recall grading to move closer to Goethe exam grading conventions: strict exact-match semantics stay, but close-but-not-exact answers are transparent about why they were marked incorrect, and expected answers are shown on check. Scoring stays binary and unchanged — no new schema, no persisted-state migration.
 
 ## Acceptance criteria
 
-- **A1** After checking a recall set, each answered item shows the expected exact answer, the learner's answer, and a plain-language classification: "exact", "close" (one contains the other), or "not matching".
-- **A2** A "close" classification never changes the `correct` boolean, the assisted flag, the review schedule or any persisted state. It is derived at render time from `(entry, direction, answer)` by a shared pure helper.
-- **A3** The "Check vocabulary set" button, while disabled, indicates which draft fields are still empty (per L12).
-- **A4** The "Look up German word" button produces a visible result or clear next step after clicking (per L5). It never silently does nothing.
-- **A5** All M5 behaviour (counters, assisted rules, due scheduling, persisted shape) is unchanged. `validVocabulary` accepts existing learner data without migration.
+- **A1** After checking a recall set, each incorrect item shows the expected exact answer plus a plain-language classification: "exact" match, "close" (one contains the other), or "not matching". Close matches never flip `correct` to true.
+- **A2** The classification is derived at render time from `(entry, direction, answer)` by a pure shared helper; `Recall.correct`, `assisted`, review schedule and persisted state are unchanged.
+- **A3** All M5 behaviour (counters, assisted rules, due scheduling, persisted shape) remains valid under `validVocabulary` with no migration.
+- **A4** Verified by unit tests covering exact, close-superset, close-subset, and wrong cases; existing vocabulary suites still pass.
 
 ## Out of scope
 
-Writing-task criteria-based grading (tracked separately in [WRITING-GOETHE-ALIGNMENT.md](../../WRITING-GOETHE-ALIGNMENT.md)). Synonym dictionaries, fuzzy matching beyond containment, partial-credit scoring, audio changes and any change to the `Recall` record shape.
+Writing-task criteria grading (separate future milestone, tracked in [WRITING-CRITERIA.md](../../WRITING-CRITERIA.md)). Synonym dictionaries, fuzzy matching beyond containment, partial-credit scoring, audio changes, changes to `Recall` record shape.
