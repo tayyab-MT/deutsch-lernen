@@ -2,6 +2,7 @@
 import {randomUUID} from 'node:crypto'
 import {existsSync,readFileSync,renameSync,writeFileSync} from 'node:fs'
 import type {Progress} from '../shared/study.ts'
+import {config} from '../shared/config.ts'
 import {resolveTarget} from '../shared/tutor.ts'
 import {parseWritingFeedback,prompt as writingPrompt} from '../shared/writing.ts'
 import {begin,infer,Notice,catalog,exchange,type Profile} from '../../poc/plan.mjs'
@@ -55,10 +56,19 @@ export function session(file:string,send:typeof fetch){
     }
     return true
   }
-  // Simplified confirm – just return current status; no catalog check needed.
+  // Check OpenRouter model catalog to verify model is list-visible.
   async function confirm(blocked:boolean){
     if(!status().connected||!login) return status()
-    return { connected:true, confirmed:true, error:'', connecting:false }
+    try{
+      const response=await send('https://openrouter.ai/api/v1/models',{headers:{Authorization:'Bearer '+login.token},signal:AbortSignal.timeout(60000)})
+      if(!response.ok) return { connected:true, confirmed:false, error:'model', connecting:false }
+      const models=await response.json()
+      const tutorModel = models.find((m:any)=>m.slug === config.tutor.model)
+      if (!tutorModel || tutorModel.visibility !== 'list') return { connected:true, confirmed:false, error:'model', connecting:false }
+      return { connected:true, confirmed:true, error:'', connecting:false }
+    }catch{
+      return { connected:true, confirmed:false, error:'model', connecting:false }
+    }
   }
   async function ask(progress:()=>Progress,request:{version:number,id:string},signal:AbortSignal){
     if(!status().connected||!login) return {error:'expired'}

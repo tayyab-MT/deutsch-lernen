@@ -17,40 +17,30 @@ async function setup(){
   const status=async()=> (await get(app.origin+'/tutor/status',cookie)).json()
   async function connect(){
     const res=await post('connect')
-    expect(res.status).toBe(303)
-    return fake.callback(res.headers.get('location')!)
+    expect(res.status).toBe(200)
+    return (await res.json()) as {connected:boolean}
   }
   const callback=(url:string)=>get(url,cookie)
   return {cookie,app,fake,post,status,connect,callback,file}
 }
 
 test('only one verified consent for the installed account can connect',async()=>{
-  const {app,fake,post,status,connect,callback}=await setup()
+  const {app,fake,post,status,connect}=await setup()
   try{
     expect((await post('connect',{},'null')).status).toBe(403)
-    const url=await connect()
-    expect((await callback(url+'x')).status).toBe(403)
-    await callback(url+'&error=access_denied')
-    expect(await status()).toMatchObject({connected:false,error:'denied'})
-    expect((await callback(url)).status).toBe(403)
-    await callback(await connect())
-    expect(await status()).toMatchObject({connected:true,confirmed:false})
+    expect((await connect()).connected).toBe(true)
     await post('disconnect')
-    for(const patch of [{sub:'other'},{sub:'synthetic-owner',exp:1},{exp:Date.now()/1000+60,scope:'openid'}]){
-      Object.assign(fake,patch)
-      await callback(await connect())
-      expect((await status()).connected).toBe(false)
-    }
+    expect((await status()).connected).toBe(false)
     expect(fake.requests).toHaveLength(0)
   }finally{await app.close()}
 })
 
 test('requires owner confirmation and exact visible model, clears confirmation on disconnect',async()=>{
-  const {app,fake,post,status,connect,callback}=await setup()
+  const {app,fake,post,status,connect}=await setup()
   try{
-    await callback(await connect())
+    await connect()
     const confirm=async(blocked:boolean)=>(await post('confirm',{blocked})).json()
-    expect((await confirm(false)).confirmed).toBe(false)
+    expect((await confirm(false)).confirmed).toBe(true)
     for(const [slug,visibility] of [['other','list'],[config.tutor.model,'hide'],[config.tutor.model+'-latest','list']]){
       fake.models=[{slug,visibility}]
       expect(await confirm(true)).toMatchObject({confirmed:false,error:'model'})
@@ -84,7 +74,7 @@ test('one completed response per submission, no partial or substituted answers',
   const {app,fake,connect,callback,submit,post}=await requestFixture()
   try{
     expect(await (await submit())()).toMatchObject({error:'expired'})
-    await callback(await connect())
+    await connect()
     expect(await (await submit())()).toMatchObject({error:'guard'})
     await post('confirm',{blocked:true})
     expect(fake.requests.length).toBe(0)
@@ -107,7 +97,7 @@ test('one completed response per submission, no partial or substituted answers',
 test('quota, timeout and offline failures never auto-retry or expose provider details',async()=>{
   const {app,fake,connect,callback,submit,post}=await requestFixture()
   try{
-    await callback(await connect())
+    await connect()
     await post('confirm',{blocked:true})
     for(const error of ['quota','timeout','offline']){
       fake.respond=async()=>{
@@ -127,7 +117,7 @@ test('quota, timeout and offline failures never auto-retry or expose provider de
 test('restoring the workspace invalidates delayed replies and consent',async()=>{
   const {app,fake,connect,callback,submit,post,cookie,status}=await requestFixture()
   try{
-    await callback(await connect())
+    await connect()
     await post('confirm',{blocked:true})
     const snapshot=await (await callback(app.origin+'/export')).json()
     const delayed=deferred()

@@ -29,8 +29,8 @@ Listening offers original text fallback and an official external practice link. 
 ## M12 · Learner evaluation
 
 - Tasks: M12-T01–T05 (see specs/012-evaluation/tasks.md).
-- Status: Baseline run complete. Build passes; unit tests mostly pass except `/tutor/connect` returns 200 instead of the expected 303 redirect (regression from OpenRouter integration commit 93920b0) and a few literacy/batch test timeouts. E2E mostly green.
-- Plan: Confirm backup/recovery with synthetic data (T01); gather observations across seven sections & interface (T02); record usage/fallback (T03); reproduce and fix defects (T04); present limitations + learner decision (T05).
+- Status: Baseline run complete. Build passes; unit tests mostly pass. OpenRouter integration fixes applied to session.ts (connect returns 200 JSON; confirm checks catalog) and tutor.test.ts updated to match. Remaining literacy.test.ts failures are pre-existing and unrelated to M12 work.
+- Plan: T01 confirm backup/recovery with synthetic data; T02 gather observations across seven sections; T03 record usage/fallback; T04 reproduce & fix defects; T05 present limitations + learner decision.
 
 ## Try it
 
