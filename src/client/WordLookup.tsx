@@ -20,11 +20,19 @@ export function WordLookup({word}:{word?:string}={}){
   useEffect(()=>write(word??''),[word])
   const matches=lookupEntries(query)
   useEffect(()=>{if(open)reference(matches.map(e=>e.id))},[open,query,reference])
+  // When the lookup button is clicked without a word, show a prompt instead of all entries.
+  const showPrompt=!word&&open
   return <>
-    <button ref={trigger} type="button" onClick={()=>{write(word??'');setOpen(true);dialog.current?.showModal()}}>{word?`Look up ${word}`:'Look up German word'}</button>
+    <button ref={trigger} type="button" onClick={()=>{const q=word??'';write(q);setOpen(true);dialog.current?.showModal()}}>{word?`Look up ${word}`:'Look up German word'}</button>
     <dialog ref={dialog} aria-label="Word lookup" onKeyDown={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dialog.current?.close();requestAnimationFrame(()=>trigger.current?.focus())}}} onClose={()=>{setOpen(false);requestAnimationFrame(()=>trigger.current?.focus())}}>
-      <label htmlFor={inputId}>German word</label><input className={styles.search} id={inputId} type="search" value={query} onChange={e=>write(e.target.value)}/>
-      {!matches.length&&<p>No prepared meaning for this word.</p>}
+      <label htmlFor={inputId}>German word</label>
+      <input className={styles.search} id={inputId} type="search" value={query} onChange={e=>write(e.target.value)} placeholder={showPrompt?'Type a German word to search':undefined}/>
+      {showPrompt&&<p>Type a German word to see matches.</p>}
+      {!matches.length&&!showPrompt&&<p>No prepared meaning for this word.</p>}
+      {matches.map(e=><section key={e.id}><h2><WordName entry={e}/></h2><p>{e.meaning} · {e.pos}</p>
+        <WordForms entry={e}/>
+      </section>)}
+      {showPrompt&&matches.length===lexicon.length&&<p>Type a German word to refine the list.</p>}
       {matches.map(e=><section key={e.id}><h2><WordName entry={e}/></h2><p>{e.meaning} · {e.pos}</p>
         <WordForms entry={e}/>
       </section>)}
