@@ -8,3 +8,5 @@ node_modules/
 /playwright-report/
 *.sqlite*
 %SystemDrive%/
+# Agent skills are local tooling, not project source
+/skills/
