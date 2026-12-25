@@ -4,8 +4,6 @@
 
 | ID | Date | Area | Type | Description | Status |
 |----|------|------|------|-------------|--------|
-| L3 | 2026-12-24 | Grammar | Bug | Term elements with class `_term_...` do not show/hide contents in order; clicking the cross button shows info for all clickable words. | Open |
-| L4 | 2026-12-24 | Navigation | Bug | Back to Overview button is missing on some section pages (only available on some). | Open |
 | L5 | 2026-12-24 | Vocabulary/Lookup | Suggestion | "Look up German word" button feels out of place and appears to do nothing useful. | Open |
 | L6 | 2026-12-24 | Grammar | Question | Open question: is this how checking is done in Goethe exams? | Open |
 | L10 | 2026-12-24 | Vocabulary | UI/UX | Revision page (review mode) has no "Back to overview" button — only Mark complete / Mark unfinished. | Open |
@@ -19,8 +17,10 @@
 
 | ID | Date Fixed | Fix | Commit |
 |----|-----------|-----|--------|
-| L7 | 2026-12-24 | Removed readOnly from the revision textarea so learners can edit answers after reveal. | e7da0ee |
 | L1 | 2026-12-24 | Reset revealed on mount in review mode so revision pages start hidden and unassisted. | 93ad759 |
 | L2 | 2026-12-24 | Relaxed strict answer checking: revealed no longer auto-marks attempts assisted in production mode; review-mode reveals still count as assisted so they never close an interval. | 6f4f5cc, 507dae4 |
+| L3 | 2026-12-24 | Term filter changed to match term name only; clicking a term now shows ONLY that term's info, not terms whose descriptions contain the word. | — |
+| L4 | 2026-12-24 | Added "Back to overview" button to Vocabulary/Revision/Literacy/Reading/Listening sections and Revision warm-up area. | — |
+| L7 | 2026-12-24 | Removed readOnly from the revision textarea so learners can edit answers after reveal. | e7da0ee |
 | L8 | 2026-12-24 | Counters no longer show "0 correct of 0 attempts" when previous answers exist; stale revealed state no longer marks attempts assisted in production mode. | 93ad759, 507dae4 |
 | L9 | 2026-12-24 | Reveal no longer auto-fires on page load for revision sets; revealed state is reset on mount in review mode. | 93ad759 |
