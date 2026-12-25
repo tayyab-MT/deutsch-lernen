@@ -6,7 +6,6 @@
 |----|------|------|------|-------------|--------|
 | L5 | 2026-12-24 | Vocabulary/Lookup | Suggestion | "Look up German word" button feels out of place and appears to do nothing useful. | Open |
 | L6 | 2026-12-24 | Grammar | Question | Open question: is this how checking is done in Goethe exams? | Open |
-| L10 | 2026-12-24 | Vocabulary | UI/UX | Revision page (review mode) has no "Back to overview" button — only Mark complete / Mark unfinished. | Open |
 | L11 | 2026-12-24 | Vocabulary/Lookup | UI/UX | "Look up German word" button has no visible feedback or obvious next step after clicking. | Open |
 | L12 | 2026-12-24 | Vocabulary | UI/UX | "Check vocabulary set" button is disabled until all three drafts are non-empty, but no hint which fields are empty. | Open |
 | L13 | 2026-12-24 | Files | Files not needed anymore | test-results/ SQLite DB files and backup JSONs are generated test artifacts, not source. | Open |
@@ -24,3 +23,4 @@
 | L7 | 2026-12-24 | Removed readOnly from the revision textarea so learners can edit answers after reveal. | e7da0ee |
 | L8 | 2026-12-24 | Counters no longer show "0 correct of 0 attempts" when previous answers exist; stale revealed state no longer marks attempts assisted in production mode. | 93ad759, 507dae4 |
 | L9 | 2026-12-24 | Reveal no longer auto-fires on page load for revision sets; revealed state is reset on mount in review mode. | 93ad759 |
+| L10 | 2026-12-24 | Revision page (review mode) has no "Back to overview" button — only Mark complete / Mark unfinished. Resolved by L4 fix. | Fixed |
