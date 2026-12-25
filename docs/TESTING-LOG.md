@@ -5,7 +5,6 @@
 | ID | Date | Area | Type | Description | Status |
 |----|------|------|------|-------------|--------|
 | L5 | 2026-12-24 | Vocabulary/Lookup | UI/UX | "Look up German word" button feels out of place, does nothing useful, and gives no visible feedback or obvious next step after clicking. | Open |
-| L6 | 2026-12-24 | Grammar | Question | Open question: is checking/grading as strict in real life (Goethe exams) as on this app? Example: answers close but not marked correct — "job application" / "interview" / "experience" marked Assisted instead of Correct. If real checking is equally strict, L6 is not a bug. | Open |
 | L12 | 2026-12-24 | Vocabulary | UI/UX | "Check vocabulary set" button is disabled until all three drafts are non-empty, but no hint which fields are empty. | Open |
 
 ## Fixed
