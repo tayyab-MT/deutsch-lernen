@@ -85,7 +85,6 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <div className={styles.brand}>{config.app.name}</div>
       <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
       <button onClick={()=>{targetQuestion(null);showSkills(!skills)}}>Mistakes and skill progress</button>
-      <div className={styles.label}>Day {study.day}</div>
       <details>
         <summary>Day {study.day}</summary>
         {ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
