@@ -88,7 +88,10 @@ export function Vocabulary({study,change,review=false,back}: {study:Study,change
           {state.revealed.includes(e.id)&&!submitted&&<p>{state.direction==='recognition'?e.meaning:e.word} · Assisted</p>}
           {submitted&&<p>{result(e.id)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word} · {result(e.id)?.assisted?'Assisted':'Independent'}</p>}
         </div>)}
-        {!submitted&&<button className={styles.primary} disabled={group.some(e=>!state.drafts[e.id]?.trim())}>Check vocabulary set</button>}
+        {!submitted&&<>
+        <button className={styles.primary} disabled={group.some(e=>!state.drafts[e.id]?.trim())}>Check vocabulary set</button>
+        {group.some(e=>!state.drafts[e.id]?.trim())&&<p className={styles.hint}>Enter a meaning for each word before checking</p>}
+      </>}
       </form>
       {submitted&&<div role="status">Set checked. {group.filter(e=>result(e.id)?.correct).length} of {group.length} correct.</div>}
       {submitted&&<button onClick={()=>start(active.mode,true)}>Next recall set</button>}
