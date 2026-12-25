@@ -27,6 +27,15 @@ Self-paced German for one learner. Desktop web, local Windows launcher, Day 1 pi
 - Follow project skills when applicable. Use agreed public test boundaries for meaningful checks; reproduce consequential bugs first. Routine UI changes need no compulsory test-first cycle. Follow TypeScript conventions in `src/` and existing ES modules in `poc/`. Keep the experiment working.
 - Record accepted product changes in the PRD, terms in the glossary, cross-cutting technical facts in architecture, visual rules in the design system and durable trade-offs in ADRs. Update affected specs and tests. Put delivery order in ROADMAP, task state in the relevant checklist and the current handoff in PROGRESS. Never copy a status log into every document.
 
+## Git workflow
+- Never commit directly to `main` for feature or bug work.
+- Start each task from an up‑to‑date `main`: `git switch main && git pull`.
+- Create a topic branch: `git switch -c feature/<short-name>` or `git switch -c bugfix/<short-name>`.
+- Commit focused commits on the topic branch.
+- Push the branch: `git push -u origin <branch>`.
+- Open a pull request: `gh pr create --base main --head <branch> --title "<title>" --body "<body>"`; merge only after checks pass: `gh pr merge <branch> --merge`.
+- Delete the merged branch with `git branch -d <branch>` and `git push origin --delete <branch>`; update local `main` with `git switch main && git pull`.
+
 ## Agent skills
 
 ### Issue tracker
