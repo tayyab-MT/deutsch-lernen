@@ -6,7 +6,7 @@
 
 ## Starting points
 
-Read [ADR 0002](../../docs/adr/0002-chatgpt-integration.md), [experiment](../../poc/README.md), [adapter](../../poc/plan.mjs), [provider tests](../../poc/test.mjs), [sign-in tests](../../poc/auth.test.mjs) and [local HTTP tests](../../poc/local.test.mjs). Recheck [local integration](https://developers.openai.com/siwc/token-sharing-open-source/), [models and inference](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference) and [usage controls](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites) before live use.
+Read [ADR 0002](../../docs/adr/0002-openrouter-integration.md), [experiment](../../poc/README.md), [adapter](../../poc/plan.mjs), [provider tests](../../poc/test.mjs), [sign-in tests](../../poc/auth.test.mjs) and [local HTTP tests](../../poc/local.test.mjs). Recheck [local integration](https://developers.openai.com/siwc/token-sharing-open-source/), [models and inference](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference) and [usage controls](https://help.openai.com/en/articles/20001542-using-your-chatgpt-plan-in-other-apps-and-sites) before live use.
 
 The experiment runs its own server, sends a fixed sample and permits one check per sign-in. Keep it runnable. Reuse its tested protocol behaviour behind a typed server adapter. Do not start a second listener inside Deutsch or reuse the sample prompt for learner data.
 

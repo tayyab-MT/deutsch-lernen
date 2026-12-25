@@ -91,7 +91,7 @@ The learner will spend $0 beyond their existing ChatGPT Plus subscription. No pa
 - Use scrollable lessons with collapsible sections and embedded exercises. A collapsible tutor panel should answer questions in context without leaving the lesson. Relevant context includes the lesson, answers, mistakes and learning history. Decide separately how much to send with each request.
 - Send only relevant context such as the objective, lesson excerpt, question, answer, recent attempts and summarised weaknesses. Keep the full learning history local.
 - Keep the owner-set app limit at the configured recommendation initially. Group feedback by question set where appropriate, offer expandable explanations and avoid unnecessary background requests. Track requests and available usage information during the pilot. Preserve answers awaiting feedback at quota limits.
-- The feasibility test covers one correction of three sentences. Model availability must be verified. The app cannot inspect the owner’s spending settings. See [ADR 0002](adr/0002-chatgpt-integration.md).
+- The feasibility test covers one correction of three sentences. Model availability must be verified. The app cannot inspect the owner’s spending settings. See [ADR 0002](adr/0002-openrouter-integration.md).
 
 ## P10 · Storage and recovery
 

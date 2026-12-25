@@ -10,7 +10,7 @@ Start-Deutsch.cmd → npm run build → Node loopback server
                                          ├─ built static assets → browser
                                          └─ SQLite + backup files
 React workspace → shared grading rules → study snapshot → local HTTP → storage
-Start-Practice.cmd → separate proof of concept → ChatGPT sign-in and test
+separate proof of concept → OpenRouter sign-in and test
 ```
 
 | Responsibility | Read first | Boundary |
@@ -53,7 +53,7 @@ These are implementation guidance for future milestones. Actual interfaces above
 
 ## Engineering checks
 
-See [verification](VERIFICATION.md) and [agent workflow](../AGENTS.md). Update this file when a planned boundary ships. Capture hard-to-reverse trade-offs in [ADRs](adr/0002-chatgpt-integration.md).
+See [verification](VERIFICATION.md) and [agent workflow](../AGENTS.md). Update this file when a planned boundary ships. Capture hard-to-reverse trade-offs in [ADR 0002](adr/0002-openrouter-integration.md).
 
 ## Writing, speaking and assessment batch
 

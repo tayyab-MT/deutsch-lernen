@@ -2,7 +2,7 @@
 
 Accepted. A tutor model change previously required coordinated changes across the provider, labels and instructions.
 
-Both Node launchers and the browser import [one TypeScript module](../../src/shared/config.ts). It derives labels and validates settings on import. The server checks the account catalog separately. The usage percentage is advice. Only the owner can apply it in ChatGPT.
+Both Node launchers and the browser import [one TypeScript module](../../src/shared/config.ts). It derives labels and validates settings on import. The server checks the account catalog separately. The usage percentage is advice. Only the owner can apply it in OpenRouter.
 
 The browser can read every value. Keep credentials, account identifiers and installation records outside this module. Keep database paths, backup format IDs and launcher filenames stable across display name changes.
 

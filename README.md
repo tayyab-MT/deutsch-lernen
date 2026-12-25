@@ -64,7 +64,7 @@ Start with [current progress](docs/PROGRESS.md) or browse [all 13 milestones](do
 | Who is this for and what should it do? | [Product requirements](docs/PRD.md) · [Day 1 pilot](specs/000-pilot/spec.md) · [Material brief](docs/content/day-1.md) |
 | What do learning terms mean? | [Glossary](GLOSSARY.md) |
 | How does the app work? | [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/design/design-system.md) |
-| Why local storage and ChatGPT? | [Storage decision](docs/adr/0001-local-first.md) · [Tutor decision](docs/adr/0002-chatgpt-integration.md) |
+| Why local storage and OpenRouter? | [Storage decision](docs/adr/0001-local-first.md) · [Tutor decision](docs/adr/0002-openrouter-integration.md) |
 | How do I verify a change? | [Test and review guide](docs/VERIFICATION.md) |
 | How should an agent work here? | [Agent instructions](AGENTS.md) · [Project skills](skills/) |
 

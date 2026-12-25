@@ -4,7 +4,7 @@ A single local test of automatic German feedback using a ChatGPT plan. Requires 
 
 ## Run on Windows
 
-1. Double-click `Start-Practice.cmd` in the project root. Keep the terminal open. If needed, use the private local link printed there in the same browser throughout.
+1. Run `node poc/server.mjs --open` from the project root. Keep the terminal open. If needed, use the private local link printed there in the same browser throughout.
 2. Select **Continue with ChatGPT** and approve plan access for Deutsch Practice using your Plus account.
 3. Before grading, open [ChatGPT Usage](https://chatgpt.com/settings/usage). Turn off app credit usage and automatic credit purchases. Set the app limit below 100% if available. If you cannot confirm a credit block, stop before submitting.
 4. Confirm the settings in the app and click **Check three sentences**. The app looks up the account catalog and requests one correction with the [configured model and effort](../src/shared/config.ts) only. It stops on missing access, an error or a limit. No automatic retries or alternate models.
