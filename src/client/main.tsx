@@ -85,18 +85,20 @@ function Workspace({initial,progress}:{initial:Preferences,progress:Progress}) {
       <div className={styles.brand}>{config.app.name}</div>
       <button aria-current={section===null?'page':undefined} onClick={()=>select(null)}>Today</button>
       <button onClick={()=>{targetQuestion(null);showSkills(!skills)}}>Mistakes and skill progress</button>
-      <div className={styles.label}>Day {study.day}</div>
-      {ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
+      <details>
+        <summary>Day {study.day}</summary>
+        {ids.map(id=><button key={id} aria-current={section===id?'page':undefined} onClick={()=>select(id)}>{title(id)}</button>)}
+      </details>
       <footer>Course preview</footer>
     </nav>
     <Handle side="left" value={preferences.left} change={left=>update({left})}/></>}
     <main onFocus={e=>{if(e.target instanceof HTMLInputElement && e.target.lang==='de') answer.current=e.target}}>
       <header>
-        {!focus && <button aria-expanded={nav} onClick={()=>update({navigation:!nav})}>{nav?'Hide menu':'Show menu'}</button>}
+        {!focus && <button aria-expanded={nav} onClick={()=>update({navigation:!nav})}>{nav?'←':'→'}</button>}
         <span className={styles.spacer}/>
         <button onClick={()=>setFocus(!focus)}>{focus?'Exit focus':'Focus'}</button>
-        {!focus && <button aria-expanded={tutor} onClick={()=>{update({tutor:!tutor});if(tutor) answer.current?.focus()}}>Tutor</button>}
         <button onClick={()=>dialog.current?.showModal()}>Settings</button>
+        {!focus && <button aria-expanded={tutor} onClick={()=>{update({tutor:!tutor});if(tutor) answer.current?.focus()}}>Tutor</button>}
       </header>
       <SelectQuestion.Provider value={ref=>{
         targetQuestion(ref)

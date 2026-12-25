@@ -32,8 +32,7 @@ export function Literacy({id,study,change,back}: {id:'reading'|'listening',study
     if(!quote.trim()||quote.length>2000)return report('Select a short nonempty phrase.')
     save({...state,pendingNote:{start,end:start+quote.length,quote,text:note}});report('Selection captured. Add a private note or save a highlight.')
   }
-  return <WordReferences.Provider value={ids=>{const next=referenceEntries(study,ids);if(next!==study)change(next)}}><article>
-    <h1>{activity.title}</h1>
+  return <WordReferences.Provider value={ids=>{const next=referenceEntries(study,ids);if(next!==study)change(next)}}><article><div className={styles.bread}><button onClick={back}>Day 1</button> · {id==='reading'?'Reading':'Listening'}</div><h1>{activity.title}</h1>
     <details><summary>Sources and access</summary>{sources.filter(s=>listening?s.id!=='profile':s.id==='profile').map(s=><section key={s.id}><h2>{s.title} · {s.level}</h2><p>{s.access} · Reviewed {s.reviewDate}</p><p>{s.rights}</p><p>Transcript: {s.transcript}. Fallback: {s.fallback}.</p></section>)}</details>
     {study.sections[id]?.draft&&<details><summary>Your earlier {id} draft</summary><p>{study.sections[id]!.draft}</p></details>}
     {listening&&<>
@@ -61,7 +60,7 @@ export function Literacy({id,study,change,back}: {id:'reading'|'listening',study
       </div>)}
       {!submitted&&<button className={styles.primary} disabled={set.questions.some(q=>editing(state.lesson,q.id)&&!state.lesson.drafts[q.id]?.trim())}>Check answers</button>}
       {submitted&&<><p role="status">Set checked.</p><button type="button" onClick={()=>save({...state,lesson:retry(state.lesson,set.questions.map(q=>q.id))})}>Retry missed</button></>}
-       {back && <button onClick={back}>Back to overview</button>}
+
     </form>}
     <button onClick={()=>{const entry=study.sections[id]??{draft:'',complete:false};change({...study,sections:{...study.sections,[id]:{...entry,complete:!entry.complete}}})}}>{study.sections[id]?.complete?'Mark unfinished':'Mark complete'}</button>
   </article></WordReferences.Provider>

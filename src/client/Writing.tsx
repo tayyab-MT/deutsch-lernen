@@ -38,7 +38,7 @@ export function Writing({study,change,learner,back}:{study:Study,change:(s:Study
       }
     }catch{report(controller.signal.aborted?'Feedback cancelled. Revision retained.':'Feedback failed. Revision retained; retry manually.')}finally{running.current=null;setBusy(false)}
   }
-  return <article><h1>Write to a recruiter</h1><p>{prompt.prompt}</p>
+  return <article><div className={styles.bread}><button onClick={back}>Day 1</button> · Writing</div><h1>Write to a recruiter</h1><p>{prompt.prompt}</p>
     <label htmlFor="draft">Your draft</label><textarea id="draft" lang="de" rows={10} value={writing.draft} onChange={e=>change({...study,writing:{...writing,draft:e.target.value},sections:{...study.sections,writing:{draft:study.sections.writing?.draft??'',complete:false}}})}/>
     <p>{writing.draft.trim()?writing.draft.trim().split(/\s+/u).length:0} words · Limit {writingLimit} characters. {writing.draft.length>writingLimit?'Over limit: copy or shorten your text before saving/submitting.':''}</p>
     <details><summary>Independent self-check</summary><ul>{prompt.checklist.map(item=><li key={item}>{item}</li>)}</ul></details>
@@ -51,6 +51,6 @@ export function Writing({study,change,learner,back}:{study:Study,change:(s:Study
       {feedback.data.issues.map((issue,i)=><div key={i}><p>{issue.kind==='purpose'?'Task purpose':'Language'} · {issue.start===null?'Unanchored suggestion':`Characters ${issue.start+1}–${issue.end}`}</p><p><mark>{issue.quote}</mark> → {issue.replacement}</p><p>{issue.explanation}</p></div>)}
       <h2>Natural alternatives</h2>{feedback.data.alternatives.map((s,i)=><p key={i}>{s}</p>)}<h2>Useful vocabulary</h2>{feedback.data.vocabulary.map((s,i)=><p key={i}>{s}</p>)}<p>Unofficial estimate: {feedback.data.level??'Insufficient evidence'}. Not a certified level or mastery score.</p>
     </section>}
-    <p role="status">{notice}</p><button onClick={()=>change({...study,writing,sections:{...study.sections,writing:{draft:study.sections.writing?.draft??'',complete:!study.sections.writing?.complete}}})}>{study.sections.writing?.complete?'Mark unfinished':'Mark complete'}</button><button onClick={back}>Back to overview</button>
+    <p role="status">{notice}</p><button onClick={()=>change({...study,writing,sections:{...study.sections,writing:{draft:study.sections.writing?.draft??'',complete:!study.sections.writing?.complete}}})}>{study.sections.writing?.complete?'Mark unfinished':'Mark complete'}</button>
   </article>
 }

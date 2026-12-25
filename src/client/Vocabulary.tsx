@@ -54,8 +54,7 @@ export function Vocabulary({study,change,review=false,back}: {study:Study,change
     save({...state,set:crypto.randomUUID(),selected:ids[0],drafts:{},revealed,active:{ids,review,mode},direction:mode==='context'?'recognition':state.direction})
     browse(false)
   }
-  return <article>
-    <h1>{review?'Revision':'Vocabulary'}</h1>
+  return <article><div className={styles.bread}><button onClick={back}>Day 1</button> · {review?'Revision':'Vocabulary'}</div><h1>{review?'Revision':'Vocabulary'}</h1>
     {earlier&&<details><summary>Your earlier {section} draft</summary><p>{earlier}</p></details>}
     <p>{review?'Reviews follow study days.':'30 words and phrases for introductions.'} No audio is available yet. These exercises use text.</p>
     {!active&&<>
@@ -99,7 +98,6 @@ export function Vocabulary({study,change,review=false,back}: {study:Study,change
     </>}
     <p>Independent recognition · {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted&&a.correct).length} correct of {state.attempts.filter(a=>a.direction==='recognition'&&!a.assisted).length} attempts</p>
     <p>Independent production · {state.attempts.filter(a=>a.direction==='production'&&!a.assisted&&a.correct).length} correct of {state.attempts.filter(a=>a.direction==='production'&&!a.assisted).length} attempts</p>
-    {back && <button onClick={back}>Back to overview</button>}
     <details onToggle={e=>{if(e.currentTarget.open){const next=referenceEntries(study,state.attempts.map(a=>a.entry));if(next!==study)change(next)}}}><summary>Previous answers</summary>{state.attempts.map(a=><p key={a.id}>{a.answer} · {a.correct?'Correct':'Review'} · {a.assisted?'Assisted':'Independent'}</p>)}</details>
     <button onClick={()=>{const section=review?'revision':'vocabulary';const entry=study.sections[section]??{draft:'',complete:false};change({...study,sections:{...study.sections,[section]:{...entry,complete:!entry.complete}}})}}>{study.sections[review?'revision':'vocabulary']?.complete?'Mark unfinished':'Mark complete'}</button>
   </article>

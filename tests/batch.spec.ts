@@ -31,7 +31,7 @@ test('integrate writing, independent speaking and resumable diagnostic with no m
     await page.getByLabel('Speaking task').selectOption('introduction');await expect(page.getByRole('button',{name:'Mark task unfinished'})).toBeVisible()
     await click('Today');await click('Diagnostic and assessment');await expect(page.getByLabel('Ich ___ Sam.',{exact:true})).toHaveValue('bi')
     await click('Preview proposed allocation');await expect(page.getByText('Total: 300 minutes',{exact:true})).toBeVisible()
-    await click('Accept allocation');await click('Back to overview');await expect(page.getByText('Assessment · 45 min · Total with sections: 300 min',{exact:true})).toBeVisible()
+    await click('Accept allocation');await expect(page.getByText('Assessment · 45 min · Total with sections: 300 min',{exact:true})).toBeVisible()
   }finally{await app.close()}
 })
 

@@ -122,7 +122,7 @@ export function Grammar({study,change,back}:{study:Study,change:(study:Study)=>v
   }
   return <article className={styles.lesson}>
     <div className={styles.line}>
-      <span>Day 1 / Grammar</span>
+      <div className={styles.bread}><button onClick={back}>Day 1</button> · Grammar</div>
       <select aria-label="Question set" value={set.id} onChange={e=>go(e.target.value)}>
         {sets.map((s,i)=><option key={s.id} value={s.id}>{i+1}. {s.title}{done(lesson,s)?' · Done':''}</option>)}
       </select>
@@ -146,7 +146,6 @@ export function Grammar({study,change,back}:{study:Study,change:(study:Study)=>v
       {complete && <p>Grammar complete. Use a pronoun, match sein or haben to it, and put the verb second in a statement. Mastery needs a later review.</p>}
     </div>}
     <div className={styles.line}>
-      <button onClick={back}>Back to overview</button>
       {index>0 && <button onClick={()=>go(sets[index-1].id)}>Previous set</button>}
       {index<sets.length-1 && <button className={styles.primary} onClick={()=>go(sets[index+1].id)}>Next set</button>}
     </div>
