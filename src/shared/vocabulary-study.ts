@@ -51,6 +51,16 @@ export function recallAnswer(entry: typeof lexicon[number], direction: 'recognit
   const candidates = entry.pos === 'noun' ? [entry.word] : [entry.word, ...(entry.forms?.aliases ?? [])]
   return candidates.some(candidate => normalize(answer) === normalize(candidate))
 }
+export function classifyRecall(entry: typeof lexicon[number], direction: 'recognition' | 'production', answer: string): 'exact' | 'close' | 'wrong' {
+  const candidates = direction === 'recognition'
+    ? [entry.meaning, entry.sense]
+    : [entry.word, ...(entry.forms?.aliases ?? [])]
+  const na = normalize(answer)
+  if (candidates.some(c => normalize(c) === na)) return 'exact'
+  if (candidates.some(c => normalize(c).includes(na) || na.includes(normalize(c)))) return 'close'
+  return 'wrong'
+}
+
 export function submitRecall(state: VocabularyState, ids: string[], day: number, set: string, review = false, referenced: string[] = []): VocabularyState {
   if (!ids.length || new Set(ids).size !== ids.length || ids.some(id => !known(id) || !state.drafts[id]?.trim())) return state
   const attempts = [...state.attempts], introduced = { ...state.introduced }, reviewed = { ...state.reviewed }, retryDue = { ...(state.retryDue ?? {}) }

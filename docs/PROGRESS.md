@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**Delivered through M11, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M11.1 (vocabulary grading alignment, specs authored) is planned but not started; M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
+**Delivered through M11, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M11.1 (vocabulary grading alignment) is in progress: `classifyRecall` helper added and unit-tested; vocabulary UI now renders an explanation line for incorrect answers; existing vocabulary suites still pass. M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
 
 ## Available
 
@@ -15,6 +15,7 @@
 
 - Production build passed.
 - Full Vitest suite: 52 checks passed; final integrated-state transfer fixture also rechecked.
+- M11.1 unit checks for `classifyRecall` (exact / close superset / close subset / wrong) pass; existing vocabulary suites (lexicon, storage) pass unchanged.
 - Full Chrome suite: 23 journeys passed, including prior milestones. Affected batch journeys passed again after review fixes. Both M7 browser journeys passed, including the added pending-note/restart/edit/delete check (24 distinct browser journeys verified overall).
 - One focused independent review covered provider and persistence risks. Six findings were fixed, including writing-request races, copied assessment answers, assistance and repeated time reservations. Final recheck reported no remaining findings.
 - No live provider requests or personal learner databases used. Live account/model eligibility remains an owner check; simulations establish application behaviour, not actual allowance or teaching quality. Launcher command chain is unchanged; no fresh-machine installation claim.

@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {lexicon} from '../shared/vocabulary.ts'
-import {emptyVocabulary,dueEntries,pendingRecall,recallResult,type VocabularyState,type RecallSet} from '../shared/vocabulary-study.ts'
+import {emptyVocabulary,dueEntries,pendingRecall,recallResult,classifyRecall,type VocabularyState,type RecallSet} from '../shared/vocabulary-study.ts'
 import {checkVocabulary,referenceEntries} from '../shared/skills.ts'
 import type {Study} from '../shared/study.ts'
 import {WordForms,WordName} from './WordLookup.tsx'
@@ -86,7 +86,7 @@ export function Vocabulary({study,change,review=false,back}: {study:Study,change
           <textarea id={'recall-'+e.id} maxLength={2000} value={state.drafts[e.id]??''} onChange={event=>save({...state,drafts:{...state.drafts,[e.id]:event.target.value}})}/>
           {!submitted&&<button type="button" onClick={()=>save({...state,revealed:[...new Set([...state.revealed,e.id])]})}>Reveal answer</button>}
           {state.revealed.includes(e.id)&&!submitted&&<p>{state.direction==='recognition'?e.meaning:e.word} · Assisted</p>}
-          {submitted&&<p>{result(e.id)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word} · {result(e.id)?.assisted?'Assisted':'Independent'}</p>}
+          {submitted&&<p>{result(e.id)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word} · {result(e.id)?.assisted?'Assisted':'Independent'}</p>}{!submitted&&!result(e.id)?.correct && <p>{result(e.id)?.correct?'Correct':'Review'} · {state.direction==='recognition'?e.meaning:e.word} · {result(e.id)?.assisted?'Assisted':'Independent'} · {classifyRecall(e, state.direction, state.drafts[e.id] ?? '')}</p>}
         </div>)}
         {!submitted&&<>
         <button className={styles.primary} disabled={group.some(e=>!state.drafts[e.id]?.trim())}>Check vocabulary set</button>
