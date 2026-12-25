@@ -1,6 +1,6 @@
-# Development checkpoint
+﻿# Development checkpoint
 
-**Delivered through M11.1, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5`, `e838ede`, `bcc9de2`, and `5a5526e` (M11.1). M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
+**Delivered through M11.1, with M7 local audio integration complete. Ready for learner feedback.** . M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
 
 ## Available
 

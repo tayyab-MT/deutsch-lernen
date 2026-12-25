@@ -10,7 +10,7 @@ Self-paced German for one learner. Desktop web, local Windows launcher, Day 1 pi
 4. Use [verification](docs/VERIFICATION.md) for test commands, evidence and completion rules. For authentication, model access or live testing read the [proof-of-concept guide](poc/README.md). Offline tests cannot establish live access.
 
 ## Guardrails
-
+- Never add Co-authored-by lines or any AI attribution to commit messages.
 - Every feature must cost $0 beyond existing ChatGPT Plus. No metered API keys, purchased credits, paid fallback or automatic upgrade. Keep independent practice usable at quota limits.
 - For the test and initial tutor integration, use only the model and effort in [shared configuration](src/shared/config.ts). Read app labels and usage recommendations there too. Keep secrets server-side. If unavailable, stop and explain. Never substitute a floating alias or a higher model.
 - Keep tokens, callback URLs, launch links and account identifiers out of logs, prompts, screenshots and commits. Leave `.local/`, personal PDFs and unrelated files alone.
