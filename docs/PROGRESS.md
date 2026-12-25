@@ -26,6 +26,12 @@ The approved German voice WAV has been downloaded from the existing AudioGen tas
 
 Listening offers original text fallback and an official external practice link. Text fallback is labelled and assisted, never independent listening evidence. Rights/access decisions are in `content/activities/sources.json`. This exception does not block the rest of the authorised delivery.
 
+## M12 · Learner evaluation
+
+- Tasks: M12-T01–T05 (see specs/012-evaluation/tasks.md).
+- Status: Baseline run complete. Build passes; unit tests mostly pass except `/tutor/connect` returns 200 instead of the expected 303 redirect (regression from OpenRouter integration commit 93920b0) and a few literacy/batch test timeouts. E2E mostly green.
+- Plan: Confirm backup/recovery with synthetic data (T01); gather observations across seven sections & interface (T02); record usage/fallback (T03); reproduce and fix defects (T04); present limitations + learner decision (T05).
+
 ## Try it
 
 Run Start-Deutsch.cmd. Try Writing: save a revision, edit, compare, and request feedback only after connecting OpenRouter. Try Speaking: complete a task, restart and undo. From Today open Diagnostic and assessment, pause/resume, inspect evidence and preview an allocation. Curriculum and Progress report are separate expandable views. All sections stay accessible independently.
