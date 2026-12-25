@@ -1,6 +1,6 @@
 # Development checkpoint
 
-**Delivered through M11, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5` and `e838ede`, based on `bcc9de2`. M11.1 (vocabulary grading alignment) is in progress: `classifyRecall` helper added and unit-tested; vocabulary UI now renders an explanation line for incorrect answers; existing vocabulary suites still pass. M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
+**Delivered through M11.1, with M7 local audio integration complete. Ready for learner feedback.** Implementation: `2171ac5`, `e838ede`, `bcc9de2`, and `5a5526e` (M11.1). M12 evaluation has not started. Preserve individual commits; never push without an explicit request.
 
 ## Available
 
