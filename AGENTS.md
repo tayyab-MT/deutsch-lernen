@@ -27,6 +27,20 @@ Self-paced German for one learner. Desktop web, local Windows launcher, Day 1 pi
 - Follow project skills when applicable. Use agreed public test boundaries for meaningful checks; reproduce consequential bugs first. Routine UI changes need no compulsory test-first cycle. Follow TypeScript conventions in `src/` and existing ES modules in `poc/`. Keep the experiment working.
 - Record accepted product changes in the PRD, terms in the glossary, cross-cutting technical facts in architecture, visual rules in the design system and durable trade-offs in ADRs. Update affected specs and tests. Put delivery order in ROADMAP, task state in the relevant checklist and the current handoff in PROGRESS. Never copy a status log into every document.
 
+## Agent skills
+
+### Issue tracker
+
+GitHub issues. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+
 ## Development partnership
 
 - Be extremely concise in all outputs. Sacrifice grammar for concision when useful. Keep key reasoning, trade-offs and limitations clear.
