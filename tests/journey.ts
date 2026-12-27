@@ -1,3 +1,4 @@
+import {authorize} from './authorize.ts'
 import {test as base, expect, type Page} from '@playwright/test'
 import {launch} from '../src/server/app.ts'
 
@@ -21,7 +22,8 @@ export const test=base.extend<{learner:Learner}>({
     const start=()=>launch(file,async()=>{throw Error('Offline practice')})
     let app=await start()
     async function open(){
-      await page.goto(app.link)
+      await authorize(page.context(),app)
+      await page.goto(app.origin)
       await expect(page.getByRole('button',{name:'Settings'})).toBeVisible()
     }
     try{
