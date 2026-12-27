@@ -1,60 +1,42 @@
 # Working on Deutsch
 
-Self-paced German for one learner. Desktop web, local Windows launcher, Day 1 pilot.
+Self-paced German for one learner. Desktop web with a local Windows launcher. Refine Day 1 only. Expansion needs a separate decision.
 
 ## Start here
 
-1. Read [PROGRESS](docs/PROGRESS.md) for the current checkpoint, holds and next task. Check `git status -sb` and recent commits. Planning documents do not authorise implementation.
-2. Follow the [roadmap](docs/ROADMAP.md) to the authorised milestone. Read its spec, plan and tasks. Work within the authorised batch, respecting dependencies without pausing between its milestones. If resuming, verify the first unchecked task against the tree.
-3. Read just the referenced [product requirements](docs/PRD.md), [glossary](GLOSSARY.md), [architecture](docs/ARCHITECTURE.md) and [UI rules](docs/design/design-system.md) relevant to the change. See [README](README.md) for setup.
-4. Use [verification](docs/VERIFICATION.md) for test commands, evidence and completion rules. For authentication, model access or live testing read the [proof-of-concept guide](poc/README.md). Offline tests cannot establish live access.
-
-## Guardrails
-- Never add Co-authored-by lines or any AI attribution to commit messages.
-- Sacrifice grammar for concision in chat outputs when useful. Keep key reasoning, trade-offs and limitations clear.
-- Every feature must cost $0. No metered API keys, purchased credits, paid fallback or automatic upgrade. Keep independent practice usable at quota limits.
-- For the test and initial tutor integration, use only the model and effort in [shared configuration](src/shared/config.ts). Read app labels and usage recommendations there too. Keep secrets server-side. If unavailable, stop and explain. Never substitute a floating alias or a higher model.
-- Keep tokens, callback URLs, launch links and account identifiers out of logs, prompts, screenshots and commits. Leave `.local/`, personal PDFs and unrelated files alone.
-- Preserve learner control. Calendar time cannot advance a study day or create overdue work. Save drafts and exercise progress. Never persist lesson scroll position or audio position.
-- Use standard Git from the project root. Check `git status --short` before staging and stage only intended files. Do not initialize, migrate, delete or publish history unless requested.
-- Leave sign-in and spending confirmation to the account owner. Keep automated tests offline with disposable learner data and simulated providers. No paid fallback, no substituted tutoring model.
-
-## Local workflow
-
-- Group independent design questions into numbered rounds with a recommendation for each. Accept exceptions when invited. Avoid reopening settled choices.
-- When a user names a project skill (plain, `/name` or `$name`), read `skills/<name>/SKILL.md`. Resolve its references locally and read any skills it calls. Project permissions still apply. Use `grill-with-docs` for the ongoing design interview when requested.
-- Local Markdown is the issue tracker. Each milestone’s `spec.md` defines behaviour, `plan.md` gives the approach and `tasks.md` holds ordered tickets. 
-- Test-first development and two-agent reviews are not mandatory for routine delivery. 
-- Follow project skills when applicable. Use agreed public test boundaries for meaningful checks; reproduce consequential bugs first. Routine UI changes need no compulsory test-first cycle. Follow TypeScript conventions and existing ES modules whereever necessary. Keep the experiment working.
-- Record accepted product changes in the PRD, terms in the glossary, cross-cutting technical facts in architecture, visual rules in the design system and durable trade-offs in ADRs. Update affected specs and tests. Put delivery order in ROADMAP, task state in the relevant checklist and the current handoff in PROGRESS. Never copy a status log into every document.
-
-## Git workflow
-- Never commit directly to `main` for feature or bug work.
-- Start each piece of work from an up‑to‑date `main`: `git switch main && git pull`.
-- Create a **topic branch** for the work you’re doing – it may cover multiple tasks, the whole feature, the whole milestone, or a batch of fixes:
-  `git switch -c feature/<short-name>` or `git switch -c bugfix/<short-name>`.
-- Commit focused changes on that topic branch.
-- Push the branch: `git push -u origin <branch>`.
-- Open a pull request: `gh pr create --base main --head <branch> --title "<title>" --body "<body>"`; merge only after checks pass: `gh pr merge <branch> --merge`.
-- After the pull request is merged: `git switch main && git pull`.
-- Delete the merged branch locally and on GitHub: `git branch -d <branch>` then `git push origin --delete <branch>`.
+1. Check `git status -sb` and recent commits. Read the approved GitHub issue, comments, parent spec and dependencies. Verify the current tree before resuming. GitHub Issues alone tracks active specs, tickets and status. [Archived records](docs/archive/README.md) are historical. Never maintain parallel local checklists.
+2. Follow [Workflow](docs/WORKFLOW.md) and [Verification](docs/VERIFICATION.md). Planning and labels never authorise implementation. Stay within the approved scope and proceed autonomously in dependency order.
+3. Read relevant [requirements](docs/PRD.md), [architecture](docs/ARCHITECTURE.md) and [UI rules](docs/design/design-system.md). See [setup](README.md) and the [proof of concept](poc/README.md) for access and live checks.
 
 ## Agent skills
 
+For named skills read `~/.agents/skills/<name>/SKILL.md`, its references and called skills. Project permissions still apply.
+
 ### Issue tracker
 
-GitHub issues. See `docs/agents/issue-tracker.md`.
+Follow the [GitHub Issues conventions](docs/agents/issue-tracker.md).
 
 ### Triage labels
 
-Default triage labels (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+Use the [five default triage labels](docs/agents/triage-labels.md).
 
 ### Domain docs
 
-Single-context: `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Follow the [single-context guidance](docs/agents/domain.md) for the glossary and decisions.
 
-## Development partnership
+## Delivery
 
-- Work autonomously across an agreed batch of milestones. Record its scope in PROGRESS before coding; follow dependencies and demonstrate the integrated batch before waiting for feedback. Planning alone never authorises all remaining milestones.
-- Explain what is changing, how the pieces work together, why important choices were made, alternatives considered and trade-offs in plain language. Give short updates as work progresses. Flag consequential decisions before committing to them. Respect all required approvals.
-- At each batch delivery show what the learner can try, what passed, what remains uncertain and what comes next. Keep the checklist and progress checkpoint current. Use the local Markdown workflow, small commits and short-lived branches. Run affected checks during development, then one combined final verification and one focused review before merging. Repeat only checks affected by later changes. Add independent review for authentication, spending controls or data-loss risks. 
+- Group independent design questions into numbered rounds with recommendations. Respect settled choices. Give concise updates, explain trade-offs and flag consequential decisions before committing to them.
+- Use standard Git from the project root. Start new work from updated `main`. Never commit directly to `main`. Use `/implement` on a topic branch for one small issue. For an approved whole spec use `/implement-spec` on an integration branch with isolated ticket branches and worktrees. Integrate dependencies before starting dependent tickets.
+- For every feature or fix use strict TDD. Write one failing test, observe the intended failure, make the minimum change to pass, then repeat. Refactor during review with passing tests. Standing approval covers only browser journeys, public domain functions, storage operations and server endpoints. Ask before adding another boundary.
+- Follow existing TypeScript and ES module conventions. Update affected tests and durable docs. Put product decisions in the PRD, terms in the glossary, cross-cutting facts in architecture, visual rules in the design system and durable trade-offs in ADRs.
+- Check `git status --short` before staging only intended files. Make focused commits. No Co-authored-by lines or AI attribution. Preserve unrelated work and history.
+- Once implementation is authorised, commit, push and open the PR autonomously. Resolve issues through the PR. Run affected checks, combined verification and focused code review. Add independent review for authentication, spending controls or data-loss risks. Fix findings and recheck affected behaviour. Report what to try, results, uncertainties and next steps.
+- Require passing checks and explicit user approval for each PR merge. After merge, update `main` and clean up merged branches locally and remotely and any remaining task worktrees.
+
+## Learner safety
+
+- Every feature must cost $0. No metered keys, purchased credits, paid fallback or automatic upgrade. Independent practice must work at quota limits. Leave sign-in and spending confirmation to the owner.
+- Use only [shared configuration](src/shared/config.ts) for tutor model, effort, labels and usage guidance. If unavailable, stop and explain. Never substitute another model or alias. Keep secrets server-side.
+- Keep tokens, callback URLs, launch links and account identifiers out of logs, prompts, screenshots and commits. Leave `.local/`, personal PDFs and unrelated files alone. Automate offline with disposable learner data and simulated providers. Offline checks cannot establish live access.
+- Calendar time cannot advance a study day or create overdue work. Save drafts and exercise progress. Never persist lesson scroll or audio position.
