@@ -26,6 +26,8 @@ local tutor session → shared provider adapter → OpenRouter
 
 ### Shared settings
 
+The workspace launcher resolves the project `.env` relative to the server module. Connect reads only `OPENROUTER_API_KEY` into the local session. The first explicit inference sends the credential. Connect skips remote validation and catalog discovery. The adapter rejects every route except `openrouter/free` and disallows redirects. A 401 or 403 clears the session and leaves pending work for manual retry.
+
 Both launchers use [shared configuration](../src/shared/config.ts). See [ADR 0003](adr/0003-shared-config.md) for validation, privacy and stable storage identifiers.
 
 ### Current local protocol

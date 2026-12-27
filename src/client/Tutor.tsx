@@ -6,19 +6,18 @@ import styles from './workspace.module.css'
 
 const messages:Record<string,string>={
   invalidResponse:'Incomplete or unexpected response. No feedback applied.',
-  guard:'Already ready – no extra confirmation needed.',
   busy:'Another request is running.',
   stale:'Exercise changed. Request stopped.',
   cancelled:'Request cancelled.',
   timeout:'Request timed out. Check your connection before retrying.',
-  denied:'OpenRouter API key not configured.',
-  invalid:'Could not verify OpenRouter access.',
+  denied:'Add OPENROUTER_API_KEY to .env and reconnect.',
+  invalid:'OpenRouter rejected access. Check your key in .env and reconnect.',
   expired:'OpenRouter access expired. Restart the app.',
   offline:'Cannot reach OpenRouter. Check your connection.',
   quota:'Allowance reached. Continue independently.',
   model:tutorLabel+' unavailable. No other model will be used.'
 }
-const initial={connected:false,confirmed:false,error:'',connecting:false}
+const initial={connected:false,error:''}
 export function Tutor({visible,learner,target,clear,section}:{section:string|null,target:Target|null,clear:()=>void,visible:boolean,learner:ReturnType<typeof useStudy>}){
   const {study,busy:saving,change,version,current}=learner
   const data=study.tutor??emptyTutor
@@ -43,7 +42,7 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
   }
   useLayoutEffect(invalidate,[target?.question,target?.attempt,section,study.lesson,study.day,study.sections])
   async function ask(item:Pending){
-    if(running.current||saving||!confirmed) return
+    if(running.current||saving||!connected) return
     const controller=new AbortController()
     running.current=controller
     setBusy(true)
@@ -66,7 +65,11 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
         usage(result.tokens)
         void change({...next,tutor:{...tutor,pending:null,completed:tutor.completed+1}})
       }else{
-        report(messages[result.error]??messages.invalidResponse)
+        if(result.error==='invalid'||result.error==='model'){
+          setStatus({...initial,error:result.error})
+        }else{
+          report(messages[result.error]??messages.invalidResponse)
+        }
         void change({...next,tutor:{...tutor,failed:tutor.failed+1}})
       }
     }catch{
@@ -78,7 +81,7 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
   }
   const [status,setStatus]=useState(initial)
   const [working,work]=useState(false)
-  const {connected,confirmed,connecting,error}=status
+  const {connected,error}=status
   useEffect(()=>{
     if(!visible||working) return
     let active=true
@@ -96,30 +99,31 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
     return ()=>{active=false;clearInterval(timer)}
   },[visible,working,connected])
   async function action(path:string){
+    report('')
     if(path==='disconnect') invalidate()
     work(true)
     try{
-      const response=await fetch('/tutor/'+path,{method:'POST',body:JSON.stringify({blocked:true})})
+      const response=await fetch('/tutor/'+path,{method:'POST'})
       setStatus(await response.json())
     }catch{setStatus({...initial,error:'offline'})}
     finally{work(false)}
   }
   return <>
     <h2 tabIndex={-1}>Tutor</h2>
-    <p>{confirmed?'Ready · '+tutorLabel:connected?'Connected · OpenRouter':connecting?'Connecting…':'Disconnected'}</p>
+    <p>{connected?tutorLabel+' · Configured':'Disconnected'}</p>
     {error && <p role="alert">{messages[error]}</p>}
-    {!connected && !connecting && <button className={styles.primary} disabled={saving||working} onClick={()=>void action('connect')}>Connect OpenRouter</button>}
+    {!connected && <button className={styles.primary} disabled={saving||working} onClick={()=>void action('connect')}>Connect OpenRouter</button>}
     <p>Grammar checks run locally.</p>
     {connected && <p><a href={config.usage.url} target="_blank" rel="noreferrer">OpenRouter dashboard</a> · This app uses your OpenRouter key ({config.app.name} cannot verify billing).</p>}
     {exercise&&<p>{exercise.prompt}{original&&<><br/>Attempt {(selected?.attempt??0)+1} · {original}</>}</p>}
     {feedback&&<output>{feedback}</output>}
     {busy?<p>Asking tutor… <button onClick={invalidate}>Cancel request</button></p>:pending?<div>
       <p>Waiting · {pending.text||'Answer review'}</p>
-      {pending.intent==='writing'?<p>Open Writing to retry this frozen revision.</p>:<button disabled={!confirmed||saving} onClick={()=>void ask({...pending,id:crypto.randomUUID()})}>Retry request</button>}
+      {pending.intent==='writing'?<p>Open Writing to retry this frozen revision.</p>:<button disabled={!connected||saving} onClick={()=>void ask({...pending,id:crypto.randomUUID()})}>Retry request</button>}
       <button disabled={saving} onClick={()=>void change({...study,tutor:{...data,pending:null}})}>Dismiss request</button>
-    </div>:confirmed&&original&&!feedback?<><button disabled={saving} className={styles.primary}
+    </div>:connected&&original&&!feedback?<><button disabled={saving} className={styles.primary}
       onClick={()=>void ask({intent:'review',target,text:'',id:crypto.randomUUID()})}>Send review</button>
-      <button onClick={clear}>Clear selection</button></>:confirmed&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target:selected,id:crypto.randomUUID()})}}>
+      <button onClick={clear}>Clear selection</button></>:connected&&<form onSubmit={e=>{e.preventDefault();void ask({intent:'question',text,target:selected,id:crypto.randomUUID()})}}>
       <label htmlFor="question">Ask about German</label>
       <textarea id="question" maxLength={2000} value={text} onChange={e=>void change({...study,tutor:{...data,draft:e.target.value}})}/>
       <button className={styles.primary} disabled={saving||!text.trim()}>Ask tutor</button>
@@ -130,6 +134,6 @@ export function Tutor({visible,learner,target,clear,section}:{section:string|nul
       {data.started>data.completed+data.failed&&<p>{data.started-data.completed-data.failed} in progress or interrupted</p>}
     </>}
     {tokens!==undefined&&<p>Last reply · {tokens} tokens</p>}
-    {(connected||connecting)&&<button onClick={()=>void action('disconnect')}>{connecting?'Cancel':'Disconnect OpenRouter'}</button>}
+    {connected&&<button onClick={()=>void action('disconnect')}>Disconnect OpenRouter</button>}
   </>
 }

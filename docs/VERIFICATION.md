@@ -1,4 +1,4 @@
-﻿# Verification and delivery
+# Verification and delivery
 
 ## Scope and boundaries
 
@@ -12,7 +12,24 @@ Use disposable SQLite data and simulated external providers. Keep real accounts,
 2. Write one failing test and run it. Confirm that it fails for the intended reason. For a bug, reproduce the defect in that test.
 3. Make the smallest change that passes. Run the test again before starting the next behaviour. Refactor during review with passing tests.
 4. Run affected checks. Cover relevant scoring, privacy, spending controls and failure paths. For persistence changes check old snapshots, restart, duplicate submission, stale writes and transfer. Failed operations must preserve recoverable state.
-5. Check test discovery. [npm test](../package.json) names specific suites. Run affected files outside that list explicitly, for example `npx vitest run tests/vocabulary-study.test.ts`. Report their results separately.
+5. Check discovery with `npx vitest list --filesOnly` and `npx playwright test --list`. [Vitest](../vitest.config.ts) discovers `tests/**/*.test.ts` recursively, including the five previously omitted vocabulary-study cases. [Playwright](../playwright.config.ts) runs top-level `tests/*.spec.ts` browser and endpoint checks. The [proof of concept](../poc/README.md#offline-verification) has separate checks.
+
+## Offline coverage
+
+| Day 1 journey | What to check in Playwright |
+| --- | --- |
+| Launch and resume | Private launch, section navigation, focus mode and saved display preferences after restart |
+| Grammar and revision | Hinted draft, original mistake after retry, missed greetings and assisted answers |
+| Vocabulary | Saved production set, reveal and browsing effects on independent recall and recognition |
+| Reading and listening | Saved passage answer, private annotation edits and deletion, local playback and assisted text practice |
+| Writing and speaking | Resumed work, preserved submission and self-reported speaking |
+| Assessment | Pause the diagnostic, restart and continue answering |
+| Progression | Advance with unfinished work, revisit and complete it manually |
+| Recovery | Transfer a draft, reject a corrupt import and recover the replaced draft after restart |
+
+The [tutor endpoint suite](../tests/tutor.spec.ts) replaces obsolete redirect consent checks with simulated OpenRouter JSON connection, cookie and origin checks, configured free routing, duplicate prevention, private data exclusions and stale replies after edits or disconnect. Use disposable keys for file loading and reconnect tests. Verify zero provider calls during connection and after a route mismatch. Simulated 401, 403, 429 and 503 responses check that independent saves still work without automatic retry. These checks cannot establish live access, model catalog availability, account eligibility or actual billing.
+
+Compared with `fc9b112`, browser coverage no longer exercises immediate refresh before save acknowledgement, keyboard panel customisation, detailed dictionary and theme combinations, Day 2 mastery or the full adaptive practice matrix. Tutor focus, interrupted prompts, manual retry after reload, navigation during feedback and session-only feedback display remain unverified in the browser. Playback and self-report cannot establish audio quality or spoken performance.
 
 ## Combined verification
 

@@ -1,71 +1,61 @@
-import {test, expect} from '@playwright/test'
-import {launch} from '../src/server/app.ts'
+import {test,expect} from './journey.ts'
 
-test.use({channel:'chrome'})
-test('resume an unfinished answer after restart, advance and revisit',async({page},info)=>{
-  const file=info.outputPath('study.sqlite')
-  const button=(name:string)=>page.getByRole('button',{name,exact:true})
-  const first=await launch(file)
-  try {
-    await page.goto(first.link)
-    await button('Writing').click()
-    await page.getByLabel('Your draft').fill('Ich heiße Änne.')
-    await expect(page.getByText('Progress saved')).toBeVisible()
-  } finally {await first.close()}
-  const next=await launch(file)
-  try{
-    await page.goto(next.link)
-    await button('Resume learning').click()
-    await expect(page.getByLabel('Your draft')).toHaveValue('Ich heiße Änne.')
-    await button('Next day').click()
-    await expect(page.getByText('Writing · In progress')).toBeVisible()
-    await button('Previous day').click()
-    await button('Resume learning').click()
-    await button('Mark complete').click()
-    await expect(page.getByText('1 of 7 complete')).toBeVisible()
-  } finally {await next.close()}
-})
-
-test('transfer and restore without losing the previous draft',async({page},info)=>{
-  const app=await launch(info.outputPath('restore.sqlite'))
+test('transfer a draft and recover the version replaced by the import',async({page,learner},info)=>{
   const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
-  try {
-    await page.goto(app.link)
-    await click('Writing')
-    const draft=page.getByLabel('Your draft')
-    await draft.fill('Änne')
-    await expect(page.getByText('Progress saved')).toBeVisible()
+  const draft=page.getByLabel('Your draft')
+  const upload=page.getByLabel('Import data')
+  async function writing(){
+    await learner.openDay()
+    await page.getByRole('navigation').getByRole('button',{name:'Writing'}).click()
+  }
+  async function backups(){
     await click('Settings')
     await click('Backups')
-    await click('Create backup')
-    await expect(page.getByText('Backup created')).toBeVisible()
-    const download=page.waitForEvent('download')
-    await page.getByText('Export data').click()
-    const file=info.outputPath('export.json')
-    await (await download).saveAs(file)
-    await page.keyboard.press('Escape')
-    await draft.fill('Lea')
-    await expect(page.getByText('Progress saved')).toBeVisible()
-    await click('Settings')
-    await click('Backups')
-    await page.getByLabel('Import data').setInputFiles(file)
-    let release!:()=>void
-    const gate=new Promise<void>(resolve=>{release=resolve})
-    await page.route('**/restore',async route=>{
-      await gate
-      await route.continue()
-    })
-    await click('Confirm restore')
+  }
+
+  await learner.open()
+  await writing()
+  await draft.fill('Ich heiße Änne.')
+  await expect(page.getByText('Progress saved')).toBeVisible()
+  await backups()
+  await click('Create backup')
+  await expect(page.getByText('Backup created')).toBeVisible()
+  const download=page.waitForEvent('download')
+  await page.getByRole('link',{name:'Export data'}).click()
+  const file=info.outputPath('export.json')
+  await (await download).saveAs(file)
+  await page.keyboard.press('Escape')
+
+  await draft.fill('Ich heiße Lea.')
+  await expect(page.getByText('Progress saved')).toBeVisible()
+  await backups()
+  await upload.setInputFiles({name:'broken.json',mimeType:'application/json',buffer:Buffer.from('{')})
+  await expect(page.getByText(/Choose a valid .* JSON export/)).toBeVisible()
+  await learner.restart()
+  await writing()
+  await expect(draft).toHaveValue('Ich heiße Lea.')
+
+  await backups()
+  await upload.setInputFiles(file)
+  let release!:()=>void
+  const gate=new Promise<void>(resolve=>{release=resolve})
+  await page.route('**/restore',async route=>{
+    await gate
+    await route.continue()
+  },{times:1})
+  await click('Confirm restore')
+  try{
     await page.keyboard.press('Escape')
     await expect(page.getByRole('dialog')).toBeVisible()
-    release()
-    await click('Resume learning')
-    await expect(draft).toHaveValue('Änne')
-    await click('Settings')
-    await click('Backups')
-    await page.getByRole('button',{name:/Recovery/}).first().click()
-    await click('Confirm restore')
-    await click('Resume learning')
-    await expect(draft).toHaveValue('Lea')
-  } finally {await app.close()}
+  }finally{release()}
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await writing()
+  await expect(draft).toHaveValue('Ich heiße Änne.')
+
+  await backups()
+  await page.getByRole('button',{name:/Recovery/}).click()
+  await click('Confirm restore')
+  await expect(page.getByRole('dialog')).toBeHidden()
+  await writing()
+  await expect(draft).toHaveValue('Ich heiße Lea.')
 })

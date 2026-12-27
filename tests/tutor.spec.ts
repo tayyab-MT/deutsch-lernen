@@ -1,189 +1,194 @@
+import {authorize} from './authorize.ts'
+import {writeFileSync} from 'node:fs'
 import {test,expect} from '@playwright/test'
+import {randomUUID} from 'node:crypto'
 import {launch} from '../src/server/app.ts'
-import sets from '../content/exercises/introductions.json' with {type:'json'}
+import {config} from '../src/shared/config.ts'
+import {emptyTutor} from '../src/shared/tutor.ts'
+import {emptyWriting,submitWriting} from '../src/shared/writing.ts'
+import {emptyActivity} from '../src/shared/literacy.ts'
+import {simulated,completion,deferred} from './simulated.ts'
 
-test.use({channel:'chrome'})
-test('Tutor preserves focus and drafts during independent practice',async({page},info)=>{
-  let calls=0
-  const app=await launch(info.outputPath('practice.sqlite'),async()=>{calls++;throw Error()})
-  try{
-    await page.goto(app.link)
-    const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
-    await click('Grammar')
-    const answers=page.locator('input[lang="de"]')
-    await answers.first().fill('du')
-    await click('Tutor')
-    await expect(page.getByText('Disconnected',{exact:true})).toBeVisible({timeout:1500})
-    await click('Tutor')
-    await expect(answers.first()).toBeFocused()
-    await click('Tutor')
-    await expect(answers.first()).toHaveValue('du')
-    for(const [i,q] of sets[0].questions.entries()) if(i) await answers.nth(i).fill(q.answer)
-    await click('Check answers')
-    await expect(page.getByText('Expected answer',{exact:false}).first()).toBeVisible()
-    expect(calls).toBe(0)
-  }finally{await app.close()}
+const key=randomUUID()
+test.beforeEach(()=>{
+  const previous=process.env.OPENROUTER_API_KEY
+  process.env.OPENROUTER_API_KEY=key
+  restore=()=>{
+    if(previous===undefined) delete process.env.OPENROUTER_API_KEY
+    else process.env.OPENROUTER_API_KEY=previous
+  }
 })
+let restore:()=>void
+test.afterEach(()=>restore())
 
-import {simulated} from './simulated.ts'
-import type {Page} from '@playwright/test'
-
-async function signIn(page:Page,fake:ReturnType<typeof simulated>){
-  await page.context().route('**/tutor/connect',async route=>{
-    const response=await route.fetch({maxRedirects:0})
-    expect(response.status()).toBe(303)
-    expect(response.headers()['referrer-policy']).toBe('no-referrer')
-    await route.fulfill({status:303,headers:{location:fake.callback(response.headers().location)}})
+async function workspace(envFile?:string){
+  const provider=simulated(key)
+  const app=await launch(test.info().outputPath('study.sqlite'),provider.send,envFile)
+  const {origin}=app
+  const opened=await fetch(app.link,{redirect:'manual'})
+  const cookie=opened.headers.get('set-cookie')!.split(';')[0]
+  const post=(path:string,data={},source=origin)=>fetch(origin+path,{
+    method:'POST',headers:{origin:source,cookie},body:JSON.stringify(data),redirect:'manual'
   })
-  const popup=page.context().waitForEvent('page')
-  await page.getByText('Connect OpenRouter').click()
-  const tab=await popup
-  await expect(tab.getByText(/Return to Deutsch/)).toBeVisible()
-  await tab.close()
-  await page.getByRole('checkbox',{name:/credits/}).check()
-  await page.getByText('Confirm and check access').click()
-  await expect(page.getByText('Ready · OpenRouter free · low effort')).toBeVisible()
+  const get=(path:string)=>fetch(origin+path,{headers:{cookie}})
+  const id=randomUUID()
+  const study={
+    day:1,last:null,sections:{},
+    tutor:{...emptyTutor,started:1,pending:{id,intent:'question',target:null,text:'Warum bin?'}}
+  }
+  async function prepare(saved:unknown=study){
+    const connected=await post('/tutor/connect')
+    expect(connected.status).toBe(200)
+    expect(connected.headers.get('content-type')).toContain('application/json')
+    const status=await connected.json()
+    expect(JSON.stringify(status).includes(key)).toBe(false)
+    expect(status).toMatchObject({connected:true})
+    expect((await post('/study',{version:0,study:saved})).status).toBe(204)
+  }
+  const ask=async()=> (await post('/tutor/ask',{version:1,id})).json()
+  return {...app,provider,post,get,prepare,ask,study,id}
 }
-test('consent opens separately and disconnect removes plan access',async({page},info)=>{
-  const fake=simulated()
-  const app=await launch(info.outputPath('login.sqlite'),fake.send)
-  try{
-    await page.goto(app.link)
-    await page.getByText('Tutor',{exact:true}).first().click()
-    await signIn(page,fake)
-    await page.getByText('Disconnect OpenRouter').click()
-    await expect(page.getByText('Disconnected',{exact:true})).toBeVisible()
-    expect(fake.requests).toHaveLength(0)
-  }finally{await app.close()}
-})
 
-test('interrupted question waits across restart until explicitly dismissed',async({page},info)=>{
-  const fake=simulated()
-  const file=info.outputPath('pending.sqlite')
-  let app=await launch(file,fake.send)
+test('a different route blocks submission even after connecting',async()=>{
+  const app=await workspace()
+  const original=config.tutor.model
   try{
-    await page.goto(app.link)
-    await page.getByRole('button',{name:'Tutor',exact:true}).click()
-    await signIn(page,fake)
-    await page.getByLabel('Ask about German').fill('Question draft')
-    await expect(page.getByText('Progress saved')).toBeVisible({timeout:1500})
-    await page.reload()
-    await expect(page.getByLabel('Ask about German')).toHaveValue('Question draft')
-    await page.route('**/tutor/ask',route=>route.abort())
-    await page.getByLabel('Ask about German').fill('Warum Grüße?')
-    const sent=page.waitForRequest('**/tutor/ask')
-    await page.getByText('Ask tutor',{exact:true}).click()
-    await sent
+    await app.prepare()
+    expect(app.provider.requests).toHaveLength(0)
+    Object.assign(config.tutor,{model:'other/free'})
+    expect(await app.ask()).toEqual({error:'model'})
+    expect(app.provider.requests).toHaveLength(0)
+  }finally{
+    Object.assign(config.tutor,{model:original})
     await app.close()
-    app=await launch(file,fake.send)
-    await page.goto(app.link)
-    await expect(page.getByText(/Waiting.*Warum Grüße/)).toBeVisible()
-    await expect(page.getByText('Retry request')).toBeDisabled()
-    await page.getByText('Dismiss request').click()
-    await expect(page.getByText('Retry request')).toHaveCount(0)
-    expect(fake.requests).toHaveLength(0)
+  }
+})
+
+test('one saved question reaches only the configured free route',async()=>{
+  const app=await workspace()
+  try{
+    await app.prepare()
+    app.provider.respond=async()=>completion('Ich bin.')
+    expect(await app.ask()).toMatchObject({answer:'Ich bin.',tokens:42})
+    expect(await app.ask()).toEqual({error:'stale'})
+    expect(app.provider.requests).toHaveLength(1)
+    expect(config.tutor.model).toBe('openrouter/free')
+    expect(app.provider.requests[0].includes(key)).toBe(false)
+    expect((await (await app.get('/export')).text()).includes(key)).toBe(false)
+    expect(JSON.parse(app.provider.requests[0])).toEqual({
+      model:config.tutor.model,messages:[{role:'user',content:expect.stringContaining('Warum bin?')}]
+    })
   }finally{await app.close()}
 })
 
-import {completion,deferred} from './simulated.ts'
-test('review only the original interview attempt after grouped retry, then ask a question',async({page},info)=>{
-  const fake=simulated()
-  fake.respond=async()=>completion('<b>Use bin.</b>')
-  const app=await launch(info.outputPath('review.sqlite'),fake.send)
+test('Connect reads the local key without contacting the provider',async()=>{
+  delete process.env.OPENROUTER_API_KEY
+  const file=test.info().outputPath('.env')
+  writeFileSync(file,'OPENROUTER_API_KEY="'+key+'"\n')
+  const app=await workspace(file)
   try{
-    await page.goto(app.link)
-    const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
-    await click('Grammar')
-    await page.getByLabel('Question set').selectOption('interview')
-    const set=sets.find(s=>s.id==='interview')!
-    const fields=page.locator('input[lang="de"]')
-    for(const [i,q] of set.questions.entries()) await fields.nth(i).fill(i===0?'UniqueWrong':i===1?'OtherWrong':q.answer)
-    await click('Check answers')
-    await click('Retry missed')
-    for(let i=0;i<2;i++) await fields.nth(i).fill(set.questions[i].answer)
-    await click('Check answers')
-    await page.getByText('Review with tutor').first().click({timeout:2500})
-    await signIn(page,fake)
-    await page.getByRole('button',{name:'Send review'}).dblclick()
-    await expect(page.getByText('<b>Use bin.</b>')).toBeVisible()
-    expect(fake.requests).toHaveLength(1)
-    await expect(page.locator('aside')).toContainText('Attempt 1 · UniqueWrong')
-    expect(fake.requests[0]).toContain('UniqueWrong')
-    expect(fake.requests[0]).not.toContain('OtherWrong')
-    await page.getByLabel('Ask about German').fill('Was bedeutet das?')
-    await click('Ask tutor')
-    await expect.poll(()=>fake.requests.length).toBe(2)
-    expect(fake.requests[1]).toContain('Was bedeutet das?')
-    await expect(page.getByText('<b>Use bin.</b>')).toBeVisible()
-    await expect(page.getByText('Progress saved')).toBeVisible()
-    const snapshot=await page.evaluate(async()=> (await fetch('/export')).json())
-    expect(JSON.stringify(snapshot)).not.toMatch(/synthetic-owner|synthetic-token|Use bin/)
-    expect(snapshot.study.lesson.history[set.questions[0].id]).toMatchObject([
-      {answer:'UniqueWrong',correct:false,assisted:false},{correct:true,assisted:true}])
+    await app.prepare()
+    expect(app.provider.requests).toHaveLength(0)
+    expect((await app.post('/tutor/confirm')).status).toBe(404)
+    expect(app.provider.requests).toHaveLength(0)
+    app.provider.respond=async()=>completion('Hallo')
+    expect(await app.ask()).toMatchObject({answer:'Hallo'})
+    expect(app.provider.requests).toHaveLength(1)
   }finally{await app.close()}
 })
 
-test('quota leaves independent grading available and retry is manual after reload',async({page},info)=>{
-  const fake=simulated()
-  const app=await launch(info.outputPath('quota.sqlite'),fake.send)
+test('connection requires a local key, launch cookie and matching origin',async()=>{
+  const app=await workspace()
   try{
-    await page.goto(app.link)
-    const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
-    await click('Tutor')
-    await signIn(page,fake)
-    await page.getByLabel('Ask about German').fill('Was ist ein Verb?')
-    await click('Ask tutor')
-    await expect(page.getByText(/Allowance reached/)).toBeVisible()
-    await click('Grammar')
-    await click('Next set')
-    for(const [i,q] of sets[1].questions.entries()) await page.locator('input[lang="de"]').nth(i).fill(q.answer)
-    await click('Check answers')
-    await expect(page.getByText(/of \d+ correct/)).toBeVisible()
-    await expect(page.getByText('Progress saved')).toBeVisible()
-    await page.reload()
-    await expect(page.getByText('Retry request')).toBeEnabled()
-    expect(fake.requests.length).toBe(1)
-    fake.respond=async()=>completion()
-    await click('Retry request')
-    await expect(page.getByText('Use bin.')).toBeVisible()
-    expect(fake.requests.length).toBe(2)
-    await expect(page.getByText('2 started · 1 completed · 1 failed')).toBeVisible()
-    await expect(page.getByText('Last reply · 42 tokens')).toBeVisible()
-    await click('Grammar')
-    await click('Next set')
-    await page.locator('input[lang="de"]').first().focus()
-    await page.getByLabel('Ask about German').fill('Wie?')
-    await click('Ask tutor')
-    await expect(page.getByText('Use bin.')).toBeVisible()
-    await click('Tutor')
-    await click('Tutor')
-    await expect(page.getByText('Use bin.')).toBeVisible()
+    delete process.env.OPENROUTER_API_KEY
+    const response=await app.post('/tutor/connect')
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({connected:false,error:'denied'})
+    process.env.OPENROUTER_API_KEY=key
+    expect((await fetch(app.origin+'/tutor/connect',{method:'POST',headers:{origin:app.origin}})).status).toBe(403)
+    expect((await app.post('/tutor/connect',{},'https://example.invalid')).status).toBe(403)
+    expect((await (await app.get('/tutor/status')).json()).connected).toBe(false)
+    expect(app.provider.requests).toHaveLength(0)
   }finally{await app.close()}
 })
 
-test('late replies cannot follow edits, navigation or disconnect',async({page},info)=>{
-  test.setTimeout(60000)
-  const fake=simulated()
-  const app=await launch(info.outputPath('stale.sqlite'),fake.send)
-  const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
+for(const [status,error] of [[429,'quota'],[503,'offline'],[401,'invalid'],[403,'invalid']] as const){
+  test('HTTP '+status+' preserves independent work without automatic retry',async()=>{
+    const app=await workspace()
+    try{
+      await app.prepare()
+      app.provider.respond=async()=>new Response(null,{status})
+      expect(await app.ask()).toEqual({error})
+      const {study,version}=await (await app.get('/study')).json()
+      expect(study.tutor.pending.id).toBe(app.id)
+      study.sections.grammar={draft:'ich bin',complete:false}
+      expect((await app.post('/study',{study,version})).status).toBe(204)
+      if(status===401||status===403)expect((await (await app.get('/tutor/status')).json()).connected).toBe(false)
+      expect(app.provider.requests).toHaveLength(1)
+    }finally{await app.close()}
+  })
+}
+
+test('disconnect discards a late reply and blocks further requests',async()=>{
+  const app=await workspace()
+  const gate=deferred()
   try{
-    await page.goto(app.link)
-    await click('Grammar')
-    await click('Tutor')
-    await signIn(page,fake)
-    await page.getByLabel('Ask about German').fill('Was bedeutet ich?')
-    for(const action of ['edit','Today','Disconnect OpenRouter']){
-      const delayed=deferred()
-      fake.respond=()=>delayed.promise
-      const count=fake.requests.length
-      await click(count?'Retry request':'Ask tutor')
-      await expect.poll(()=>fake.requests.length).toBe(count+1)
-      if(action==='edit') await page.locator('input[lang="de"]').first().fill('ich')
-      else await click(action)
-      delayed.resolve(completion('obsolete'))
-      await expect(page.getByText('Retry request')).toBeVisible({timeout:2000})
-      await expect(page.getByText('obsolete')).toHaveCount(0)
+    await app.prepare()
+    app.provider.respond=()=>gate.promise
+    const reply=app.ask()
+    await expect.poll(()=>app.provider.requests.length).toBe(1)
+    expect(await (await app.post('/tutor/disconnect')).json()).toMatchObject({connected:false})
+    gate.resolve(completion('Late'))
+    expect(await reply).toEqual({error:'stale'})
+    expect(await app.ask()).toEqual({error:'expired'})
+    expect(app.provider.requests).toHaveLength(1)
+  }finally{gate.resolve(completion('Late'));await app.close()}
+})
+
+test('writing sends only the frozen submission and rejects feedback after an edit',async()=>{
+  const app=await workspace()
+  const gate=deferred()
+  try{
+    const revision=randomUUID()
+    const writing=submitWriting({...emptyWriting,draft:'Ich habe eine Termin.'},revision,1)
+    writing.draft='PRIVATE-DRAFT'
+    const study={...app.study,writing,
+      literacy:{reading:{...emptyActivity,current:'facts',notes:[
+        {id:'private',revision:1,block:'profile',start:0,end:5,quote:'Hallo',text:'PRIVATE-NOTE'}
+      ]}},
+      tutor:{...app.study.tutor,pending:{id:app.id,intent:'writing',revision,text:'',target:null}}
     }
-    await expect(page.getByText('Retry request')).toBeDisabled()
+    await app.prepare(study)
+    app.provider.respond=()=>gate.promise
+    const reply=app.ask()
+    await expect.poll(()=>app.provider.requests.length).toBe(1)
+    expect(app.provider.requests[0]).toContain('Ich habe eine Termin.')
+    expect(app.provider.requests[0]).not.toContain('PRIVATE-')
+    writing.draft='Ich habe einen Termin.'
+    expect((await app.post('/study',{study,version:1})).status).toBe(204)
+    gate.resolve(completion(JSON.stringify({summary:'Old reply',issues:[],alternatives:[],vocabulary:[],level:null})))
+    expect(await reply).toEqual({error:'stale'})
+    expect((await (await app.get('/study')).json()).study.writing.draft).toBe(writing.draft)
+  }finally{gate.resolve(completion('Late'));await app.close()}
+})
+
+test('reconnect clears rejected key guidance and keeps retry manual',async({page})=>{
+  const provider=simulated(key)
+  provider.respond=async()=>new Response(null,{status:401})
+  const app=await launch(test.info().outputPath('retry.sqlite'),provider.send)
+  try{
+    await authorize(page.context(),app)
+    await page.goto(app.origin)
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    await button('Tutor').click()
+    await button('Connect OpenRouter').click()
+    await page.getByLabel('Ask about German').fill('Warum?')
+    await button('Ask tutor').click()
+    await expect(button('Connect OpenRouter')).toBeVisible()
+    await expect(button('Retry request')).toBeDisabled()
+    await button('Connect OpenRouter').click()
+    await expect(button('Retry request')).toBeEnabled()
+    await expect(page.getByText(/OpenRouter rejected access/)).toHaveCount(0)
+    expect(provider.requests).toHaveLength(1)
   }finally{await app.close()}
 })

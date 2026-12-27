@@ -1,47 +1,29 @@
-import {test,expect} from '@playwright/test'
-import {launch} from '../src/server/app.ts'
-import sets from '../content/exercises/introductions.json' with {type:'json'}
+import {test,expect} from './journey.ts'
 
-test.use({channel:'chrome'})
-test('complete the lesson with a hint, restart, retry and keep original answers',async({page},info)=>{
-  test.setTimeout(90000)
-  const file=info.outputPath('grammar.sqlite')
-  const click=(name:string)=>page.getByRole('button',{name,exact:true}).click()
-  const answers=page.locator('input[lang="de"]')
-  const saved=()=>expect(page.getByText('Progress saved')).toBeVisible()
-  let app=await launch(file)
-  try {
-    await page.goto(app.link)
-    await click('Grammar')
-    await click('subject')
-    await expect(page.getByRole('searchbox')).toHaveValue('subject')
-    await click('Hint 1')
-    await answers.first().fill('du')
-    await saved()
-    await app.close()
-    app=await launch(file)
-    await page.goto(app.link)
-    await click('Resume learning')
-    await expect(answers.first()).toHaveValue('du')
-    for(const [index,set] of sets.entries()){
-      await expect(page.getByRole('heading',{name:set.title,exact:true})).toBeVisible()
-      if(set.id==='interview') await expect(page.getByText('Pronouns',{exact:true})).toBeVisible()
-      for(const [i,q] of set.questions.entries()){
-        if(index!==0 || i!==0) await answers.nth(i).fill(q.answer)
-      }
-      await click('Check answers')
-      if(index===0){
-        await click('Retry 1')
-        await answers.first().fill('ich')
-        await click('Check answers')
-        await expect(page.locator('form').getByText('du',{exact:true}).first()).toBeVisible()
-        await expect(page.getByText('Expected answer',{exact:false})).toBeVisible()
-        await expect(page.getByText('Assisted',{exact:true}).first()).toBeVisible()
-      }
-      await saved()
-      if(index<sets.length-1) await click('Next set')
-    }
-    
-    await expect(page.getByText('1 of 7 complete')).toBeVisible()
-  } finally {await app.close()}
+test('grammar preserves a hinted draft and the original mistake after retry',async({page,learner})=>{
+  const button=(name:string)=>page.getByRole('button',{name,exact:true})
+  const answers=page.locator('form input[lang="de"]')
+  await learner.open()
+  await learner.openDay()
+  await button('Grammar').click()
+  await button('Hint 1').click()
+  await answers.first().fill('er')
+  await expect(page.getByText('Progress saved')).toBeVisible()
+  await learner.restart()
+  await learner.openDay()
+  await button('Grammar').click()
+  await expect(answers.first()).toHaveValue('er')
+  await expect(button('Check answers')).toBeDisabled()
+  for(const [i,value] of ['du','wir','Sie','sie'].entries()) await answers.nth(i+1).fill(value)
+  await button('Check answers').click()
+  await expect(page.getByText('4 of 5 correct',{exact:true})).toBeVisible()
+  await expect(page.getByText('Expected answer · ich')).toBeVisible()
+  await button('Retry 1').click()
+  await answers.fill('ich')
+  await button('Check answers').click()
+  await expect(page.getByText('5 of 5 correct',{exact:true})).toBeVisible()
+  const form=page.locator('form')
+  await expect(form.getByText('er',{exact:true})).toBeVisible()
+  await expect(form.getByText('Assisted',{exact:true})).toHaveCount(2)
+  await expect(form.getByText('Independent',{exact:true})).toHaveCount(4)
 })

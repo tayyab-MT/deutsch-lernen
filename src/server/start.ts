@@ -7,7 +7,7 @@ import {launch} from './app.ts'
 
 const dir=join(process.env.LOCALAPPDATA || homedir(),'Deutsch')
 mkdirSync(dir,{recursive:true})
-const app=await launch(join(dir,'learner.sqlite'))
+const app=await launch(join(dir,'learner.sqlite'),fetch,new URL('../../.env',import.meta.url))
 console.log(config.app.name+' running. Keep this window open. Ctrl+C to stop.')
 if (process.platform==='win32' && process.argv.includes('--open')) {
   spawn('rundll32.exe',['url.dll,FileProtocolHandler',app.link],{windowsHide:true})

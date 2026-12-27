@@ -83,7 +83,7 @@ Diagnostics and scheduled assessments share the 300 minutes. Seek learner approv
 
 ## P09 · Tutor and cost
 
-The learner will spend $0 beyond their existing ChatGPT Plus subscription. No paid APIs, purchased credits, new subscriptions, paid hosting or automatic paid fallback. If an included allowance runs out, keep independent practice available. Omit or defer any feature that cannot meet this constraint.
+The tutor accepts a local OpenRouter key and uses only `openrouter/free` on explicit requests. Connection indicates local configuration. Practice must cost $0. No paid APIs, purchased credits, new subscriptions, paid hosting or automatic paid fallback. If an included allowance runs out, keep independent practice available. Omit or defer any feature that cannot meet this constraint.
 
 - Provide automatic AI assistance inside the app. A manual copy-and-paste workflow was rejected. If an AI feature cannot run within the existing allowance at zero extra cost, explain the limitation before changing scope.
 - Use the configured tutor as the only AI tutor. When its allowance runs out, keep independent practice available without switching to a local language model.
