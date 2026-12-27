@@ -2,7 +2,7 @@
 
 A self-paced desktop web app for German learners working toward Goethe B1. The first lesson focuses on introducing yourself in everyday life and job interviews.
 
-**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening now provides the original local audio with player controls, replay and speed, alongside an explicitly labelled text fallback and official external practice link. The contextual tutor uses the OpenRouter free model by default and runs entirely on the local server.
+**Day 1 pilot.** Grammar, vocabulary, reading, writing, independent speaking, revision and assessment are usable. Listening now provides the original local audio with player controls, replay and speed, alongside an explicitly labelled text fallback and official external practice link. The optional tutor sends selected context to OpenRouter through the local server. Only the owner can verify $0 access. See the [provider limitations](poc/README.md) before connecting.
 
 ## Try it on Windows
 
@@ -33,7 +33,7 @@ Open **Settings → Backups** to save, restore or transfer your data. Automatic 
 
 ## Development
 
-Edit [shared settings](src/shared/config.ts) for the app name, model, effort and recommended usage limit. Restart the launcher after editing. See [the configuration decision](docs/adr/0003-shared-config.md).
+[Shared settings](src/shared/config.ts) define the app name, tutor model, effort and usage link. Keep credentials server-side. Restart the launcher after editing. See [the configuration decision](docs/adr/0003-shared-config.md).
 
 The React and TypeScript interface talks to a local Node.js server. Drizzle connects the server to SQLite. Vite builds the interface. Run these commands in PowerShell from the repository root.
 
@@ -57,15 +57,13 @@ The build checks TypeScript and creates the browser bundle. Vitest checks gradin
 
 ## Project documentation
 
-Start with [current progress](docs/PROGRESS.md) or browse [all 13 milestones](docs/ROADMAP.md). Each milestone links to its specification, technical plan and task checklist.
+Refine Day 1 only. Expansion needs a separate decision. Find active specs, tickets and status in [GitHub Issues](docs/agents/issue-tracker.md). Run `gh issue list` from the project root. Follow the [daily workflow](docs/WORKFLOW.md) for approved work. The [pilot archive](docs/archive/README.md) preserves historical decisions and evidence.
 
 | Question | Where to look |
 | --- | --- |
-| Who is this for and what should it do? | [Product requirements](docs/PRD.md) · [Day 1 pilot](specs/000-pilot/spec.md) · [Material brief](docs/content/day-1.md) |
+| Who is this for and what should it do? | [Product requirements](docs/PRD.md) · [Material brief](docs/content/day-1.md) |
 | What do learning terms mean? | [Glossary](GLOSSARY.md) |
 | How does the app work? | [Architecture](docs/ARCHITECTURE.md) · [Design system](docs/design/design-system.md) |
 | Why local storage and OpenRouter? | [Storage decision](docs/adr/0001-local-first.md) · [Tutor decision](docs/adr/0002-openrouter-integration.md) |
 | How do I verify a change? | [Test and review guide](docs/VERIFICATION.md) |
-| How should an agent work here? | [Agent instructions](AGENTS.md) · [Project skills](skills/) |
-
-
+| How should an agent work here? | [Agent instructions](AGENTS.md) · [Issue conventions](docs/agents/issue-tracker.md) |
