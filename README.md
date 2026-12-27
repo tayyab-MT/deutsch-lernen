@@ -31,6 +31,18 @@ The app runs on the local computer. On Windows, the SQLite database and backups 
 
 Open **Settings → Backups** to save, restore or transfer your data. Automatic backups cover the latest 14 dates with study changes. Restoring replaces progress and settings and saves a recovery copy first. Exported JSON contains your answers in plain text. Keep a private copy on another device for recovery if this computer fails.
 
+## Optional OpenRouter tutor
+
+Create a file named `.env` beside `Start-Deutsch.cmd`. Replace the placeholder privately on your computer.
+
+```dotenv
+OPENROUTER_API_KEY=your_key_here
+```
+
+Open **Tutor → Connect OpenRouter**. The server reads the file each time you connect. If the file or entry is missing, it uses the server environment. A blank entry disables the key. Git ignores this file. Keep the key out of shared settings and browser variables.
+
+**Configured** means a key is available locally. Only an explicit tutor question or review contacts OpenRouter. If access is rejected, correct the key and reconnect. Retry pending work manually. The server permits only `openrouter/free`. Independent exercises remain available when the router is unavailable.
+
 ## Development
 
 [Shared settings](src/shared/config.ts) define the app name, tutor model, effort and usage link. Keep credentials server-side. Restart the launcher after editing. See [the configuration decision](docs/adr/0003-shared-config.md).

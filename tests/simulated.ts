@@ -1,11 +1,11 @@
-export function simulated(){
+export function simulated(expectedKey:string){
   const fake={
     requests:[] as string[],
     respond:async()=>new Response(null,{status:429}),
     send:async(input:Parameters<typeof fetch>[0],options?:RequestInit)=>{
       fake.requests.push(String(options?.body))
       if(String(input)!=='https://openrouter.ai/api/v1/chat/completions'||options?.method!=='POST'||
-        new Headers(options.headers).get('authorization')!=='Bearer '+process.env.OPENROUTER_API_KEY)
+        new Headers(options.headers).get('authorization')!=='Bearer '+expectedKey)
         throw Error('Unexpected provider request')
       return fake.respond()
     }

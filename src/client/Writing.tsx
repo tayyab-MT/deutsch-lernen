@@ -18,7 +18,7 @@ export function Writing({study,change,learner,back}:{study:Study,change:(s:Study
     const controller=new AbortController();running.current=controller;setBusy(true);report('');show(null)
     const status=await fetch('/tutor/status',{signal:controller.signal}).then(r=>r.json()).catch(()=>null)
     if(controller.signal.aborted||learner.current.current!==observed){running.current=null;setBusy(false);return}
-    if(!status?.confirmed){running.current=null;setBusy(false);report('Open Tutor, connect ChatGPT and confirm usage controls before requesting feedback. Independent writing remains available.');return}
+    if(!status?.connected){running.current=null;setBusy(false);report('Open Tutor, connect OpenRouter before requesting feedback. Independent writing remains available.');return}
     const tutor=study.tutor??emptyTutor
     const pending={id:crypto.randomUUID(),intent:'writing' as const,target:null,text:'',revision:selected.id}
     const next={...study,writing,tutor:{...tutor,pending,started:tutor.started+1}}
@@ -33,7 +33,7 @@ export function Writing({study,change,learner,back}:{study:Study,change:(s:Study
         show({revision:selected.id,data})
         await learner.change({...next,tutor:{...next.tutor,pending:null,completed:tutor.completed+1}})
       }else{
-        report(value.error==='quota'?'Allowance reached. Continue independently or retry manually.':'Feedback unavailable ('+String(value.error??'invalidResponse')+'). Draft and revision retained; retry manually.')
+        report(value.error==='invalid'?'OpenRouter rejected access. Check your key in .env and reconnect.':value.error==='quota'?'Allowance reached. Continue independently or retry manually.':'Feedback unavailable ('+String(value.error??'invalidResponse')+'). Draft and revision retained; retry manually.')
         await learner.change({...next,tutor:{...next.tutor,failed:tutor.failed+1}})
       }
     }catch{report(controller.signal.aborted?'Feedback cancelled. Revision retained.':'Feedback failed. Revision retained; retry manually.')}finally{running.current=null;setBusy(false)}

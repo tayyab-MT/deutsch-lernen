@@ -4,7 +4,7 @@ This standalone experiment asks for one correction of three German sentences. Se
 
 ## Live access limitations
 
-**The sign-in screen is historical.** The [test server](server.mjs) still expects a ChatGPT redirect. The [provider adapter](plan.mjs) now uses OpenRouter and returns no sign-in URL. The old sign-in procedure cannot verify access. The [workspace session](../src/server/session.ts) can report a connection from a server-side key alone. Neither screen verifies spending controls.
+**The sign-in screen is historical.** The [test server](server.mjs) still expects a ChatGPT redirect. The [provider adapter](plan.mjs) now uses OpenRouter and returns no sign-in URL. The old sign-in procedure cannot verify access. The [workspace session](../src/server/session.ts) reads the [local key](../README.md#optional-openrouter-tutor) on Connect. The first explicit tutor request exercises access. Neither screen verifies spending controls.
 
 Leave sign-in and spending confirmation to the owner. Stop if $0 access to the [configured model and effort](../src/shared/config.ts) cannot be confirmed. Never use a metered key, purchased credits, automatic upgrades, retries or substitute models. Keep independent practice available. Keep credentials server-side and exclude private links, tokens and account details from reports and screenshots.
 

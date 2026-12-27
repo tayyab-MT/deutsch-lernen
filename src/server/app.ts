@@ -14,9 +14,9 @@ const mime:Record<string,string>={
   '.html':'text/html;charset=utf-8','.js':'text/javascript','.css':'text/css','.woff2':'font/woff2'
 }
 
-export async function launch(file:string,send:typeof fetch=fetch) {
+export async function launch(file:string,send:typeof fetch=fetch,envFile?:string|URL) {
   const store=openWorkspace(file)
-  const tutor=session(file+'.registration.json',send)
+  const tutor=session(send,envFile)
   const secret=randomUUID()
   const cookie='deutsch_'+randomUUID()+'='+secret
   let origin:string
@@ -59,12 +59,6 @@ export async function launch(file:string,send:typeof fetch=fetch) {
           const {started,completed,failed}=store.progress().study.tutor!
           return json({...tutor.status(),counters:{started,completed,failed}})
         }
-        if(path?.startsWith('/auth/callback?')){
-          if(!await tutor.callback(new URL(path,origin).searchParams)) return stop(403)
-          res.writeHead(303,{Location:'/signed-in'})
-          return res.end()
-        }
-        if(path==='/signed-in') return res.end('Return to '+config.app.name+' to check your connection. You can close this tab.')
         if(path==='/study') return json(store.load())
         if(path==='/backups') return json(store.backups())
         if(path==='/export') {
@@ -84,7 +78,7 @@ export async function launch(file:string,send:typeof fetch=fetch) {
       if(path?.startsWith('/tutor/')){
         if(req.method!=='POST'||req.headers.origin!==origin) return stop(403)
         if(path==='/tutor/connect'){
-          tutor.connect(origin)
+          tutor.connect()
           return json(tutor.status())
         }
         if(path==='/tutor/ask'){
@@ -92,7 +86,6 @@ export async function launch(file:string,send:typeof fetch=fetch) {
           res.on('close',()=>controller.abort())
           return json(await tutor.ask(store.progress,await bodyData(256),controller.signal))
         }
-        if(path==='/tutor/confirm') return json(await tutor.confirm((await bodyData(128))?.blocked===true))
         if(path==='/tutor/disconnect') tutor.disconnect()
         else return stop(404)
         return json(tutor.status())

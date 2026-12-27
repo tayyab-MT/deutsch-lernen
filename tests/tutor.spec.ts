@@ -1,3 +1,5 @@
+import {authorize} from './authorize.ts'
+import {writeFileSync} from 'node:fs'
 import {test,expect} from '@playwright/test'
 import {randomUUID} from 'node:crypto'
 import {launch} from '../src/server/app.ts'
@@ -19,9 +21,9 @@ test.beforeEach(()=>{
 let restore:()=>void
 test.afterEach(()=>restore())
 
-async function workspace(){
-  const provider=simulated()
-  const app=await launch(test.info().outputPath('study.sqlite'),provider.send)
+async function workspace(envFile?:string){
+  const provider=simulated(key)
+  const app=await launch(test.info().outputPath('study.sqlite'),provider.send,envFile)
   const {origin}=app
   const opened=await fetch(app.link,{redirect:'manual'})
   const cookie=opened.headers.get('set-cookie')!.split(';')[0]
@@ -47,6 +49,21 @@ async function workspace(){
   return {...app,provider,post,get,prepare,ask,study,id}
 }
 
+test('a different route blocks submission even after connecting',async()=>{
+  const app=await workspace()
+  const original=config.tutor.model
+  try{
+    await app.prepare()
+    expect(app.provider.requests).toHaveLength(0)
+    Object.assign(config.tutor,{model:'other/free'})
+    expect(await app.ask()).toEqual({error:'model'})
+    expect(app.provider.requests).toHaveLength(0)
+  }finally{
+    Object.assign(config.tutor,{model:original})
+    await app.close()
+  }
+})
+
 test('one saved question reaches only the configured free route',async()=>{
   const app=await workspace()
   try{
@@ -55,12 +72,28 @@ test('one saved question reaches only the configured free route',async()=>{
     expect(await app.ask()).toMatchObject({answer:'Ich bin.',tokens:42})
     expect(await app.ask()).toEqual({error:'stale'})
     expect(app.provider.requests).toHaveLength(1)
-    expect(config.tutor.model).toMatch(/\/free$/)
+    expect(config.tutor.model).toBe('openrouter/free')
     expect(app.provider.requests[0].includes(key)).toBe(false)
     expect((await (await app.get('/export')).text()).includes(key)).toBe(false)
     expect(JSON.parse(app.provider.requests[0])).toEqual({
       model:config.tutor.model,messages:[{role:'user',content:expect.stringContaining('Warum bin?')}]
     })
+  }finally{await app.close()}
+})
+
+test('Connect reads the local key without contacting the provider',async()=>{
+  delete process.env.OPENROUTER_API_KEY
+  const file=test.info().outputPath('.env')
+  writeFileSync(file,'OPENROUTER_API_KEY="'+key+'"\n')
+  const app=await workspace(file)
+  try{
+    await app.prepare()
+    expect(app.provider.requests).toHaveLength(0)
+    expect((await app.post('/tutor/confirm')).status).toBe(404)
+    expect(app.provider.requests).toHaveLength(0)
+    app.provider.respond=async()=>completion('Hallo')
+    expect(await app.ask()).toMatchObject({answer:'Hallo'})
+    expect(app.provider.requests).toHaveLength(1)
   }finally{await app.close()}
 })
 
@@ -70,7 +103,7 @@ test('connection requires a local key, launch cookie and matching origin',async(
     delete process.env.OPENROUTER_API_KEY
     const response=await app.post('/tutor/connect')
     expect(response.status).toBe(200)
-    expect(await response.json()).toMatchObject({connected:false,confirmed:false})
+    expect(await response.json()).toMatchObject({connected:false,error:'denied'})
     process.env.OPENROUTER_API_KEY=key
     expect((await fetch(app.origin+'/tutor/connect',{method:'POST',headers:{origin:app.origin}})).status).toBe(403)
     expect((await app.post('/tutor/connect',{},'https://example.invalid')).status).toBe(403)
@@ -79,7 +112,7 @@ test('connection requires a local key, launch cookie and matching origin',async(
   }finally{await app.close()}
 })
 
-for(const [status,error] of [[429,'quota'],[503,'offline'],[401,'expired']] as const){
+for(const [status,error] of [[429,'quota'],[503,'offline'],[401,'invalid'],[403,'invalid']] as const){
   test('HTTP '+status+' preserves independent work without automatic retry',async()=>{
     const app=await workspace()
     try{
@@ -90,7 +123,7 @@ for(const [status,error] of [[429,'quota'],[503,'offline'],[401,'expired']] as c
       expect(study.tutor.pending.id).toBe(app.id)
       study.sections.grammar={draft:'ich bin',complete:false}
       expect((await app.post('/study',{study,version})).status).toBe(204)
-      if(status===401)expect((await (await app.get('/tutor/status')).json()).connected).toBe(false)
+      if(status===401||status===403)expect((await (await app.get('/tutor/status')).json()).connected).toBe(false)
       expect(app.provider.requests).toHaveLength(1)
     }finally{await app.close()}
   })
@@ -137,4 +170,25 @@ test('writing sends only the frozen submission and rejects feedback after an edi
     expect(await reply).toEqual({error:'stale'})
     expect((await (await app.get('/study')).json()).study.writing.draft).toBe(writing.draft)
   }finally{gate.resolve(completion('Late'));await app.close()}
+})
+
+test('reconnect clears rejected key guidance and keeps retry manual',async({page})=>{
+  const provider=simulated(key)
+  provider.respond=async()=>new Response(null,{status:401})
+  const app=await launch(test.info().outputPath('retry.sqlite'),provider.send)
+  try{
+    await authorize(page.context(),app)
+    await page.goto(app.origin)
+    const button=(name:string)=>page.getByRole('button',{name,exact:true})
+    await button('Tutor').click()
+    await button('Connect OpenRouter').click()
+    await page.getByLabel('Ask about German').fill('Warum?')
+    await button('Ask tutor').click()
+    await expect(button('Connect OpenRouter')).toBeVisible()
+    await expect(button('Retry request')).toBeDisabled()
+    await button('Connect OpenRouter').click()
+    await expect(button('Retry request')).toBeEnabled()
+    await expect(page.getByText(/OpenRouter rejected access/)).toHaveCount(0)
+    expect(provider.requests).toHaveLength(1)
+  }finally{await app.close()}
 })

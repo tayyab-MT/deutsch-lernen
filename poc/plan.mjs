@@ -1,7 +1,9 @@
 import {randomBytes} from 'node:crypto'
-import {config,modelName,practiceName} from '../src/shared/config.ts'
+import {config} from '../src/shared/config.ts'
 
-const {model,reasoningEffort}=config.tutor
+export function freeRouterConfigured(){
+  return config.tutor.model==='openrouter/free'
+}
 export const sample = 'Heute ich bin müde.\nIch habe eine Termin.\nMorgen arbeite ich im Büro.'
 
 // Profile is just { host, client, subject } — defined inline where needed
@@ -16,38 +18,15 @@ export function begin(profile, redirect) {
 export async function exchange(profile,attempt,params,send=fetch) {
   const key=process.env.OPENROUTER_API_KEY
   if(!key) throw new Notice('OpenRouter API key not configured.')
-  try{
-    const response=await send('https://openrouter.ai/api/v1/models',{
-      headers:{Authorization:'Bearer '+key},
-      signal:AbortSignal.timeout(60000)
-    })
-    if(!response.ok) throw Object.assign(new Notice('OpenRouter returned HTTP '+response.status+'. Check your key and limits.'),{status:response.status})
-    const models=await response.json()
-    if(!models.some((m)=>m.slug===model))
-      throw new Notice(modelName+' is unavailable in your OpenRouter catalog.')
-  }catch(e){
-    if(e instanceof Notice) throw e
-    throw Object.assign(new Notice('Could not verify OpenRouter access.'),{status:500})
-  }
+  if(!freeRouterConfigured()) throw new Notice('Only openrouter/free is allowed.')
   return {expires:Infinity,profile:{host:profile.host,client:profile.client,subject:'openrouter-user'},token:key}
 }
 
-export async function catalog(token,send=fetch) {
-  if(!token) throw new Notice('Connect OpenRouter first.')
-  const response=await send('https://openrouter.ai/api/v1/models',{
-    headers:{Authorization:'Bearer '+token},
-    signal:AbortSignal.timeout(60000)
-  })
-  if(!response.ok)
-    throw Object.assign(new Notice('OpenRouter returned HTTP '+response.status+'. Check your key.'),{status:response.status})
-  const models=await response.json()
-  if(!models.some((m)=>m.slug===model))
-    throw new Notice(modelName+' is unavailable in your OpenRouter catalog.')
-}
-
 export async function infer(token,content,send=fetch) {
+  const model=config.tutor.model
+  if(model!=='openrouter/free') throw Object.assign(new Notice('Only openrouter/free is allowed.'),{code:'model'})
   const response=await send('https://openrouter.ai/api/v1/chat/completions',{
-    method:'POST',
+    method:'POST',redirect:'error',
     headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
     body:JSON.stringify({model,messages:[{role:'user',content}]}),
     signal:AbortSignal.timeout(60000)
