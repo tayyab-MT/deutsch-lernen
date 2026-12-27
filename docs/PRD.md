@@ -2,7 +2,7 @@
 
 **Purpose.** Help one A1 learner work toward Goethe B1 and use German at work and in everyday life. The learner needs time to practise without constant interruptions or losing progress during a break. The one-month goal carries no deadline or guarantee.
 
-This document owns accepted product behaviour. The [glossary](../GLOSSARY.md) defines terms, the [design system](design/design-system.md) owns interaction rules and the [pilot specification](../specs/000-pilot/spec.md) limits the first release. See [progress](PROGRESS.md) for what exists.
+This document owns accepted product behaviour. See the [glossary](../GLOSSARY.md) for terms and [design system](design/design-system.md) for interaction rules. [GitHub Issues](agents/issue-tracker.md) tracks active work. The current scope is Day 1 refinement. Curriculum expansion requires a separate decision.
 
 ## P01 · Audience and scope
 
@@ -31,18 +31,18 @@ Diagnostics and scheduled assessments share the 300 minutes. Seek learner approv
 
 ## P03 · Exercises and feedback
 
-- Use prepared questions and validated local templates for varied practice. Use ChatGPT for more complex personalisation. Gradually mix familiar skills and identify which objectives count toward the score.
+- Use prepared questions and validated local templates for varied practice. Use the configured tutor for more complex personalisation. Gradually mix familiar skills and identify which objectives count toward the score.
 - Choose set size by effort and usefulness of feedback. Group quick items to avoid stopping for corrections after every answer. Use smaller sets for demanding tasks, accept short remainders and keep longer writing or speaking tasks intact. Keep passages or audio available across sets. Follow the exam format in mock exams.
 - Start with three short items when appropriate. Keep the interaction fast. Never require exactly three. Assess the stated objective. Briefly correct and separately track incidental mistakes. For example, “Ich habe eine Termin” earns word-order credit. Correct it to “Ich habe einen Termin”. An article exercise scores that same mistake against its objective.
 - In ordinary practice, show corrections without penalties for ae/oe/ue/ss substitutions, lowercase sentence starts and minor punctuation errors. Grade exam simulations more strictly.
-- Use stored answers and rules for predictable exercises. Accept known alternatives. Use ChatGPT for ambiguous answers, open translations, original writing and personalised feedback. Offer AI review of answers marked incorrect by rules.
+- Use stored answers and rules for predictable exercises. Accept known alternatives. Use the configured tutor for ambiguous answers, open translations, original writing and personalised feedback. Offer AI review of answers marked incorrect by rules.
 - Organise mistakes by topic and frequency with corrections, explanations and targeted retries. Offer hints, explanations and easier or harder variants. Distinguish assisted and independent answers when assessing mastery.
 - Support highlighting and personal notes. Omit explanation bookmarks and saved AI responses.
 
 ## P04 · Curriculum and grammar
 
 - Start with a flexible 30-study-day roadmap. Use days 1–7 for A1 foundations, 8–17 for A2, 18–26 for B1 and 27–30 for exam preparation and revision as an initial estimate. Adjust or extend based on diagnostic results and progress. Connect each day’s activities through a practical theme while respecting grammar prerequisites. Keep the grammar library independently accessible.
-- Prepare core lessons, exercises, assessments and resources in advance. Use ChatGPT for personalised explanations, targeted practice and feedback.
+- Prepare core lessons, exercises, assessments and resources in advance. Use the configured tutor for personalised explanations, targeted practice and feedback.
 - Teach grammar through simple English explanations, translated examples, common mistakes, guided practice, independent practice, real situations and a mastery check. Gradually introduce German explanations with English always available.
 - Use collapsible lessons with objectives, relevance, prerequisites, plain-English explanations, tables, translated examples and common mistakes. Follow short explanations with guided practice, then combine skills in independent practice and real situations. Finish with a mastery check and summary. Link grammatical terms to a searchable reference.
 - Provide a searchable A1–B1 grammar library. Explain terminology from scratch in plain English with English comparisons and German examples.
@@ -86,11 +86,11 @@ Diagnostics and scheduled assessments share the 300 minutes. Seek learner approv
 The learner will spend $0 beyond their existing ChatGPT Plus subscription. No paid APIs, purchased credits, new subscriptions, paid hosting or automatic paid fallback. If an included allowance runs out, keep independent practice available. Omit or defer any feature that cannot meet this constraint.
 
 - Provide automatic AI assistance inside the app. A manual copy-and-paste workflow was rejected. If an AI feature cannot run within the existing allowance at zero extra cost, explain the limitation before changing scope.
-- Use ChatGPT as the only AI tutor. When its allowance runs out, keep independent practice available without switching to a local language model.
+- Use the configured tutor as the only AI tutor. When its allowance runs out, keep independent practice available without switching to a local language model.
 - Use only the model and reasoning effort in [shared configuration](../src/shared/config.ts) for the pilot. If unavailable, keep independent practice available without switching models.
 - Use scrollable lessons with collapsible sections and embedded exercises. A collapsible tutor panel should answer questions in context without leaving the lesson. Relevant context includes the lesson, answers, mistakes and learning history. Decide separately how much to send with each request.
 - Send only relevant context such as the objective, lesson excerpt, question, answer, recent attempts and summarised weaknesses. Keep the full learning history local.
-- Keep the owner-set app limit at the configured recommendation initially. Group feedback by question set where appropriate, offer expandable explanations and avoid unnecessary background requests. Track requests and available usage information during the pilot. Preserve answers awaiting feedback at quota limits.
+- Only the owner may confirm spending controls. Follow any usage recommendation in shared configuration. Group feedback by question set where appropriate, offer expandable explanations and avoid unnecessary background requests. Track requests and available usage information during the pilot. Preserve answers awaiting feedback at quota limits.
 - The feasibility test covers one correction of three sentences. Model availability must be verified. The app cannot inspect the owner’s spending settings. See [ADR 0002](adr/0002-openrouter-integration.md).
 
 ## P10 · Storage and recovery
@@ -100,4 +100,4 @@ The learner will spend $0 beyond their existing ChatGPT Plus subscription. No pa
 
 ## Acceptance and change control
 
-The [roadmap](ROADMAP.md) links each milestone to a demonstration. The pilot succeeds when the learner can complete and recover one integrated study day, get useful in-app feedback within the allowance, continue independently when unavailable, and evaluate the experience. Document missing evidence explicitly. Changes to agreed behaviour belong here first, then in the affected acceptance checks.
+Follow the [workflow](WORKFLOW.md) and [verification guide](VERIFICATION.md) for approved changes. The pilot succeeds when the learner can complete and recover one integrated study day, get useful in-app feedback within the allowance, continue independently when unavailable, and evaluate the experience. Document missing evidence explicitly. Changes to agreed behaviour belong here first, then in the affected acceptance checks.

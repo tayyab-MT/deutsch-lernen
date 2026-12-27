@@ -1,6 +1,6 @@
 # Deutsch interface
 
-Applies to every [milestone](../ROADMAP.md). Design for extended keyboard use at a desktop. The lesson and the learner’s work have visual priority.
+Design for extended keyboard use at a desktop. The lesson and the learner’s work have visual priority.
 
 ## Visual rules
 

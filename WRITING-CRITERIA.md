@@ -1,43 +1,9 @@
-# Writing-task grading criteria — current vs. Goethe-aligned
+# Writing feedback
 
-## Current state (in app)
+Day 1 writing saves submitted revisions and offers independent self-check. Optional tutor feedback applies to a selected revision and stays in the session. See the [product requirements](docs/PRD.md) and [architecture](docs/ARCHITECTURE.md).
 
-Vocabulary recall answers are marked **Correct** / **Review** / **Assisted** / **Independent**. The `Recall` record stores only:
+Vocabulary recall records correctness and assistance separately. Those binary results cannot measure the quality of a written response.
 
-- `correct: boolean`
-- `assisted: boolean`
+## Possible rubric
 
-There is no visible per-item reason for a "wrong" mark; explanations live in the details panel (`Previous answers`). Scoring is binary only.
-
-## What Goethe uses for writing tasks
-
-Goethe's official written assessment grades **task fulfilment, coherence, vocabulary range, and grammatical accuracy** on a 0–100 scale across four modules:
-
-- Listening / Reading items are right-or-wrong against an answer key — exact word/phrase match matters; no fuzzy synonym matching.
-- Writing items are scored per criterion (task completion, vocabulary quality, grammar), giving partial credit.
-- Feedback is detailed examiner comments, not just "correct"/"incorrect".
-
-## Gap
-
-The app mirrors Goethe's exact-match strictness for recall but lacks the criteria-based scoring and detailed examiner-style feedback that Goethe uses for writing.
-
-## Future milestone
-
-A later milestone will add criteria-based writing scoring (task fulfilment, vocabulary range, grammar, coherence) with transparent per-item feedback. It is deliberately out of scope for M11.1.
-
-## How to complete when you get to it
-
-- Read [to-spec](skills/to-spec/SKILL.md) to turn the conversation into a spec.
-- Use [docs/ROADMAP.md] row M11 → M11.1 as the template for adding a new milestone.
-- Follow the plan in `specs/011.1-vocabulary-feedback/plan.md` as a model for the structure.
-
-## Files referenced
-
-- `specs/011.1-vocabulary-feedback/spec.md`
-- `specs/011.1-vocabulary-feedback/plan.md`
-- `specs/011.1-vocabulary-feedback/tasks.md`
-- Root: `WRITING-CRITERIA.md` (this file)
-
----
-
-*This file is a planning note only; no code changes have been made yet.*
+A rubric could give partial credit for task fulfilment, coherence, vocabulary range and grammatical accuracy, with an explanation for each judgement. This idea has no approved delivery date or official exam equivalence. Use the [workflow](docs/WORKFLOW.md) for any proposal.
