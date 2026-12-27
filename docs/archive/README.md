@@ -2,6 +2,16 @@
 
 **Decision at migration — refine Day 1.** Expansion to Day 2 or later requires a separate decision.
 
+## Historical records
+
+These documents preserve earlier instructions, decisions and test results. Use [GitHub Issues](https://github.com/tayyab-MT/deutsch-lernen/issues) for current work.
+
+- The [roadmap](ROADMAP.md) links to the specification, plan and checklist for each of the 14 [milestones](specs/).
+- The [checkpoint](PROGRESS.md) records the handoff, including conflicting M12 decisions.
+- The [testing log](TESTING-LOG.md) lists earlier fixes.
+
+## Checklist audit
+
 This audit covers the nine unchecked tasks in `specs/*/tasks.md` at revision `63a5044`. Paths and results refer to that snapshot. Git retains the original checklists and checkpoint. The migration pull request records the fresh baseline. Use GitHub Issues for follow-up work.
 
 | Historical task | Disposition and evidence |
