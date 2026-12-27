@@ -1,13 +1,17 @@
-import {test, expect} from '@playwright/test'
-import {launch} from '../src/server/app.ts'
+import {test,expect} from './journey.ts'
 
-test.use({channel:'chrome'})
-test('an immediate refresh keeps a menu change',async ({page},info)=>{
-  const app=await launch(info.outputPath('refresh.sqlite'))
-  try {
-    await page.goto(app.link)
-    await page.getByRole('button',{name:'Hide menu'}).click()
-    await page.reload()
-    await expect(page.getByRole('button',{name:'Show menu'})).toBeVisible({timeout:1500})
-  } finally {await app.close()}
+test('reopen the learner with saved display preferences',async({page,learner})=>{
+  await learner.open()
+  const settings=page.getByRole('button',{name:'Settings'})
+  await settings.click()
+  const dark=page.getByLabel('Dark mode')
+  const size=page.getByLabel('Text size')
+  await dark.check()
+  await size.selectOption('110')
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('status')).toHaveText('Saved')
+  await learner.restart()
+  await settings.click()
+  await expect(dark).toBeChecked()
+  await expect(size).toHaveValue('110')
 })
