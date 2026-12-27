@@ -4,7 +4,7 @@
 
 ## Historical records
 
-These documents preserve earlier instructions, decisions and test results. Use [GitHub Issues](https://github.com/tayyab-MT/deutsch-lernen/issues) for current work.
+These documents preserve earlier instructions, decisions and test results. Use [GitHub Issues](../agents/issue-tracker.md) for current work.
 
 - The [roadmap](ROADMAP.md) links to the specification, plan and checklist for each of the 14 [milestones](specs/).
 - The [checkpoint](PROGRESS.md) records the handoff, including conflicting M12 decisions.
@@ -12,7 +12,7 @@ These documents preserve earlier instructions, decisions and test results. Use [
 
 ## Checklist audit
 
-This audit covers the nine unchecked tasks in `specs/*/tasks.md` at revision `63a5044`. Paths and results refer to that snapshot. Git retains the original checklists and checkpoint. The migration pull request records the fresh baseline. Use GitHub Issues for follow-up work.
+This audit covers the nine unchecked tasks in `specs/*/tasks.md` at revision `63a5044`. Paths and results refer to that snapshot. Git retains the original checklists and checkpoint. The migration pull request records the fresh baseline. Follow-up issues cover vocabulary feedback (#13), Day 1 learner feedback (#14) and the owner’s live tutor check (#15).
 
 | Historical task | Disposition and evidence |
 | --- | --- |

@@ -6,8 +6,23 @@ Self-paced German for one learner. Desktop web with a local Windows launcher. Re
 
 1. Check `git status -sb` and recent commits. Read the approved GitHub issue, comments, parent spec and dependencies. Verify the current tree before resuming. GitHub Issues alone tracks active specs, tickets and status. [Archived records](docs/archive/README.md) are historical. Never maintain parallel local checklists.
 2. Follow [Workflow](docs/WORKFLOW.md) and [Verification](docs/VERIFICATION.md). Planning and labels never authorise implementation. Stay within the approved scope and proceed autonomously in dependency order.
-3. Read relevant [requirements](docs/PRD.md), [domain guidance](docs/agents/domain.md), [architecture](docs/ARCHITECTURE.md) and [UI rules](docs/design/design-system.md). See [setup](README.md) and the [proof of concept](poc/README.md) for access and live checks.
-4. For named skills read `~/.agents/skills/<name>/SKILL.md`, its references and called skills. Project permissions still apply. Use the [issue tracker conventions](docs/agents/issue-tracker.md) and [triage labels](docs/agents/triage-labels.md).
+3. Read relevant [requirements](docs/PRD.md), [architecture](docs/ARCHITECTURE.md) and [UI rules](docs/design/design-system.md). See [setup](README.md) and the [proof of concept](poc/README.md) for access and live checks.
+
+## Agent skills
+
+For named skills read `~/.agents/skills/<name>/SKILL.md`, its references and called skills. Project permissions still apply.
+
+### Issue tracker
+
+Follow the [GitHub Issues conventions](docs/agents/issue-tracker.md).
+
+### Triage labels
+
+Use the [five default triage labels](docs/agents/triage-labels.md).
+
+### Domain docs
+
+Follow the [single-context guidance](docs/agents/domain.md) for the glossary and decisions.
 
 ## Delivery
 

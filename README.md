@@ -8,7 +8,7 @@ A self-paced desktop web app for German learners working toward Goethe B1. The f
 
 1. Install Node.js 26 with npm. The project was tested with Node.js 26.13.1.
 2. Download or clone this repository. Open [Start-Deutsch.cmd](Start-Deutsch.cmd) from the project folder. The first run downloads dependencies. Each launch builds the app and opens your browser.
-3. Keep the terminal open. Choose **Grammar** and try the first question set. Use **Check answers** to see corrections, then retry a missed question. Your original answer stays visible.
+3. Keep the terminal open. In the sidebar, expand **Day 1**, choose **Grammar**, and try the first question set. Use **Check answers** to see corrections, then retry a missed question. Your original answer stays visible.
 4. Wait for **Progress saved** before closing. Press **Ctrl+C** in the terminal to stop the server. Run the launcher again and choose **Resume learning** to continue.
 
 The six sets cover pronouns, *sein*, *haben* and word order, followed by interview practice and a final check. The grader recognises prepared answers and selected variants. It can miss valid alternatives.
