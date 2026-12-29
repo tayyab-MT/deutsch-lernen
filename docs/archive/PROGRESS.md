@@ -24,7 +24,7 @@
 
 ## Explicit exception: M7 local audio
 
-The approved German voice WAV has been downloaded from the existing AudioGen task to content/media/appointment.wav and served by the local server at /media/appointment.wav. The WAV is also stored locally at D:\aa-chatgpt-german\.local\M7_audio\m7-german.wav. M7 local audio delivery is integrated: player controls, replay, speed selection, transcript-as-assisted fallback and independent text fallback work against the local recording. Do not silently regenerate or substitute a provider, and never put private Sound identifiers or signed links in Git.
+The approved German voice WAV has been downloaded from the existing AudioGen task to content/media/appointment.wav and served by the local server at /media/appointment.wav. The WAV is also stored locally at '.local\M7_audio\m7-german.wav'. M7 local audio delivery is integrated: player controls, replay, speed selection, transcript-as-assisted fallback and independent text fallback work against the local recording. Do not silently regenerate or substitute a provider, and never put private Sound identifiers or signed links in Git.
 
 Listening offers original text fallback and an official external practice link. Text fallback is labelled and assisted, never independent listening evidence. Rights/access decisions are in `content/activities/sources.json`. This exception does not block the rest of the authorised delivery.
 
